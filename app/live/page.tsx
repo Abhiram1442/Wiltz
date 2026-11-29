@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { MOCK_LIVE_RACE, MOCK_DRIVERS, MOCK_TEAMS } from '@/lib/mock-data';
+import { MOCK_LIVE_RACE } from '@/lib/mock-data';
+import { DRIVERS_2026, TEAMS_2026 } from '@/lib/f1-2026-data';
 import { RaceHeader } from '@/components/live/RaceHeader';
 import { Leaderboard } from '@/components/live/Leaderboard';
 import { RaceEventFeed } from '@/components/live/RaceEventFeed';
@@ -11,6 +12,7 @@ import { CircuitInfoCard } from '@/components/live/CircuitInfoCard';
 import { GapVisualization } from '@/components/live/GapVisualization';
 import { TyreStrategy } from '@/components/live/TyreStrategy';
 import { VirtualTrackView } from '@/components/live/VirtualTrackView';
+import { AlertTriangle } from 'lucide-react';
 import { Driver } from '@/types/f1';
 
 export default function LivePage() {
@@ -20,7 +22,7 @@ export default function LivePage() {
 
   const [selectedDriver, setSelectedDriver] = useState<Driver | null>(null);
 
-  const team = selectedDriver ? MOCK_TEAMS[selectedDriver.teamId] : null;
+  const team = selectedDriver ? TEAMS_2026[selectedDriver.teamId] : null;
   const teamColor = team ? team.color : '#e10600';
 
   const lapProgress = race.currentLap && race.totalLaps
@@ -29,6 +31,16 @@ export default function LivePage() {
 
   return (
     <div className="min-h-screen text-white pb-20">
+      {/* Demo Mode Banner */}
+      <div className="bg-amber-500/90 backdrop-blur-sm border-b border-amber-600">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 py-2.5 flex items-center justify-center gap-2.5">
+          <AlertTriangle size={16} className="text-black shrink-0" />
+          <span className="text-xs sm:text-sm font-bold text-black tracking-wide">
+            Demo Mode &mdash; Simulated race data for demonstration purposes. Not connected to live timing.
+          </span>
+        </div>
+      </div>
+
       {/* Sticky Race Progress Bar */}
       <div className="sticky top-16 z-40 bg-[#07080a]/95 backdrop-blur-xl border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-2 flex items-center justify-between gap-4">
@@ -50,7 +62,7 @@ export default function LivePage() {
               />
             </div>
             <span className="text-[10px] font-mono text-[#00d2be] font-bold">
-              {data.positions[0] ? MOCK_DRIVERS[data.positions[0].driverId]?.abbreviation : ''} P1
+              {data.positions[0] ? DRIVERS_2026[data.positions[0].driverId]?.abbreviation : ''} P1
             </span>
           </div>
         </div>

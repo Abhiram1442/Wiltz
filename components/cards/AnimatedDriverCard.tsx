@@ -2,7 +2,7 @@
 
 import { Driver, Team, DriverCareerStats } from '@/types/f1';
 import Link from 'next/link';
-import { Trophy, Flag, ChevronRight, Zap } from 'lucide-react';
+import { Trophy, ChevronRight, Zap } from 'lucide-react';
 
 interface AnimatedDriverCardProps {
   driver: Driver;
@@ -18,27 +18,38 @@ export function AnimatedDriverCard({ driver, team, rank, points, career }: Anima
   return (
     <Link
       href={`/drivers/${driver.id}`}
-      className="group relative rounded-2xl f1-card-interactive flex flex-col justify-between overflow-hidden border border-white/10 hover:border-[#e10600]/60 transition-all duration-300"
+      className="group relative rounded-2xl f1-card-interactive flex flex-col justify-between overflow-hidden border border-white/10 hover:border-transparent transition-all duration-300 hover:scale-[1.02]"
       style={{
         boxShadow: `0 10px 30px -15px ${teamColor}33`,
       }}
     >
+      {/* Hover border glow overlay */}
+      <div
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-30"
+        style={{
+          boxShadow: `inset 0 0 0 1px ${teamColor}60, 0 0 20px -5px ${teamColor}40`,
+        }}
+      />
+
       {/* Top Accent Blade matching Team Color */}
-      <div 
-        className="h-1.5 w-full relative z-20" 
-        style={{ 
-          background: `linear-gradient(90deg, ${teamColor}, ${teamColor}88 60%, transparent)` 
-        }} 
+      <div
+        className="h-1.5 w-full relative z-20"
+        style={{
+          background: `linear-gradient(90deg, ${teamColor}, ${teamColor}88 60%, transparent)`,
+        }}
       />
 
       {/* Atmospheric Background Glow */}
-      <div 
+      <div
         className="absolute -top-12 -right-12 w-48 h-48 rounded-full blur-3xl opacity-10 group-hover:opacity-30 transition-opacity duration-500 pointer-events-none"
         style={{ backgroundColor: teamColor }}
       />
 
       {/* Giant Ghost Number in Background */}
-      <div className="absolute right-3 top-6 font-black italic text-7xl select-none pointer-events-none text-white/[0.04] group-hover:text-white/[0.08] transition-colors duration-300 font-mono">
+      <div
+        className="absolute right-3 top-6 font-black italic text-7xl select-none pointer-events-none group-hover:text-white/[0.08] transition-colors duration-300 font-mono"
+        style={{ color: `${teamColor}0A` }}
+      >
         {driver.number}
       </div>
 
@@ -54,12 +65,12 @@ export function AnimatedDriverCard({ driver, team, rank, points, career }: Anima
             </span>
           </div>
 
-          <div 
+          <div
             className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border"
-            style={{ 
-              borderColor: `${teamColor}40`, 
+            style={{
+              borderColor: `${teamColor}40`,
               backgroundColor: `${teamColor}15`,
-              color: teamColor === '#ffffff' ? '#ffffff' : teamColor
+              color: teamColor === '#ffffff' ? '#ffffff' : teamColor,
             }}
           >
             {team?.shortName || driver.team}
@@ -85,7 +96,7 @@ export function AnimatedDriverCard({ driver, team, rank, points, career }: Anima
           )}
 
           {/* Glowing Speed Accent underneath driver */}
-          <div 
+          <div
             className="absolute bottom-0 w-3/4 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-[1px]"
             style={{ backgroundColor: teamColor }}
           />
@@ -104,7 +115,7 @@ export function AnimatedDriverCard({ driver, team, rank, points, career }: Anima
             </div>
           </div>
 
-          <h3 className="text-xl font-black text-white tracking-tight leading-tight mt-0.5 group-hover:text-[#e10600] transition-colors">
+          <h3 className="text-xl font-black text-white tracking-tight leading-tight mt-0.5 group-hover:text-[#e10600] transition-colors duration-300">
             {driver.name}
           </h3>
         </div>
@@ -138,12 +149,12 @@ export function AnimatedDriverCard({ driver, team, rank, points, career }: Anima
       </div>
 
       {/* Interactive Bottom Bar */}
-      <div className="px-5 py-2.5 bg-black/40 border-t border-white/5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-gray-400 group-hover:text-white transition-colors relative z-10">
+      <div className="px-5 py-2.5 bg-black/40 border-t border-white/5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-gray-400 group-hover:text-white transition-colors duration-300 relative z-10">
         <span className="flex items-center gap-1.5">
-          <Zap size={12} className="text-[#e10600] group-hover:animate-bounce" />
+          <Zap size={12} className="text-[#e10600]" />
           <span>Profile & Telemetry</span>
         </span>
-        <ChevronRight size={14} className="transform group-hover:translate-x-1 transition-transform text-[#e10600]" />
+        <ChevronRight size={14} className="transform group-hover:translate-x-1 transition-transform duration-300 text-[#e10600]" />
       </div>
     </Link>
   );

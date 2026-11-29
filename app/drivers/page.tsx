@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { MOCK_DRIVERS, MOCK_TEAMS, MOCK_DRIVER_STANDINGS, MOCK_CAREER_STATS } from '@/lib/mock-data';
+import { DRIVERS_2026, TEAMS_2026, DRIVER_STANDINGS_2026, CAREER_STATS_2026 } from '@/lib/f1-2026-data';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { StaggeredGrid } from '@/components/layout/StaggeredGrid';
 import { AnimatedDriverCard } from '@/components/cards/AnimatedDriverCard';
@@ -10,10 +10,11 @@ import { Users } from 'lucide-react';
 export default function DriversPage() {
   const [selectedTeam, setSelectedTeam] = useState('ALL');
 
-  const teams = ['ALL', ...Object.values(MOCK_TEAMS).map(t => t.id)];
+  const teams = ['ALL', ...Object.values(TEAMS_2026).map(t => t.id)];
+  const totalDrivers = DRIVER_STANDINGS_2026.length;
 
-  const filteredStandings = MOCK_DRIVER_STANDINGS.filter((s) => {
-    const driver = MOCK_DRIVERS[s.driverId];
+  const filteredStandings = DRIVER_STANDINGS_2026.filter((s) => {
+    const driver = DRIVERS_2026[s.driverId];
     if (!driver) return false;
     const matchesTeam = selectedTeam === 'ALL' || driver.teamId === selectedTeam;
     return matchesTeam;
@@ -23,14 +24,14 @@ export default function DriversPage() {
     <div className="min-h-screen text-white pb-20">
       <PageHeader
         label="FIA Formula One World Championship"
-        title="2025 Grid Lineup"
-        description="Official 20-driver roster, championship standings, career milestones, and telemetry profiles."
+        title="2026 Grid Lineup"
+        description="Official driver roster, championship standings, career milestones, and telemetry profiles."
         accentColor="#e10600"
       >
         {/* Team Filter Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-1">
           {teams.map((tId) => {
-            const team = MOCK_TEAMS[tId];
+            const team = TEAMS_2026[tId];
             const active = selectedTeam === tId;
             return (
               <button
@@ -54,15 +55,19 @@ export default function DriversPage() {
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 uppercase tracking-wider">
             <Users size={14} className="text-[#00d2be]" />
-            <span>Showing {filteredStandings.length} Active Competitors</span>
+            <span>
+              {selectedTeam === 'ALL'
+                ? `${totalDrivers} Active Competitors`
+                : `Showing ${filteredStandings.length} of ${totalDrivers} Active Competitors`}
+            </span>
           </div>
         </div>
 
         <StaggeredGrid className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filteredStandings.map((s) => {
-            const driver = MOCK_DRIVERS[s.driverId];
-            const team = MOCK_TEAMS[s.teamId];
-            const career = MOCK_CAREER_STATS[s.driverId];
+            const driver = DRIVERS_2026[s.driverId];
+            const team = TEAMS_2026[s.teamId];
+            const career = CAREER_STATS_2026[s.driverId];
             if (!driver) return null;
 
             return (

@@ -19,7 +19,7 @@ export default function NewsPage() {
   return (
     <div className="min-h-screen bg-[#07080a] text-white">
       <PageHeader
-        label="F1 Live Editorial & Newsroom"
+        label="2026 Season Editorial & Newsroom"
         title="Headlines & Analysis"
         description="Real-time reports, technical breakdowns, driver interviews, and paddock debriefs."
       >

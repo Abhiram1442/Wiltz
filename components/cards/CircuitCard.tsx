@@ -2,7 +2,8 @@
 
 import { Circuit } from '@/types/f1';
 import Link from 'next/link';
-import { Trophy, Gauge, Compass, MapPin, ChevronRight, Flag } from 'lucide-react';
+import { Trophy, Gauge, Compass, MapPin, ChevronRight, Flag, CornerDownRight } from 'lucide-react';
+import { CIRCUIT_IMAGES } from '@/lib/circuit-media';
 
 interface CircuitCardProps {
   circuit: Circuit;
@@ -10,26 +11,34 @@ interface CircuitCardProps {
 
 export function CircuitCard({ circuit }: CircuitCardProps) {
   return (
-    <div className="group rounded-2xl f1-card-interactive flex flex-col justify-between overflow-hidden border border-white/10 hover:border-[#e10600]/60 transition-all duration-300">
+    <Link
+      href={`/circuits/${circuit.id}`}
+      className="group rounded-2xl f1-card-interactive flex flex-col justify-between overflow-hidden border border-white/10 hover:border-[#e10600]/60 transition-all duration-300"
+    >
       {/* Top Accent Blade */}
       <div className="h-1.5 w-full bg-gradient-to-r from-[#e10600] via-[#00d2be]/70 to-transparent relative z-20" />
 
       <div>
-        {/* Track Visual Stage */}
-        <div className="relative h-48 bg-gradient-to-b from-[#161a24] via-[#0d1017] to-[#0a0c10] flex items-center justify-center p-6 border-b border-white/5 overflow-hidden">
-          {/* Subtle Radar/Grid background */}
-          <div 
-            className="absolute inset-0 opacity-15 pointer-events-none"
-            style={{
-              backgroundImage: 'radial-gradient(rgba(255,255,255,0.25) 1px, transparent 1px)',
-              backgroundSize: '16px 16px',
-            }}
-          />
+        {/* Track Visual Stage with City Thumbnail */}
+        <div className="relative h-44 bg-gradient-to-b from-[#161a24] via-[#0d1017] to-[#0a0c10] flex items-center justify-center p-6 border-b border-white/5 overflow-hidden">
+          {/* City thumbnail background */}
+          {CIRCUIT_IMAGES[circuit.id] && (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={CIRCUIT_IMAGES[circuit.id]}
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-45 transition-opacity duration-500 group-hover:scale-105 transform"
+              loading="lazy"
+            />
+          )}
+
+          {/* Dark overlay for legibility */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0c10] via-[#0a0c10]/60 to-transparent pointer-events-none" />
 
           {/* Glowing Speed Beam */}
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#e10600]/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
 
-          {/* Centerpiece Vector/Emblem */}
+          {/* Centerpiece */}
           <div className="relative text-center z-10 transform group-hover:scale-105 transition-transform duration-500">
             <span className="text-5xl block mb-2 drop-shadow-md">{circuit.flagEmoji}</span>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/50 border border-white/10 text-xs font-mono font-bold text-[#00d2be] uppercase tracking-wider">
@@ -44,61 +53,54 @@ export function CircuitCard({ circuit }: CircuitCardProps) {
           </div>
         </div>
 
-        <div className="p-6">
+        <div className="p-5">
           {/* Circuit Title */}
-          <h3 className="font-black text-2xl text-white tracking-tight leading-snug mb-4 group-hover:text-[#e10600] transition-colors">
+          <h3 className="font-black text-xl text-white tracking-tight leading-snug mb-3 group-hover:text-[#e10600] transition-colors line-clamp-2">
             {circuit.name}
           </h3>
 
           {/* Telemetry Metric Grid */}
-          <div className="grid grid-cols-2 gap-2.5">
-            <div className="bg-black/40 border border-white/5 rounded-xl p-3">
+          <div className="grid grid-cols-3 gap-2">
+            <div className="bg-black/40 border border-white/5 rounded-xl p-2.5">
               <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider flex items-center gap-1">
-                <Compass size={11} className="text-[#00d2be]" />
-                <span>Track Length</span>
+                <Compass size={10} className="text-[#00d2be]" />
+                <span>Length</span>
               </div>
-              <div className="text-sm font-black font-mono text-white mt-1">
-                {circuit.trackLength} <span className="text-[10px] text-gray-400 font-normal">KM</span>
+              <div className="text-sm font-black font-mono text-white mt-0.5">
+                {circuit.trackLength}<span className="text-[9px] text-gray-500 font-normal ml-0.5">km</span>
               </div>
             </div>
 
-            <div className="bg-black/40 border border-white/5 rounded-xl p-3">
+            <div className="bg-black/40 border border-white/5 rounded-xl p-2.5">
               <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider flex items-center gap-1">
-                <Flag size={11} className="text-[#e10600]" />
-                <span>Total Laps</span>
+                <CornerDownRight size={10} className="text-yellow-400" />
+                <span>Turns</span>
               </div>
-              <div className="text-sm font-black font-mono text-white mt-1">
-                {circuit.laps} <span className="text-[10px] text-gray-400 font-normal">LAPS</span>
+              <div className="text-sm font-black font-mono text-white mt-0.5">
+                {circuit.turns ?? '—'}
               </div>
             </div>
 
-            <div className="bg-black/40 border border-white/5 rounded-xl p-3">
+            <div className="bg-black/40 border border-white/5 rounded-xl p-2.5">
               <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider flex items-center gap-1">
-                <Gauge size={11} className="text-yellow-400" />
-                <span>Race Distance</span>
+                <Flag size={10} className="text-[#e10600]" />
+                <span>Laps</span>
               </div>
-              <div className="text-sm font-black font-mono text-white mt-1">
-                {circuit.raceDistance} <span className="text-[10px] text-gray-400 font-normal">KM</span>
-              </div>
-            </div>
-
-            <div className="bg-black/40 border border-white/5 rounded-xl p-3">
-              <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Timezone</div>
-              <div className="text-xs font-black font-mono text-white mt-1 truncate">
-                {circuit.timezone.split('/')[1] || circuit.timezone}
+              <div className="text-sm font-black font-mono text-white mt-0.5">
+                {circuit.laps}
               </div>
             </div>
           </div>
 
           {/* Official Lap Record Badge */}
-          <div className="mt-4 p-3 bg-gradient-to-r from-purple-950/30 to-black/40 rounded-xl border border-purple-500/20 flex items-start gap-3">
-            <Trophy size={16} className="text-[#b388ff] shrink-0 mt-0.5" />
+          <div className="mt-3 p-2.5 bg-gradient-to-r from-purple-950/30 to-black/40 rounded-xl border border-purple-500/20 flex items-start gap-2.5">
+            <Trophy size={14} className="text-[#b388ff] shrink-0 mt-0.5" />
             <div className="text-xs">
               <div className="text-gray-400">
-                Official Lap Record: <span className="font-bold font-mono text-[#b388ff]">{circuit.lapRecord}</span>
+                Lap Record: <span className="font-bold font-mono text-[#b388ff]">{circuit.lapRecord}</span>
               </div>
-              <div className="text-[11px] text-gray-300 font-medium mt-0.5">
-                {circuit.lapRecordHolder} <span className="text-gray-500">({circuit.lapRecordYear})</span>
+              <div className="text-[10px] text-gray-500 font-medium mt-0.5">
+                {circuit.lapRecordHolder} ({circuit.lapRecordYear})
               </div>
             </div>
           </div>
@@ -106,10 +108,10 @@ export function CircuitCard({ circuit }: CircuitCardProps) {
       </div>
 
       {/* Action Footer */}
-      <div className="px-6 py-3 bg-black/40 border-t border-white/5 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-gray-400 group-hover:text-white transition">
-        <span>Circuit Geometry & DRS Zones</span>
+      <div className="px-5 py-3 bg-black/40 border-t border-white/5 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-gray-400 group-hover:text-white transition">
+        <span>Circuit Profile</span>
         <ChevronRight size={14} className="text-[#e10600] transform group-hover:translate-x-1 transition-transform" />
       </div>
-    </div>
+    </Link>
   );
 }

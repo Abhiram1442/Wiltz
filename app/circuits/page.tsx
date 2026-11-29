@@ -1,23 +1,23 @@
-import { MOCK_CIRCUITS } from '@/lib/mock-data';
+import { CIRCUITS_2026 } from '@/lib/f1-2026-data';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { StaggeredGrid } from '@/components/layout/StaggeredGrid';
 import { CircuitCard } from '@/components/cards/CircuitCard';
 import { Compass } from 'lucide-react';
 
 export const metadata = {
-  title: 'Circuits & Grand Prix Venues — WILTZ F1',
-  description: 'Formula 1 racing circuits, lap records, track lengths, number of laps, and race distances.',
+  title: '2026 Circuits — WILTZ F1',
+  description: 'All 2026 FIA Formula One World Championship circuits — track lengths, lap records, corner profiles, and race distances.',
 };
 
 export default function CircuitsPage() {
-  const circuits = Object.values(MOCK_CIRCUITS);
+  const circuits = Object.values(CIRCUITS_2026);
 
   return (
     <div className="min-h-screen text-white pb-20">
       <PageHeader
         label="Global Championship Venues"
-        title="2025 Circuits"
-        description="Circuit telemetry, track geometry, lap records, race distances, and corner profiles."
+        title="2026 Circuits"
+        description="Track telemetry, circuit geometry, lap records, race distances, and corner profiles for every venue on the 2026 calendar."
         accentColor="#e10600"
       />
 

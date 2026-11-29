@@ -62,6 +62,9 @@ export interface Team {
   carImageUrl?: string;
   teamPrincipal?: string;
   championships?: number;
+  founded?: number;
+  firstEntry?: number;
+  about?: string;
 }
 
 export interface Circuit {
