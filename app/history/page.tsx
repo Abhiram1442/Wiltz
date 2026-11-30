@@ -135,6 +135,7 @@ const F1_ERAS: Era[] = [
 ];
 
 interface Champion {
+  id: string;
   name: string;
   titles: number;
   years: string;
@@ -143,16 +144,16 @@ interface Champion {
 }
 
 const NOTABLE_CHAMPIONS: Champion[] = [
-  { name: 'Juan Manuel Fangio', titles: 5, years: '1951-1957', nationality: 'Argentine', color: '#6692FF' },
-  { name: 'Michael Schumacher', titles: 7, years: '1994-2004', nationality: 'German', color: '#E8002D' },
-  { name: 'Lewis Hamilton', titles: 7, years: '2008-2020', nationality: 'British', color: '#27F4D2' },
-  { name: 'Max Verstappen', titles: 4, years: '2021-2024', nationality: 'Dutch', color: '#3671C6' },
-  { name: 'Alain Prost', titles: 4, years: '1985-1993', nationality: 'French', color: '#FF8000' },
-  { name: 'Sebastian Vettel', titles: 4, years: '2010-2013', nationality: 'German', color: '#1E41FF' },
-  { name: 'Ayrton Senna', titles: 3, years: '1988-1991', nationality: 'Brazilian', color: '#ffd700' },
-  { name: 'Jackie Stewart', titles: 3, years: '1969-1973', nationality: 'British', color: '#005AFF' },
-  { name: 'Niki Lauda', titles: 3, years: '1975-1984', nationality: 'Austrian', color: '#E10600' },
-  { name: 'Nelson Piquet', titles: 3, years: '1981-1987', nationality: 'Brazilian', color: '#00d2be' },
+  { id: 'juan-manuel-fangio', name: 'Juan Manuel Fangio', titles: 5, years: '1951-1957', nationality: 'Argentine', color: '#6692FF' },
+  { id: 'michael-schumacher', name: 'Michael Schumacher', titles: 7, years: '1994-2004', nationality: 'German', color: '#E8002D' },
+  { id: 'lewis-hamilton', name: 'Lewis Hamilton', titles: 7, years: '2008-2020', nationality: 'British', color: '#27F4D2' },
+  { id: 'max-verstappen', name: 'Max Verstappen', titles: 4, years: '2021-2024', nationality: 'Dutch', color: '#3671C6' },
+  { id: 'alain-prost', name: 'Alain Prost', titles: 4, years: '1985-1993', nationality: 'French', color: '#FF8000' },
+  { id: 'sebastian-vettel', name: 'Sebastian Vettel', titles: 4, years: '2010-2013', nationality: 'German', color: '#1E41FF' },
+  { id: 'ayrton-senna', name: 'Ayrton Senna', titles: 3, years: '1988-1991', nationality: 'Brazilian', color: '#ffd700' },
+  { id: 'jackie-stewart', name: 'Jackie Stewart', titles: 3, years: '1969-1973', nationality: 'British', color: '#005AFF' },
+  { id: 'niki-lauda', name: 'Niki Lauda', titles: 3, years: '1975-1984', nationality: 'Austrian', color: '#E10600' },
+  { id: 'nelson-piquet', name: 'Nelson Piquet', titles: 3, years: '1981-1987', nationality: 'Brazilian', color: '#00d2be' },
 ];
 
 interface RegulationMilestone {
@@ -314,9 +315,10 @@ export default function HistoryPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {NOTABLE_CHAMPIONS.map((champ) => (
-            <div
-              key={champ.name}
-              className="relative bg-[#0e1015] border border-white/[0.06] rounded-xl overflow-hidden hover:border-white/[0.12] transition-all group"
+            <Link
+              key={champ.id}
+              href={`/history/${champ.id}`}
+              className="relative bg-[#0e1015] border border-white/[0.06] rounded-xl overflow-hidden hover:border-white/[0.15] hover:scale-[1.02] transition-all duration-300 group"
             >
               <div className="h-1 w-full" style={{ background: `linear-gradient(90deg, ${champ.color}, ${champ.color}44 70%, transparent)` }} />
               <div className="p-5">
@@ -347,8 +349,14 @@ export default function HistoryPage() {
                     }}
                   />
                 </div>
+
+                {/* View Profile indicator on hover */}
+                <div className="mt-3 flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ color: champ.color }}>
+                  <span>View Profile</span>
+                  <ArrowRight size={10} />
+                </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </section>

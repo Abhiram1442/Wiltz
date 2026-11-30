@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
 import { TEAMS_2026, DRIVERS_2026, CONSTRUCTOR_STANDINGS_2026, DRIVER_STANDINGS_2026 } from '@/lib/f1-2026-data';
+import { getTeamPrincipal } from '@/lib/team-principals';
 import Link from 'next/link';
-import { ArrowLeft, Gauge, Cpu, MapPin, Globe, Trophy, Users, Wrench, BarChart3, Flag, Calendar, BookOpen, Milestone } from 'lucide-react';
+import { ArrowLeft, Gauge, Cpu, MapPin, Globe, Trophy, Users, Wrench, BarChart3, Flag, Calendar, BookOpen, Milestone, Briefcase } from 'lucide-react';
 
 interface TeamPageProps {
   params: Promise<{ teamId: string }>;
@@ -25,6 +26,7 @@ export default async function TeamProfilePage({ params }: TeamPageProps) {
   const standing = CONSTRUCTOR_STANDINGS_2026.find(s => s.teamId === team.id);
   const teamDrivers = team.drivers.map(id => DRIVERS_2026[id]).filter(Boolean);
   const teamColor = team.color || '#e10600';
+  const principal = getTeamPrincipal(teamId);
 
   return (
     <div className="min-h-screen text-white pb-20">
@@ -297,26 +299,111 @@ export default async function TeamProfilePage({ params }: TeamPageProps) {
           </section>
         )}
 
-        {/* Team Principal */}
+        {/* Team Principal — Enhanced */}
         {team.teamPrincipal && (
-          <section className="bg-[#0D0F14]/90 backdrop-blur-xl border border-white/[0.08] rounded-xl p-6">
-            <div className="flex items-center gap-2 mb-3">
-              <Users size={14} className="text-gray-500" />
-              <h2 className="text-xs font-bold text-[#a1a8b3] uppercase tracking-widest">Team Leadership</h2>
-            </div>
-            <div className="flex items-center gap-4">
-              <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center text-lg font-black border border-white/10"
-                style={{
-                  background: `linear-gradient(135deg, ${teamColor}15, transparent)`,
-                  color: teamColor,
-                }}
-              >
-                {team.teamPrincipal.charAt(0)}
+          <section
+            className="relative bg-[#0D0F14]/90 backdrop-blur-xl border border-white/[0.08] rounded-xl overflow-hidden"
+            style={{ boxShadow: `0 0 60px -20px ${teamColor}10` }}
+          >
+            {/* Team color accent stripe */}
+            <div
+              className="h-1 w-full"
+              style={{ background: `linear-gradient(90deg, ${teamColor}, ${teamColor}44 60%, transparent)` }}
+            />
+
+            {/* Background aura */}
+            <div
+              className="absolute -top-16 -right-16 w-64 h-64 rounded-full blur-[80px] opacity-[0.04] pointer-events-none"
+              style={{ backgroundColor: teamColor }}
+            />
+
+            <div className="p-6 relative z-10">
+              <div className="flex items-center gap-2 mb-5">
+                <Users size={14} style={{ color: teamColor }} />
+                <h2 className="text-xs font-bold uppercase tracking-widest" style={{ color: teamColor }}>
+                  Team Leadership
+                </h2>
               </div>
-              <div>
-                <div className="text-base font-bold text-white">{team.teamPrincipal}</div>
-                <div className="text-xs text-gray-400">Team Principal</div>
+
+              <div className="flex flex-col sm:flex-row gap-5">
+                {/* Principal image or initials */}
+                <div className="shrink-0">
+                  {principal?.imageUrl ? (
+                    <img
+                      src={principal.imageUrl}
+                      alt={principal.name}
+                      className="w-24 h-24 rounded-xl object-cover object-top border border-white/10 shadow-lg"
+                    />
+                  ) : (
+                    <div
+                      className="w-24 h-24 rounded-xl flex items-center justify-center text-3xl font-black border border-white/10"
+                      style={{
+                        background: `linear-gradient(135deg, ${teamColor}20, ${teamColor}05)`,
+                        color: teamColor,
+                      }}
+                    >
+                      {team.teamPrincipal.split(' ').map(w => w[0]).join('')}
+                    </div>
+                  )}
+                </div>
+
+                {/* Principal details */}
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-xl font-black text-white leading-tight">
+                    {principal?.name || team.teamPrincipal}
+                  </h3>
+                  <p className="text-sm font-bold mt-0.5" style={{ color: teamColor }}>
+                    {principal?.fullTitle || 'Team Principal'}
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-xs text-[#a1a8b3]">
+                    {principal?.nationality && (
+                      <span className="flex items-center gap-1">
+                        <Globe size={11} className="text-gray-500" />
+                        {principal.nationality}
+                      </span>
+                    )}
+                    {principal?.yearsAsTP && (
+                      <span
+                        className="px-2 py-0.5 rounded-md text-[10px] font-bold font-mono border"
+                        style={{
+                          borderColor: `${teamColor}30`,
+                          backgroundColor: `${teamColor}10`,
+                          color: teamColor,
+                        }}
+                      >
+                        {principal.yearsAsTP}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Bio */}
+                  {principal?.bio && (
+                    <p className="text-sm text-gray-400 leading-relaxed mt-3">
+                      {principal.bio}
+                    </p>
+                  )}
+
+                  {/* Previous Roles */}
+                  {principal?.previousRoles && principal.previousRoles.length > 0 && (
+                    <div className="mt-4 pt-3 border-t border-white/5">
+                      <div className="flex items-center gap-1.5 text-[10px] text-gray-500 uppercase tracking-wider font-bold mb-2">
+                        <Briefcase size={10} />
+                        <span>Previous Roles</span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {principal.previousRoles.map(role => (
+                          <span
+                            key={role}
+                            className="px-2 py-0.5 text-[10px] font-bold rounded-md bg-white/[0.04] text-gray-400 border border-white/[0.06]"
+                          >
+                            {role}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </section>
@@ -441,7 +528,7 @@ export default async function TeamProfilePage({ params }: TeamPageProps) {
                 </p>
               </div>
 
-              {/* Team Principal Detail (enhanced) */}
+              {/* Team Principal Detail (compact) */}
               {team.teamPrincipal && (
                 <div className="mt-6 pt-6 border-t border-white/5">
                   <div className="flex items-center gap-4">
@@ -452,15 +539,17 @@ export default async function TeamProfilePage({ params }: TeamPageProps) {
                         color: teamColor,
                       }}
                     >
-                      {team.teamPrincipal.charAt(0)}
+                      {team.teamPrincipal.split(' ').map(w => w[0]).join('')}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="text-sm font-bold text-white">{team.teamPrincipal}</div>
-                      <div className="text-xs text-gray-500">Team Principal & CEO</div>
+                      <div className="text-sm font-bold text-white">{principal?.name || team.teamPrincipal}</div>
+                      <div className="text-xs text-gray-500">{principal?.fullTitle || 'Team Principal'}</div>
                     </div>
-                    <div className="text-[10px] font-mono text-gray-600 uppercase tracking-wider">
-                      Leadership
-                    </div>
+                    {principal?.yearsAsTP && (
+                      <div className="text-[10px] font-mono font-bold uppercase tracking-wider" style={{ color: teamColor }}>
+                        {principal.yearsAsTP}
+                      </div>
+                    )}
                   </div>
                 </div>
               )}

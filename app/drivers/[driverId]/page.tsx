@@ -1,8 +1,13 @@
 import { notFound } from 'next/navigation';
 import { DRIVERS_2026, TEAMS_2026, DRIVER_STANDINGS_2026, CAREER_STATS_2026 } from '@/lib/f1-2026-data';
+import { DRIVER_PROFILES } from '@/lib/driver-profiles';
 import { PointsBar } from '@/components/layout/PointsBar';
 import Link from 'next/link';
-import { ArrowLeft, Trophy, Zap, ChevronRight, User, Award, Flag, Timer } from 'lucide-react';
+import {
+  ArrowLeft, Trophy, Zap, ChevronRight, User, Award, Flag,
+  MapPin, Ruler, Weight, Globe2, Heart, Gamepad2, GraduationCap,
+  Users, Baby, Milestone, Car,
+} from 'lucide-react';
 
 // ------------------------------------------------------------------
 // Driver Biographies
@@ -72,6 +77,8 @@ export default async function DriverProfilePage({ params }: DriverPageProps) {
   const career = CAREER_STATS_2026[driver.id];
   const leaderPoints = DRIVER_STANDINGS_2026[0]?.points ?? 402;
   const bio = getDriverBio(driver.id);
+  const profile = DRIVER_PROFILES[driver.id];
+  const teamColor = team?.color || '#e10600';
 
   return (
     <div className="min-h-screen text-white pb-20">
@@ -195,13 +202,318 @@ export default async function DriverProfilePage({ params }: DriverPageProps) {
       )}
 
       {/* ------------------------------------------------------------------ */}
+      {/* Personal Info Card                                                  */}
+      {/* ------------------------------------------------------------------ */}
+      {profile && (
+        <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
+          <div className="animate-fade-up bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6" style={{ animationDelay: '100ms' }}>
+            <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-gray-400 mb-5">
+              <MapPin size={14} style={{ color: teamColor }} />
+              Personal Info
+            </h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+              {/* Hometown */}
+              <div className="bg-[#0a0c10] border border-white/[0.06] rounded-xl p-3.5 animate-fade-up" style={{ animationDelay: '150ms' }}>
+                <div className="flex items-center gap-2 mb-2">
+                  <MapPin size={12} className="text-gray-500" />
+                  <span className="text-[9px] font-bold text-gray-500 uppercase tracking-wider">Hometown</span>
+                </div>
+                <div className="text-sm font-semibold text-white">{profile.hometown}</div>
+              </div>
+
+              {/* Height */}
+              <div className="bg-[#0a0c10] border border-white/[0.06] rounded-xl p-3.5 animate-fade-up" style={{ animationDelay: '175ms' }}>
+                <div className="flex items-center gap-2 mb-2">
+                  <Ruler size={12} className="text-gray-500" />
+                  <span className="text-[9px] font-bold text-gray-500 uppercase tracking-wider">Height</span>
+                </div>
+                <div className="text-sm font-semibold text-white">{profile.height}</div>
+              </div>
+
+              {/* Weight */}
+              <div className="bg-[#0a0c10] border border-white/[0.06] rounded-xl p-3.5 animate-fade-up" style={{ animationDelay: '200ms' }}>
+                <div className="flex items-center gap-2 mb-2">
+                  <Weight size={12} className="text-gray-500" />
+                  <span className="text-[9px] font-bold text-gray-500 uppercase tracking-wider">Weight</span>
+                </div>
+                <div className="text-sm font-semibold text-white">{profile.weight}</div>
+              </div>
+
+              {/* Languages */}
+              <div className="bg-[#0a0c10] border border-white/[0.06] rounded-xl p-3.5 animate-fade-up" style={{ animationDelay: '225ms' }}>
+                <div className="flex items-center gap-2 mb-2">
+                  <Globe2 size={12} className="text-gray-500" />
+                  <span className="text-[9px] font-bold text-gray-500 uppercase tracking-wider">Languages</span>
+                </div>
+                <div className="text-sm font-semibold text-white">{profile.personalDetails.languages.join(', ')}</div>
+              </div>
+
+              {/* Nickname */}
+              {profile.personalDetails.nickname && (
+                <div className="bg-[#0a0c10] border border-white/[0.06] rounded-xl p-3.5 animate-fade-up" style={{ animationDelay: '250ms' }}>
+                  <div className="flex items-center gap-2 mb-2">
+                    <Zap size={12} className="text-gray-500" />
+                    <span className="text-[9px] font-bold text-gray-500 uppercase tracking-wider">Nickname</span>
+                  </div>
+                  <div className="text-sm font-semibold" style={{ color: teamColor }}>&ldquo;{profile.personalDetails.nickname}&rdquo;</div>
+                </div>
+              )}
+
+              {/* Hobbies */}
+              <div className="col-span-2 sm:col-span-2 lg:col-span-3 bg-[#0a0c10] border border-white/[0.06] rounded-xl p-3.5 animate-fade-up" style={{ animationDelay: '275ms' }}>
+                <div className="flex items-center gap-2 mb-2">
+                  <Gamepad2 size={12} className="text-gray-500" />
+                  <span className="text-[9px] font-bold text-gray-500 uppercase tracking-wider">Hobbies & Interests</span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {profile.personalDetails.hobbies.map((hobby) => (
+                    <span
+                      key={hobby}
+                      className="px-2.5 py-1 rounded-full text-xs font-medium border"
+                      style={{
+                        borderColor: `${teamColor}25`,
+                        backgroundColor: `${teamColor}08`,
+                        color: '#a1a8b3',
+                      }}
+                    >
+                      {hobby}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Education */}
+              {profile.personalDetails.education && (
+                <div className="col-span-2 sm:col-span-1 bg-[#0a0c10] border border-white/[0.06] rounded-xl p-3.5 animate-fade-up" style={{ animationDelay: '300ms' }}>
+                  <div className="flex items-center gap-2 mb-2">
+                    <GraduationCap size={12} className="text-gray-500" />
+                    <span className="text-[9px] font-bold text-gray-500 uppercase tracking-wider">Education</span>
+                  </div>
+                  <div className="text-sm font-semibold text-white">{profile.personalDetails.education}</div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ------------------------------------------------------------------ */}
+      {/* Family & Background                                                 */}
+      {/* ------------------------------------------------------------------ */}
+      {profile && (
+        <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
+          <div className="animate-fade-up bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6" style={{ animationDelay: '200ms' }}>
+            <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-gray-400 mb-5">
+              <Users size={14} style={{ color: teamColor }} />
+              Family & Background
+            </h2>
+
+            <div className="grid sm:grid-cols-2 gap-4">
+              {/* Family members */}
+              <div className="space-y-3">
+                {profile.family.father && (
+                  <div className="flex items-start gap-3 animate-fade-up" style={{ animationDelay: '250ms' }}>
+                    <div className="mt-0.5 w-7 h-7 rounded-lg bg-[#0a0c10] border border-white/[0.06] flex items-center justify-center shrink-0">
+                      <User size={12} className="text-gray-500" />
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Father</div>
+                      <div className="text-sm text-gray-200">{profile.family.father}</div>
+                    </div>
+                  </div>
+                )}
+
+                {profile.family.mother && (
+                  <div className="flex items-start gap-3 animate-fade-up" style={{ animationDelay: '275ms' }}>
+                    <div className="mt-0.5 w-7 h-7 rounded-lg bg-[#0a0c10] border border-white/[0.06] flex items-center justify-center shrink-0">
+                      <Heart size={12} className="text-gray-500" />
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Mother</div>
+                      <div className="text-sm text-gray-200">{profile.family.mother}</div>
+                    </div>
+                  </div>
+                )}
+
+                {profile.family.siblings && (
+                  <div className="flex items-start gap-3 animate-fade-up" style={{ animationDelay: '300ms' }}>
+                    <div className="mt-0.5 w-7 h-7 rounded-lg bg-[#0a0c10] border border-white/[0.06] flex items-center justify-center shrink-0">
+                      <Users size={12} className="text-gray-500" />
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Siblings</div>
+                      <div className="text-sm text-gray-200">{profile.family.siblings}</div>
+                    </div>
+                  </div>
+                )}
+
+                {profile.family.partner && (
+                  <div className="flex items-start gap-3 animate-fade-up" style={{ animationDelay: '325ms' }}>
+                    <div className="mt-0.5 w-7 h-7 rounded-lg bg-[#0a0c10] border border-white/[0.06] flex items-center justify-center shrink-0">
+                      <Heart size={12} style={{ color: teamColor }} />
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Partner</div>
+                      <div className="text-sm text-gray-200">{profile.family.partner}</div>
+                    </div>
+                  </div>
+                )}
+
+                {profile.family.children && (
+                  <div className="flex items-start gap-3 animate-fade-up" style={{ animationDelay: '350ms' }}>
+                    <div className="mt-0.5 w-7 h-7 rounded-lg bg-[#0a0c10] border border-white/[0.06] flex items-center justify-center shrink-0">
+                      <Baby size={12} className="text-gray-500" />
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Children</div>
+                      <div className="text-sm text-gray-200">{profile.family.children}</div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Family background */}
+              {profile.family.familyBackground && (
+                <div className="animate-fade-up" style={{ animationDelay: '375ms' }}>
+                  <div
+                    className="h-full rounded-xl p-4 border"
+                    style={{
+                      borderColor: `${teamColor}15`,
+                      background: `linear-gradient(135deg, ${teamColor}06, transparent)`,
+                    }}
+                  >
+                    <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">Background</div>
+                    <p className="text-sm leading-relaxed text-gray-300">{profile.family.familyBackground}</p>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ------------------------------------------------------------------ */}
+      {/* Career Timeline                                                     */}
+      {/* ------------------------------------------------------------------ */}
+      {profile && (
+        <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
+          <div className="animate-fade-up bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6" style={{ animationDelay: '300ms' }}>
+            <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-gray-400 mb-6">
+              <Milestone size={14} style={{ color: teamColor }} />
+              Career Timeline
+            </h2>
+
+            <div className="relative pl-6 border-l-2 space-y-5" style={{ borderColor: `${teamColor}30` }}>
+              {/* Junior Formulae */}
+              {profile.careerHistory.juniorFormulae.map((achievement, i) => (
+                <div key={achievement} className="relative animate-fade-up" style={{ animationDelay: `${350 + i * 50}ms` }}>
+                  <div
+                    className="absolute -left-[25px] top-1 w-3 h-3 rounded-full border-2"
+                    style={{ borderColor: `${teamColor}60`, backgroundColor: `${teamColor}20` }}
+                  />
+                  <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Junior Formula</div>
+                  <div className="text-sm text-gray-200 font-medium">{achievement}</div>
+                </div>
+              ))}
+
+              {/* F1 Debut */}
+              <div className="relative animate-fade-up" style={{ animationDelay: `${350 + profile.careerHistory.juniorFormulae.length * 50}ms` }}>
+                <div
+                  className="absolute -left-[25px] top-1 w-3 h-3 rounded-full border-2"
+                  style={{ borderColor: teamColor, backgroundColor: `${teamColor}40` }}
+                />
+                <div className="text-xs font-mono font-bold" style={{ color: teamColor }}>F1 Debut</div>
+                <div className="text-sm text-gray-200 font-medium">{profile.careerHistory.f1Debut}</div>
+              </div>
+
+              {/* Previous Teams */}
+              {profile.careerHistory.previousTeams.map((teamEntry, i) => (
+                <div
+                  key={teamEntry}
+                  className="relative animate-fade-up"
+                  style={{ animationDelay: `${400 + profile.careerHistory.juniorFormulae.length * 50 + i * 50}ms` }}
+                >
+                  <div
+                    className="absolute -left-[25px] top-1 w-3 h-3 rounded-full border-2"
+                    style={{ borderColor: `${teamColor}60`, backgroundColor: `${teamColor}20` }}
+                  />
+                  <div className="flex items-center gap-2">
+                    <Car size={12} className="text-gray-500" />
+                    <span className="text-sm text-gray-200 font-medium">{teamEntry}</span>
+                  </div>
+                </div>
+              ))}
+
+              {/* Current Team */}
+              <div className="relative animate-fade-up" style={{ animationDelay: `${500 + profile.careerHistory.juniorFormulae.length * 50 + profile.careerHistory.previousTeams.length * 50}ms` }}>
+                <div
+                  className="absolute -left-[25px] top-1 w-3 h-3 rounded-full border-2"
+                  style={{ borderColor: teamColor, backgroundColor: teamColor }}
+                />
+                <div className="text-xs font-mono font-bold" style={{ color: teamColor }}>2026 - Present</div>
+                <div className="text-sm text-white font-bold">{team?.name}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ------------------------------------------------------------------ */}
+      {/* Racing Style & Career Highlight                                     */}
+      {/* ------------------------------------------------------------------ */}
+      {profile && (
+        <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
+          <div className="grid sm:grid-cols-2 gap-6">
+            {/* Racing Style */}
+            <div
+              className="animate-fade-up bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6"
+              style={{ animationDelay: '400ms' }}
+            >
+              <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-gray-400 mb-4">
+                <Zap size={14} style={{ color: teamColor }} />
+                Racing Style
+              </h2>
+              <p className="text-[15px] leading-relaxed text-gray-300">{profile.careerHistory.racingStyle}</p>
+            </div>
+
+            {/* Career Highlight */}
+            <div
+              className="animate-fade-up relative overflow-hidden rounded-2xl border"
+              style={{
+                animationDelay: '450ms',
+                borderColor: `${teamColor}20`,
+                background: `linear-gradient(135deg, #0e1015 0%, ${teamColor}08 50%, #14171f 100%)`,
+              }}
+            >
+              {/* Decorative quote mark */}
+              <div
+                className="absolute top-3 right-4 text-[5rem] font-serif leading-none select-none pointer-events-none opacity-[0.06]"
+                style={{ color: teamColor }}
+              >
+                &ldquo;
+              </div>
+              <div className="relative z-10 p-6">
+                <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-gray-400 mb-4">
+                  <Trophy size={14} className="text-[#ffd700]" />
+                  Career Highlight
+                </h2>
+                <p className="text-[15px] leading-relaxed text-white font-medium italic">
+                  {profile.careerHistory.careerHighlight}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ------------------------------------------------------------------ */}
       {/* Stats Section                                                       */}
       {/* ------------------------------------------------------------------ */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
         <div className="grid sm:grid-cols-2 gap-6">
           {/* 2026 Season */}
           {standing && (
-            <div className="animate-fade-up bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6" style={{ animationDelay: '100ms' }}>
+            <div className="animate-fade-up bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6" style={{ animationDelay: '500ms' }}>
               <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-gray-400 mb-4">
                 <Flag size={14} className="text-[#e10600]" />
                 2026 Season
@@ -235,7 +547,7 @@ export default async function DriverProfilePage({ params }: DriverPageProps) {
 
           {/* Career Stats */}
           {career && (
-            <div className="animate-fade-up bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6" style={{ animationDelay: '200ms' }}>
+            <div className="animate-fade-up bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6" style={{ animationDelay: '550ms' }}>
               <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-gray-400 mb-4">
                 <Award size={14} className="text-yellow-400" />
                 Career Statistics
@@ -271,7 +583,7 @@ export default async function DriverProfilePage({ params }: DriverPageProps) {
           <Link
             href={`/teams/${driver.teamId}`}
             className="animate-fade-up group mt-6 flex items-center justify-between p-5 rounded-2xl bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] hover:border-[#e10600]/40 transition-all"
-            style={{ animationDelay: '300ms' }}
+            style={{ animationDelay: '600ms' }}
           >
             <div className="flex items-center gap-4">
               <div

@@ -58,10 +58,8 @@ export function Navigation() {
         <div className="flex items-center justify-between h-14 gap-4">
           {/* Brand */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className="group-hover:scale-105 transition-transform duration-300">
-              <rect width="32" height="32" rx="8" fill="#E10600"/>
-              <path d="M7 8L11.5 24H14.5L17 14L19.5 24H22.5L27 8H24L21 20L18.5 8H15.5L13 20L10 8H7Z" fill="white"/>
-            </svg>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt="WILTZ" width={36} height={36} className="rounded-lg group-hover:scale-105 transition-transform duration-300" />
             <div className="flex items-baseline gap-1.5">
               <span className="text-white font-black text-base tracking-tight uppercase">WILTZ</span>
               <span className="text-[9px] font-mono font-bold text-gray-500 tracking-widest uppercase hidden sm:inline">

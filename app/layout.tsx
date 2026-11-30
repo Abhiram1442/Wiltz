@@ -41,10 +41,8 @@ export default function RootLayout({
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
               <div className="md:col-span-1">
                 <div className="flex items-center gap-2.5 mb-3">
-                  <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="32" height="32" rx="8" fill="#E10600"/>
-                    <path d="M7 8L11.5 24H14.5L17 14L19.5 24H22.5L27 8H24L21 20L18.5 8H15.5L13 20L10 8H7Z" fill="white"/>
-                  </svg>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/logo.png" alt="WILTZ" width={32} height={32} className="rounded-lg" />
                   <div>
                     <span className="font-black text-sm text-white uppercase tracking-tight block leading-none">WILTZ</span>
                     <span className="text-[9px] font-mono text-gray-500 uppercase tracking-widest">Motorsport</span>

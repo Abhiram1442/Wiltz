@@ -4,6 +4,7 @@ import { Circuit } from '@/types/f1';
 import Link from 'next/link';
 import { Trophy, Gauge, Compass, MapPin, ChevronRight, Flag, CornerDownRight } from 'lucide-react';
 import { CIRCUIT_IMAGES } from '@/lib/circuit-media';
+import { CIRCUIT_SVG_PATHS } from '@/lib/circuit-maps';
 
 interface CircuitCardProps {
   circuit: Circuit;
@@ -37,6 +38,13 @@ export function CircuitCard({ circuit }: CircuitCardProps) {
 
           {/* Glowing Speed Beam */}
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#e10600]/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />
+
+          {/* Track map silhouette */}
+          {CIRCUIT_SVG_PATHS[circuit.id] && (
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="absolute inset-0 w-full h-full p-6 opacity-15 group-hover:opacity-30 transition-opacity duration-500 pointer-events-none">
+              <path d={CIRCUIT_SVG_PATHS[circuit.id]} stroke="#e10600" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+            </svg>
+          )}
 
           {/* Centerpiece */}
           <div className="relative text-center z-10 transform group-hover:scale-105 transition-transform duration-500">

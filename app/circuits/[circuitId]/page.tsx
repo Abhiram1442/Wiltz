@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { CIRCUITS_2026, CALENDAR_2026, DRIVERS_2026, TEAMS_2026 } from '@/lib/f1-2026-data';
 import { CIRCUIT_IMAGES, CIRCUIT_PLACES, type PlaceType } from '@/lib/circuit-media';
+import { CIRCUIT_SVG_PATHS } from '@/lib/circuit-maps';
 import {
   ArrowLeft, MapPin, Trophy, Gauge, Flag, CornerDownRight, Timer, Ruler,
   Zap, Wind, Mountain, Building2, TreePine, Camera, Waves, Landmark as LandmarkIcon,
@@ -299,6 +300,29 @@ export default async function CircuitDetailPage({ params }: Props) {
                 </div>
               </div>
             </div>
+
+            {/* Track layout diagram */}
+            {CIRCUIT_SVG_PATHS[circuitId] && (
+              <div className="rounded-2xl border border-white/10 bg-[#0D0F14] p-6">
+                <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-[#e10600] mb-4 flex items-center gap-2">
+                  <Flag size={14} />
+                  Track Layout
+                </h2>
+                <div className="flex items-center justify-center py-4">
+                  <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-w-sm h-auto">
+                    <path d={CIRCUIT_SVG_PATHS[circuitId]} stroke="#e10600" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity={0.9} />
+                    <path d={CIRCUIT_SVG_PATHS[circuitId]} stroke="#e10600" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity={0.08} />
+                  </svg>
+                </div>
+                <div className="flex items-center justify-center gap-6 text-xs font-mono text-gray-500 mt-2">
+                  <span>{circuit.trackLength} km</span>
+                  <span className="text-white/20">|</span>
+                  <span>{circuit.turns ?? '—'} turns</span>
+                  <span className="text-white/20">|</span>
+                  <span>{characteristics.type}</span>
+                </div>
+              </div>
+            )}
 
             {/* Circuit characteristics */}
             <div className="rounded-2xl border border-white/10 bg-[#0D0F14] p-6">

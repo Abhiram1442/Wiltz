@@ -271,3 +271,43 @@ export interface DriverCareerStats {
   careerPoints?: number;
   debutYear?: number;
 }
+
+// ============================================================
+// Driver Profile — Extended biographical & career data
+// ============================================================
+
+export interface DriverProfileFamily {
+  father?: string;
+  mother?: string;
+  siblings?: string;
+  partner?: string;
+  children?: string;
+  familyBackground?: string;
+}
+
+export interface DriverProfileCareerHistory {
+  juniorFormulae: string[];
+  f1Debut: string;
+  previousTeams: string[];
+  careerHighlight: string;
+  racingStyle: string;
+}
+
+export interface DriverProfilePersonalDetails {
+  hobbies: string[];
+  education?: string;
+  languages: string[];
+  nickname?: string;
+  helmet?: string;
+}
+
+export interface DriverProfile {
+  driverId: string;
+  fullName: string;
+  hometown: string;
+  height: string;
+  weight: string;
+  family: DriverProfileFamily;
+  careerHistory: DriverProfileCareerHistory;
+  personalDetails: DriverProfilePersonalDetails;
+}

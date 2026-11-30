@@ -11,6 +11,7 @@ import {
   DATA_META,
 } from '@/lib/f1-2026-data';
 import { MOCK_NEWS_ARTICLES } from '@/lib/mock-news';
+import { F1OpeningAnimation } from '@/components/hero/F1OpeningAnimation';
 import { VideoHero } from '@/components/hero/VideoHero';
 import { CountdownTimer } from '@/components/layout/CountdownTimer';
 import { PointsBar } from '@/components/layout/PointsBar';
@@ -44,6 +45,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen text-[#F4F6F8] bg-[#07080a] pb-24 selection:bg-[#E10600] selection:text-white">
+      <F1OpeningAnimation />
 
       {/* ── HERO ── */}
       <section className="relative min-h-[680px] bg-[#050607] overflow-hidden border-b border-white/[0.06] flex items-center">
