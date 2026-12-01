@@ -1,109 +1,105 @@
 @import "tailwindcss";
 
 :root {
-  --wiltz-bg: #07080a;
-  --wiltz-surface-1: #0e1015;
-  --wiltz-surface-2: #14171f;
+  /* Ink-dark neutral ramp */
+  --w-bg: #0a0b0f;
+  --w-surface: #101218;
+  --w-raised: #181a22;
+  --w-border: rgba(238, 240, 245, 0.08);
+
+  /* Text roles */
+  --w-text: #eef0f5;
+  --w-text-secondary: #a3a9b8;
+  --w-text-muted: #6b7280;
+
+  /* One accent */
+  --w-red: #e10600;
+
+  /* Semantic */
+  --w-positive: #4cc38a;
+  --w-negative: #e5484d;
+
+  /* Legacy aliases — keep components working */
+  --wiltz-bg: var(--w-bg);
+  --wiltz-surface-1: var(--w-surface);
+  --wiltz-surface-2: var(--w-raised);
   --wiltz-surface-3: #1c202c;
-  --wiltz-red: #e10600;
-  --wiltz-red-hover: #ff1801;
+  --wiltz-red: var(--w-red);
+  --wiltz-red-hover: #c80500;
   --wiltz-cyan: #00d2be;
   --wiltz-yellow: #ffd700;
-  --wiltz-green: #00d084;
+  --wiltz-green: var(--w-positive);
   --wiltz-purple: #b388ff;
-  --wiltz-text: #f4f6f8;
-  --wiltz-text-muted: #a1a8b3;
-  --wiltz-text-dim: #6b7280;
-  --wiltz-border: rgba(255, 255, 255, 0.08);
+  --wiltz-text: var(--w-text);
+  --wiltz-text-muted: var(--w-text-secondary);
+  --wiltz-text-dim: var(--w-text-muted);
+  --wiltz-border: var(--w-border);
   --wiltz-border-glow: rgba(225, 6, 0, 0.35);
-  --wiltz-card: #12151d;
-
-  /* Legacy aliases */
-  --f1-red: var(--wiltz-red);
+  --wiltz-card: var(--w-surface);
+  --f1-red: var(--w-red);
   --f1-red-hover: var(--wiltz-red-hover);
-  --f1-dark: var(--wiltz-bg);
-  --f1-surface-1: var(--wiltz-surface-1);
-  --f1-surface-2: var(--wiltz-surface-2);
-  --f1-surface-3: var(--wiltz-surface-3);
-  --f1-card: var(--wiltz-card);
-  --f1-border: var(--wiltz-border);
+  --f1-dark: var(--w-bg);
+  --f1-surface-1: var(--w-surface);
+  --f1-surface-2: var(--w-raised);
+  --f1-surface-3: #1c202c;
+  --f1-card: var(--w-surface);
+  --f1-border: var(--w-border);
   --f1-border-glow: var(--wiltz-border-glow);
-  --f1-cyan: var(--wiltz-cyan);
-  --f1-yellow: var(--wiltz-yellow);
-  --f1-green: var(--wiltz-green);
-  --f1-purple: var(--wiltz-purple);
-  --f1-text-muted: var(--wiltz-text-muted);
+  --f1-cyan: #00d2be;
+  --f1-yellow: #ffd700;
+  --f1-green: var(--w-positive);
+  --f1-purple: #b388ff;
+  --f1-text-muted: var(--w-text-secondary);
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
-  background-color: var(--wiltz-bg);
-  color: #ffffff;
+  background-color: var(--w-bg);
+  color: var(--w-text);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
 }
 
-/* ── Custom Scrollbar ── */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--wiltz-bg);
-}
-::-webkit-scrollbar-thumb {
-  background: #222634;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--wiltz-red);
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--w-bg); }
+::-webkit-scrollbar-thumb { background: #222634; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #383c4a; }
+
+/* Selection */
+::selection { background: rgba(225, 6, 0, 0.25); color: #fff; }
+
+/* Focus */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--w-red);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
-/* ── Glass & Card Panels ── */
+/* Card base */
 .f1-glass-panel {
-  background: rgba(14, 16, 21, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--wiltz-border);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+  background: var(--w-surface);
+  border: 1px solid var(--w-border);
 }
 
 .f1-card-interactive {
-  background: linear-gradient(180deg, rgba(20, 23, 32, 0.95) 0%, rgba(14, 16, 21, 0.98) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
-  overflow: hidden;
+  background: var(--w-surface);
+  border: 1px solid var(--w-border);
+  transition: background 160ms ease, border-color 160ms ease;
 }
-
 .f1-card-interactive:hover {
-  transform: translateY(-4px);
-  border-color: rgba(225, 6, 0, 0.4);
-  box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.9), 0 0 24px rgba(225, 6, 0, 0.15);
+  background: var(--w-raised);
+  border-color: rgba(238, 240, 245, 0.12);
 }
 
-/* ── Keyframe Animations ── */
-@keyframes heroSweep {
-  0% { transform: translateX(-200px); }
-  100% { transform: translateX(calc(100vw + 200px)); }
-}
-
-@keyframes speedPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(1.15); }
-}
-
-@keyframes trackBeam {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(200%); }
+/* Keyframes — only functional ones */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fadeIn {
@@ -111,69 +107,17 @@ body {
   to { opacity: 1; }
 }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes countUp {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 @keyframes barFill {
   from { width: 0; }
 }
 
-@keyframes glowPulse {
-  0%, 100% { box-shadow: 0 0 8px rgba(225, 6, 0, 0.3); }
-  50% { box-shadow: 0 0 20px rgba(225, 6, 0, 0.6); }
-}
-
-@keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-
-@keyframes goldGlow {
-  0%, 100% { box-shadow: 0 0 12px rgba(234, 179, 8, 0.2), inset 0 0 12px rgba(234, 179, 8, 0.05); }
-  50% { box-shadow: 0 0 24px rgba(234, 179, 8, 0.4), inset 0 0 24px rgba(234, 179, 8, 0.1); }
-}
-
-@keyframes purpleGlow {
-  0%, 100% { box-shadow: 0 0 12px rgba(179, 136, 255, 0.15), inset 0 0 8px rgba(179, 136, 255, 0.05); }
-  50% { box-shadow: 0 0 28px rgba(179, 136, 255, 0.35), inset 0 0 16px rgba(179, 136, 255, 0.1); }
-}
-
-@keyframes trophyBounce {
-  0%, 100% { transform: scale(1) rotate(0deg); }
-  25% { transform: scale(1.1) rotate(-3deg); }
-  75% { transform: scale(1.1) rotate(3deg); }
-}
-
-.animate-shimmer {
-  animation: shimmer 2s ease-in-out infinite;
-}
-
-.animate-gold-glow {
-  animation: goldGlow 3s ease-in-out infinite;
-}
-
-.animate-purple-glow {
-  animation: purpleGlow 3s ease-in-out infinite;
-}
-
-.animate-trophy-bounce {
-  animation: trophyBounce 4s ease-in-out infinite;
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-40px); }
+  from { opacity: 0; transform: translateX(-20px); }
   to { opacity: 1; transform: translateX(0); }
 }
 
@@ -182,68 +126,44 @@ body {
   to { transform: rotate(360deg); }
 }
 
-.animate-speed-pulse {
-  animation: speedPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+/* Car entrance — kept for constructor cards */
+@keyframes carSlideIn {
+  0% { opacity: 0; transform: translateX(-40%) scale(0.97); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
 }
 
-.animate-track-beam {
-  animation: trackBeam 2.5s ease-in-out infinite;
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.4s ease-out both;
-}
-
+/* Entrance utilities */
 .animate-fade-up {
-  animation: fadeUp 0.5s ease-out both;
+  animation: fadeUp 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-
+.animate-fade-in {
+  animation: fadeIn 300ms ease both;
+}
 .animate-slide-down {
-  animation: slideDown 0.3s ease-out both;
+  animation: slideDown 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-car-slide-in {
+  animation: carSlideIn 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.animate-glow-pulse {
-  animation: glowPulse 2s ease-in-out infinite;
-}
-
-/* Staggered entrance delays */
+/* Stagger — capped at 6 */
 .stagger-1 { animation-delay: 50ms; }
 .stagger-2 { animation-delay: 100ms; }
 .stagger-3 { animation-delay: 150ms; }
 .stagger-4 { animation-delay: 200ms; }
 .stagger-5 { animation-delay: 250ms; }
 .stagger-6 { animation-delay: 300ms; }
-.stagger-7 { animation-delay: 350ms; }
-.stagger-8 { animation-delay: 400ms; }
-.stagger-9 { animation-delay: 450ms; }
-.stagger-10 { animation-delay: 500ms; }
-.stagger-11 { animation-delay: 550ms; }
-.stagger-12 { animation-delay: 600ms; }
 
-/* Page mount transition */
-.page-enter {
-  animation: fadeUp 0.4s ease-out both;
-}
+/* Page mount */
+.page-enter { animation: fadeUp 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-/* ── Legacy Utilities ── */
-.text-f1-red {
-  color: var(--wiltz-red);
-}
-.bg-f1-red {
-  background-color: var(--wiltz-red);
-}
-.border-f1-red {
-  border-color: var(--wiltz-red);
-}
-.bg-f1-card {
-  background-color: var(--wiltz-card);
-}
-.border-f1 {
-  border-color: var(--wiltz-border);
-}
-.live-pulse {
-  animation: speedPulse 2s ease-in-out infinite;
-}
+/* Utilities */
+.text-f1-red { color: var(--w-red); }
+.bg-f1-red { background-color: var(--w-red); }
+.border-f1-red { border-color: var(--w-red); }
+.bg-f1-card { background-color: var(--w-surface); }
+.border-f1 { border-color: var(--w-border); }
+
 .tyre-dot {
   display: inline-flex;
   align-items: center;
@@ -253,7 +173,7 @@ body {
   border-radius: 9999px;
   font-size: 0.75rem;
   line-height: 1rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 .team-strip {
   width: 3px;
@@ -268,289 +188,53 @@ body {
   height: 1.75rem;
   border-radius: 0.25rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-weight: 700;
+  font-weight: 500;
 }
 .f1-panel {
-  background-color: var(--wiltz-card);
-  border: 1px solid var(--wiltz-border);
+  background-color: var(--w-surface);
+  border: 1px solid var(--w-border);
   border-radius: 0.75rem;
 }
 .f1-card {
-  background-color: var(--wiltz-card);
-  border: 1px solid var(--wiltz-border);
+  background-color: var(--w-surface);
+  border: 1px solid var(--w-border);
   border-radius: 0.75rem;
 }
 .section-header {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #9ca3af;
-  margin-bottom: 0.75rem;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--w-text-secondary);
+  margin-bottom: 12px;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 8px;
 }
 .section-header::before {
   content: '';
   display: inline-block;
   width: 3px;
-  height: 0.875rem;
-  background-color: var(--wiltz-red);
+  height: 14px;
+  background-color: var(--w-red);
   border-radius: 1px;
 }
 .driver-number {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-weight: 900;
+  font-weight: 600;
   font-size: 1.25rem;
   line-height: 1;
 }
 
-/* ── Car Animations ── */
-@keyframes carSlideIn {
-  0% {
-    opacity: 0;
-    transform: translateX(-60%) scale(0.95);
-    filter: blur(6px);
-  }
-  60% {
-    opacity: 1;
-    filter: blur(2px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-    filter: blur(0);
-  }
+/* Live pulse — only for genuinely live indicators */
+.live-pulse {
+  animation: fadeIn 1.5s ease-in-out infinite alternate;
 }
 
-@keyframes carDriveOff {
-  0% {
-    transform: translateX(0) scale(1);
-    opacity: 1;
-    filter: blur(0);
-  }
-  40% {
-    transform: translateX(15%) scale(1.02);
-    opacity: 1;
-    filter: blur(1px);
-  }
-  100% {
-    transform: translateX(200%) scale(1.05);
-    opacity: 0;
-    filter: blur(8px);
-  }
-}
-
-@keyframes speedLines {
-  0% {
-    opacity: 0;
-    transform: translateX(0) scaleX(0.3);
-  }
-  30% {
-    opacity: 0.6;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(-80px) scaleX(1);
-  }
-}
-
-@keyframes speedLinesLoop {
-  0% {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  20% {
-    opacity: 0.4;
-    transform: scaleX(0.6);
-  }
-  100% {
-    opacity: 0;
-    transform: scaleX(1) translateX(-30px);
-  }
-}
-
-@keyframes motionBlurTrail {
-  0% {
-    opacity: 0.5;
-    transform: translateX(0);
-    filter: blur(8px);
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(-40px);
-    filter: blur(16px);
-  }
-}
-
-.animate-car-slide-in {
-  animation: carSlideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-car-drive-off {
-  animation: carDriveOff 0.5s cubic-bezier(0.55, 0, 1, 0.45) forwards;
-}
-
-/* Car hover effects for constructor cards */
-.car-hover-container {
-  position: relative;
-  overflow: hidden;
-}
-
-.car-hover-container .car-image {
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-              filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.car-hover-container:hover .car-image {
-  transform: translateX(8px) scale(1.03);
-  filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.5));
-}
-
-/* Speed lines behind car on hover */
-.car-hover-container .speed-lines {
-  position: absolute;
-  top: 50%;
-  left: 10%;
-  transform: translateY(-50%);
-  width: 40%;
-  height: 60%;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-.car-hover-container:hover .speed-lines {
-  opacity: 1;
-}
-
-.speed-line {
-  position: absolute;
-  left: 0;
-  height: 1.5px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  animation: speedLinesLoop 0.8s ease-out infinite;
-}
-
-.speed-line:nth-child(1) { top: 20%; width: 60%; animation-delay: 0s; }
-.speed-line:nth-child(2) { top: 40%; width: 45%; animation-delay: 0.15s; }
-.speed-line:nth-child(3) { top: 55%; width: 55%; animation-delay: 0.3s; }
-.speed-line:nth-child(4) { top: 75%; width: 35%; animation-delay: 0.1s; }
-
-/* Car shadow stretch on hover */
-.car-hover-container .car-shadow {
-  position: absolute;
-  bottom: 8%;
-  left: 20%;
-  right: 20%;
-  height: 6px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.5) 0%, transparent 70%);
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  filter: blur(4px);
-}
-
-.car-hover-container:hover .car-shadow {
-  left: 15%;
-  right: 15%;
-  bottom: 6%;
-  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.6) 0%, transparent 70%);
-  filter: blur(6px);
-}
-
-/* Motion blur trail for entrance */
-.motion-blur-trail {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  filter: blur(12px);
-  animation: motionBlurTrail 0.6s ease-out 0.1s both;
-}
-
-/* ── Enhanced Link & Interactive Styling ── */
+/* Footer link quiet hover */
 footer a {
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition: color 160ms ease;
 }
 footer a:hover {
-  color: #e10600;
-  transform: translateX(2px);
-}
-
-/* Subtle text selection color */
-::selection {
-  background: rgba(225, 6, 0, 0.3);
-  color: #fff;
-}
-
-/* Page section separator glow */
-.section-glow {
-  position: relative;
-}
-.section-glow::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 200px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(225, 6, 0, 0.3), transparent);
-}
-
-/* Smooth image loading */
-img {
-  transition: opacity 0.3s ease;
-}
-
-/* Focus visible styles for accessibility */
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid #e10600;
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* Gradient text utility */
-.text-gradient-red {
-  background: linear-gradient(135deg, #e10600, #ff4444);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Card shine effect on hover */
-@keyframes cardShine {
-  0% { transform: translateX(-100%) rotate(25deg); }
-  100% { transform: translateX(200%) rotate(25deg); }
-}
-
-.card-shine {
-  position: relative;
-  overflow: hidden;
-}
-.card-shine::after {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 50%;
-  height: 200%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
-  transform: translateX(-100%) rotate(25deg);
-  pointer-events: none;
-}
-.card-shine:hover::after {
-  animation: cardShine 0.6s ease-out;
-}
-
-/* Subtle pulse for live indicators */
-@keyframes livePulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
-}
-
-.live-indicator {
-  animation: livePulse 2s ease-in-out infinite;
+  color: var(--w-text);
 }

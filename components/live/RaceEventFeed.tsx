@@ -45,7 +45,7 @@ function RaceEventItem({ event }: { event: RaceEvent }) {
       {/* Content */}
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 mb-1 flex-wrap">
-          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider ${badgeClass}`}>
+          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${badgeClass}`}>
             {getEventTypeLabel(event.type)}
           </span>
           {driver && (

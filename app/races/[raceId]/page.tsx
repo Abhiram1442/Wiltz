@@ -58,7 +58,7 @@ export default async function RacePage({ params }: RacePageProps) {
         )}
 
         {isLive && (
-          <div className="absolute top-0 left-0 right-0 h-1 bg-[#e10600] animate-pulse z-20" />
+          <div className="absolute top-0 left-0 right-0 h-1 bg-[#e10600] z-20" />
         )}
 
         <div className="absolute top-0 left-1/4 w-96 h-48 bg-[#e10600]/10 rounded-full blur-3xl pointer-events-none" />
@@ -74,35 +74,35 @@ export default async function RacePage({ params }: RacePageProps) {
               <div className="flex items-center gap-3 mb-3">
                 <span className="text-4xl drop-shadow-lg">{race.flagEmoji}</span>
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-sm border border-white/10 font-mono text-xs font-black text-white">
+                  <span className="px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-sm border border-white/10 font-mono text-xs font-medium text-white">
                     ROUND {race.round}
                   </span>
                   {isLive && (
-                    <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e10600]/20 backdrop-blur-sm text-[#ff1801] border border-[#e10600]/50 text-[10px] font-black uppercase font-mono tracking-wider animate-pulse">
+                    <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e10600]/20 backdrop-blur-sm text-[#ff1801] border border-[#e10600]/50 text-[10px] font-medium font-mono">
                       <Radio size={10} />
                       LIVE NOW
                     </span>
                   )}
                   {isCompleted && (
-                    <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 backdrop-blur-sm text-emerald-400 border border-emerald-500/30 text-[10px] font-bold uppercase font-mono">
+                    <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 backdrop-blur-sm text-emerald-400 border border-emerald-500/30 text-[10px] font-bold font-mono">
                       FINAL
                     </span>
                   )}
                   {race.status === 'UPCOMING' && (
-                    <span className="px-2.5 py-1 rounded-full bg-blue-500/10 backdrop-blur-sm text-blue-400 border border-blue-500/30 text-[10px] font-bold uppercase font-mono">
+                    <span className="px-2.5 py-1 rounded-full bg-blue-500/10 backdrop-blur-sm text-blue-400 border border-blue-500/30 text-[10px] font-bold font-mono">
                       UPCOMING
                     </span>
                   )}
                 </div>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-white leading-none animate-fade-up drop-shadow-xl">
+              <h1 className="text-3xl sm:text-5xl font-medium tracking-tight text-white leading-none drop-shadow-xl">
                 {race.name}
               </h1>
 
               <div className="flex items-center gap-4 mt-3 text-sm text-gray-300">
                 <span className="flex items-center gap-1.5">
-                  <MapPin size={14} className="text-[#00d2be]" />
+                  <MapPin size={14} className="text-white" />
                   {race.country}
                 </span>
                 <span className="flex items-center gap-1.5">
@@ -118,10 +118,10 @@ export default async function RacePage({ params }: RacePageProps) {
             {/* Right side: lap counter or winner badge */}
             {isLive && race.currentLap && (
               <div className="text-right bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl px-6 py-4">
-                <div className="font-mono font-black text-4xl text-white tabular-nums">
+                <div className="font-mono font-medium text-4xl text-white tabular-nums">
                   L{race.currentLap}<span className="text-gray-600 text-2xl">/{race.totalLaps}</span>
                 </div>
-                <div className="text-green-400 text-xs font-bold uppercase font-mono mt-1">GREEN FLAG</div>
+                <div className="text-green-400 text-xs font-bold font-mono mt-1">GREEN FLAG</div>
               </div>
             )}
 
@@ -129,8 +129,8 @@ export default async function RacePage({ params }: RacePageProps) {
               <div className="bg-black/60 backdrop-blur-xl border border-yellow-400/20 rounded-2xl px-5 py-3 flex items-center gap-3 shadow-[0_0_30px_rgba(255,215,0,0.1)]">
                 <Trophy size={24} className="text-[#ffd700]" />
                 <div>
-                  <div className="text-[10px] text-yellow-400/80 uppercase font-bold tracking-wider">Winner</div>
-                  <div className="font-black text-base text-white">{winnerDriver.name}</div>
+                  <div className="text-[10px] text-yellow-400/80 font-bold">Winner</div>
+                  <div className="font-medium text-base text-white">{winnerDriver.name}</div>
                   <div className="text-xs font-bold" style={{ color: winnerTeam?.color }}>{winnerTeam?.shortName}</div>
                 </div>
               </div>
@@ -140,8 +140,8 @@ export default async function RacePage({ params }: RacePageProps) {
               <div className="bg-black/60 backdrop-blur-xl border border-yellow-400/20 rounded-2xl px-5 py-3 flex items-center gap-3">
                 <Trophy size={24} className="text-[#ffd700]" />
                 <div>
-                  <div className="text-[10px] text-yellow-400/80 uppercase font-bold tracking-wider">Winner</div>
-                  <div className="font-black text-base text-white">{race.winner}</div>
+                  <div className="text-[10px] text-yellow-400/80 font-bold">Winner</div>
+                  <div className="font-medium text-base text-white">{race.winner}</div>
                 </div>
               </div>
             )}
@@ -152,7 +152,7 @@ export default async function RacePage({ params }: RacePageProps) {
       <div className="max-w-5xl mx-auto px-4 md:px-8 py-8 space-y-8">
         {/* Completed Race — Celebratory Winner Section */}
         {isCompleted && winnerDriver && (
-          <section className="animate-fade-up">
+          <section className="">
             <div className="relative rounded-2xl overflow-hidden">
               {/* Gold glow background */}
               <div className="absolute -inset-px rounded-2xl bg-gradient-to-r from-yellow-400/30 via-yellow-600/20 to-yellow-400/30" />
@@ -168,7 +168,7 @@ export default async function RacePage({ params }: RacePageProps) {
                   {/* Label */}
                   <div className="flex items-center gap-2 mb-6">
                     <Trophy size={18} className="text-yellow-400" />
-                    <span className="text-xs font-black uppercase tracking-widest text-yellow-400">
+                    <span className="text-xs font-medium text-yellow-400">
                       Race Winner
                     </span>
                     <Trophy size={18} className="text-yellow-400" />
@@ -193,7 +193,7 @@ export default async function RacePage({ params }: RacePageProps) {
                           />
                           {/* P1 badge overlaid */}
                           <div className="absolute -bottom-2 -right-2 w-12 h-12 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center shadow-lg">
-                            <span className="font-mono font-black text-sm text-black">P1</span>
+                            <span className="font-mono font-medium text-sm text-black">P1</span>
                           </div>
                         </div>
                       </div>
@@ -205,7 +205,7 @@ export default async function RacePage({ params }: RacePageProps) {
                         <span className="text-2xl">{winnerDriver.flagEmoji}</span>
                         <span className="text-xs font-mono text-gray-400">#{winnerDriver.number}</span>
                       </div>
-                      <h3 className="font-black text-3xl sm:text-4xl text-white leading-tight tracking-tight">
+                      <h3 className="font-medium text-3xl sm:text-4xl text-white leading-tight tracking-tight">
                         {winnerDriver.name}
                       </h3>
                       <Link
@@ -249,9 +249,9 @@ export default async function RacePage({ params }: RacePageProps) {
 
         {/* Circuit Info Card */}
         {circuit && (
-          <section className="animate-fade-up" style={{ animationDelay: '100ms' }}>
-            <h2 className="text-xl font-black mb-4 uppercase tracking-tight flex items-center gap-2">
-              <Info size={18} className="text-[#00d2be]" />
+          <section className="">
+            <h2 className="text-xl font-medium mb-4 tracking-tight flex items-center gap-2">
+              <Info size={18} className="text-white" />
               Circuit Info
             </h2>
             <div className="bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl overflow-hidden">
@@ -265,7 +265,7 @@ export default async function RacePage({ params }: RacePageProps) {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0e1015] via-[#0e1015]/40 to-transparent" />
                   <div className="absolute bottom-3 left-6 flex items-center gap-2">
-                    <MapPin size={14} className="text-[#00d2be]" />
+                    <MapPin size={14} className="text-white" />
                     <span className="text-sm font-bold text-white drop-shadow-lg">{circuit.city}, {circuit.country}</span>
                   </div>
                 </div>
@@ -273,25 +273,25 @@ export default async function RacePage({ params }: RacePageProps) {
               <div className="p-6">
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                   <div>
-                    <div className="text-[10px] text-gray-500 uppercase font-bold tracking-wider mb-1">Circuit</div>
+                    <div className="text-[10px] text-gray-500 font-bold mb-1">Circuit</div>
                     <div className="font-bold text-white">{circuit.name}</div>
                     {!circuitImage && (
                       <div className="text-xs text-gray-400 mt-0.5">{circuit.city}, {circuit.country}</div>
                     )}
                   </div>
                   <div>
-                    <div className="text-[10px] text-gray-500 uppercase font-bold tracking-wider mb-1">Track Length</div>
+                    <div className="text-[10px] text-gray-500 font-bold mb-1">Track Length</div>
                     <div className="font-mono font-bold text-white">{circuit.trackLength} km</div>
                     <div className="text-xs text-gray-400 mt-0.5">{circuit.laps} laps / {circuit.raceDistance} km</div>
                   </div>
                   <div>
-                    <div className="text-[10px] text-gray-500 uppercase font-bold tracking-wider mb-1">Lap Record</div>
-                    <div className="font-mono font-bold text-[#00d2be]">{circuit.lapRecord}</div>
+                    <div className="text-[10px] text-gray-500 font-bold mb-1">Lap Record</div>
+                    <div className="font-mono font-bold text-white">{circuit.lapRecord}</div>
                     <div className="text-xs text-gray-400 mt-0.5">{circuit.lapRecordHolder} ({circuit.lapRecordYear})</div>
                   </div>
                   {circuit.turns && (
                     <div>
-                      <div className="text-[10px] text-gray-500 uppercase font-bold tracking-wider mb-1">Turns</div>
+                      <div className="text-[10px] text-gray-500 font-bold mb-1">Turns</div>
                       <div className="font-mono font-bold text-white">{circuit.turns}</div>
                     </div>
                   )}
@@ -305,17 +305,17 @@ export default async function RacePage({ params }: RacePageProps) {
         {isLive && (
           <Link
             href="/live"
-            className="inline-flex items-center gap-2.5 bg-[#e10600] text-white font-mono text-xs font-black uppercase tracking-wider px-6 py-3.5 rounded-xl transition-all duration-200 hover:bg-[#ff1801] hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(225,6,0,0.5)]"
+            className="inline-flex items-center gap-2.5 bg-[#e10600] text-white font-mono text-xs font-medium px-6 py-3.5 rounded-xl transition-all duration-200 hover:bg-[#ff1801] active:scale-95 shadow-[0_0_20px_rgba(225,6,0,0.5)]"
           >
-            <Radio size={16} className="animate-pulse" />
+            <Radio size={16} className="" />
             Watch Live Leaderboard
           </Link>
         )}
 
         {/* Race positions (live) */}
         {isLive && (
-          <section className="animate-fade-up" style={{ animationDelay: '100ms' }}>
-            <h2 className="text-xl font-black mb-4 uppercase tracking-tight">
+          <section className="">
+            <h2 className="text-xl font-medium mb-4 tracking-tight">
               Current Race Order — Lap {race.currentLap}
             </h2>
             <div className="bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl overflow-hidden">
@@ -347,7 +347,7 @@ export default async function RacePage({ params }: RacePageProps) {
 
         {/* Upcoming */}
         {race.status === 'UPCOMING' && (
-          <div className="relative rounded-2xl overflow-hidden animate-fade-up">
+          <div className="relative rounded-2xl overflow-hidden">
             {circuitImage && (
               <>
                 <img

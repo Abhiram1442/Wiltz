@@ -32,7 +32,7 @@ interface SpeedLine {
 
 const COLORS = {
   red: '#E10600',
-  cyan: '#00d2be',
+  cyan: '#6b7280',
   white: '#ffffff',
   warmWhite: '#ffeedd',
 };
@@ -240,7 +240,7 @@ export function CinematicHero() {
       {/* Layer 4: cyan glow - right side */}
       <div
         className="absolute bottom-1/4 -right-32 w-[500px] h-[500px] rounded-full blur-[130px] opacity-[0.10]"
-        style={{ background: 'radial-gradient(circle, #00d2be, transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, #6b7280, transparent 70%)' }}
       />
 
       {/* Layer 5: central red accent streak */}
@@ -253,7 +253,7 @@ export function CinematicHero() {
       <div
         className="absolute top-[40%] left-0 right-0 h-[1px] translate-y-[6px] opacity-[0.08]"
         style={{
-          background: 'linear-gradient(90deg, transparent 15%, #00d2be 40%, #00d2be 60%, transparent 85%)',
+          background: 'linear-gradient(90deg, transparent 15%, #6b7280 40%, #6b7280 60%, transparent 85%)',
         }}
       />
 

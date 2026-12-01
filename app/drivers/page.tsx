@@ -37,7 +37,7 @@ export default function DriversPage() {
               <button
                 key={tId}
                 onClick={() => setSelectedTeam(tId)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shrink-0 border ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 border ${
                   active
                     ? 'bg-[#e10600] text-white border-[#e10600] shadow-[0_0_15px_rgba(225,6,0,0.5)]'
                     : 'bg-[#12151d] text-gray-400 border-white/5 hover:text-white hover:border-white/20'
@@ -53,8 +53,8 @@ export default function DriversPage() {
       {/* Driver Cards Grid */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-10">
         <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 uppercase tracking-wider">
-            <Users size={14} className="text-[#00d2be]" />
+          <div className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400">
+            <Users size={14} className="text-white" />
             <span>
               {selectedTeam === 'ALL'
                 ? `${totalDrivers} Active Competitors`

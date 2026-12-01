@@ -317,7 +317,7 @@ export function VirtualTrackView({
                   style={{ animation: 'vtv-live-dot 1.5s ease-in-out infinite' }}
                 />
                 <span
-                  className="text-[11px] font-bold uppercase tracking-widest text-[#f4f6f8]"
+                  className="text-[11px] font-bold text-[#f4f6f8]"
                   style={{ fontFamily: 'var(--font-geist-sans)' }}
                 >
                   Live Positions
@@ -438,7 +438,7 @@ export function VirtualTrackView({
                 {/* Header */}
                 <div className="px-4 py-2 border-b border-white/[0.04]">
                   <span
-                    className="text-[10px] font-bold uppercase tracking-widest text-[#a1a8b3]"
+                    className="text-[10px] font-bold text-[#a1a8b3]"
                     style={{ fontFamily: 'var(--font-geist-sans)' }}
                   >
                     Telemetry — {selectedDriver.abbreviation}
@@ -531,13 +531,13 @@ export function VirtualTrackView({
                         className="absolute bottom-0 w-full rounded-full"
                         style={{
                           height: `${throttle}%`,
-                          backgroundColor: '#00d2be',
+                          backgroundColor: '#6b7280',
                           transition: 'height 0.35s ease',
                         }}
                       />
                     </div>
                     <span
-                      className="text-[8px] text-[#a1a8b3] uppercase"
+                      className="text-[8px] text-[#a1a8b3]"
                       style={{ fontFamily: 'var(--font-geist-sans)' }}
                     >
                       THR
@@ -553,7 +553,7 @@ export function VirtualTrackView({
                   {/* Gear display */}
                   <div className="flex flex-col items-center pb-1">
                     <span
-                      className="text-[10px] text-[#a1a8b3] uppercase"
+                      className="text-[10px] text-[#a1a8b3]"
                       style={{ fontFamily: 'var(--font-geist-sans)' }}
                     >
                       GEAR
@@ -579,7 +579,7 @@ export function VirtualTrackView({
                       />
                     </div>
                     <span
-                      className="text-[8px] text-[#a1a8b3] uppercase"
+                      className="text-[8px] text-[#a1a8b3]"
                       style={{ fontFamily: 'var(--font-geist-sans)' }}
                     >
                       BRK
@@ -596,7 +596,7 @@ export function VirtualTrackView({
                 {/* DRS status */}
                 <div className="flex justify-center pb-3">
                   <span
-                    className="px-3 py-1 rounded text-[10px] font-bold uppercase tracking-wider"
+                    className="px-3 py-1 rounded text-[10px] font-bold"
                     style={{
                       fontFamily: 'var(--font-geist-sans)',
                       backgroundColor: drsOpen
@@ -622,7 +622,7 @@ export function VirtualTrackView({
                         style={{ backgroundColor: '#14171f' }}
                       >
                         <div
-                          className="text-[9px] text-[#a1a8b3] uppercase"
+                          className="text-[9px] text-[#a1a8b3]"
                           style={{ fontFamily: 'var(--font-geist-sans)' }}
                         >
                           S{i + 1}
@@ -637,7 +637,7 @@ export function VirtualTrackView({
                     ))}
                   </div>
                   <div className="mt-2 text-center">
-                    <span className="text-[9px] text-[#a1a8b3] uppercase">
+                    <span className="text-[9px] text-[#a1a8b3]">
                       Best Lap{' '}
                     </span>
                     <span
@@ -947,7 +947,7 @@ export function VirtualTrackView({
             {/* Circuit name overlay */}
             <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-sm border border-white/[0.06] px-3 py-1.5 rounded">
               <div
-                className="text-[9px] text-[#a1a8b3] uppercase tracking-widest"
+                className="text-[9px] text-[#a1a8b3]"
                 style={{ fontFamily: 'var(--font-geist-sans)' }}
               >
                 Circuit
@@ -970,7 +970,7 @@ export function VirtualTrackView({
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
               <span
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider text-[#f4f6f8]"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[10px] font-bold text-[#f4f6f8]"
                 style={{
                   fontFamily: 'var(--font-geist-sans)',
                   backgroundColor: 'rgba(34,197,94,0.15)',
@@ -1000,7 +1000,7 @@ export function VirtualTrackView({
 
           {/* Center — track name */}
           <div
-            className="text-xs font-bold text-[#f4f6f8] uppercase tracking-wider hidden md:block"
+            className="text-xs font-bold text-[#f4f6f8] hidden md:block"
             style={{ fontFamily: 'var(--font-geist-sans)' }}
           >
             {raceData.circuit.name}
@@ -1023,7 +1023,7 @@ export function VirtualTrackView({
             )}
             <button
               type="button"
-              className="px-4 py-1.5 rounded text-[10px] font-bold uppercase tracking-wider text-white transition-colors"
+              className="px-4 py-1.5 rounded text-[10px] font-bold text-white transition-colors"
               style={{
                 fontFamily: 'var(--font-geist-sans)',
                 backgroundColor: '#e10600',

@@ -21,7 +21,7 @@ export default function ResultsPage() {
       />
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-10">
-        <div className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 uppercase tracking-wider mb-8">
+        <div className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 mb-8">
           <Trophy size={14} className="text-yellow-400" />
           <span>{completed.length} Races Completed</span>
         </div>
@@ -40,7 +40,7 @@ export default function ResultsPage() {
               <Link
                 key={race.id}
                 href={`/races/${race.id}`}
-                className="group relative block rounded-2xl overflow-hidden animate-fade-up transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl"
+                className="group relative block rounded-2xl overflow-hidden transition-all duration-500 hover:shadow-2xl"
                 style={{
                   animationDelay: `${i * 60}ms`,
                   boxShadow: `0 0 0 1px rgba(255,255,255,0.07)`,
@@ -49,7 +49,7 @@ export default function ResultsPage() {
                 {/* Circuit background image */}
                 {circuitImage && (
                   <div
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700"
                     style={{ backgroundImage: `url(${circuitImage})` }}
                   />
                 )}
@@ -80,19 +80,19 @@ export default function ResultsPage() {
                       <div className="flex items-center gap-3 mb-3">
                         <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-white/10 backdrop-blur-sm border border-white/10">
                           <div className="text-center leading-none">
-                            <div className="text-[8px] font-bold text-gray-400 uppercase">RND</div>
-                            <div className="font-mono font-black text-base text-white">{race.round}</div>
+                            <div className="text-[8px] font-bold text-gray-400">RND</div>
+                            <div className="font-mono font-medium text-base text-white">{race.round}</div>
                           </div>
                         </div>
                         <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/25">
                           <Flag size={9} className="text-emerald-400" />
-                          <span className="text-[9px] font-bold text-emerald-400 uppercase font-mono tracking-wide">Final</span>
+                          <span className="text-[9px] font-bold text-emerald-400 font-mono tracking-wide">Final</span>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-2 mb-1.5">
                         <span className="text-2xl">{race.flagEmoji}</span>
-                        <h3 className="font-black text-lg text-white leading-tight group-hover:text-[#e10600] transition-colors line-clamp-1">
+                        <h3 className="font-medium text-lg text-white leading-tight group-hover:text-[#e10600] transition-colors line-clamp-1">
                           {race.name}
                         </h3>
                       </div>
@@ -118,9 +118,9 @@ export default function ResultsPage() {
                       <div className="text-right shrink-0">
                         <div className="flex items-center justify-end gap-1.5 mb-1">
                           <Trophy size={13} className="text-yellow-400" />
-                          <span className="text-[9px] font-black text-yellow-400/80 uppercase tracking-wider font-mono">Winner</span>
+                          <span className="text-[9px] font-medium text-yellow-400/80 font-mono">Winner</span>
                         </div>
-                        <div className="font-black text-base text-white leading-tight">{winnerEntry.name}</div>
+                        <div className="font-medium text-base text-white leading-tight">{winnerEntry.name}</div>
                         <div className="text-xs font-bold mt-0.5" style={{ color: teamColor }}>
                           {winnerTeam?.shortName}
                         </div>

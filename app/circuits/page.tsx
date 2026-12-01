@@ -23,8 +23,8 @@ export default function CircuitsPage() {
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-10">
         <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 uppercase tracking-wider">
-            <Compass size={14} className="text-[#00d2be]" />
+          <div className="flex items-center gap-2 text-xs font-mono font-medium text-[var(--w-text-muted)]">
+            <Compass size={14} className="text-[var(--w-text-secondary)]" />
             <span>{circuits.length} World Championship Venues</span>
           </div>
         </div>

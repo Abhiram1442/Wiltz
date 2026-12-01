@@ -2,19 +2,12 @@
 
 import { useState, useRef, useEffect } from 'react';
 
-// ---------------------------------------------------------------------------
-// VideoHero -- Full-screen F1 intro video background with fallback
-// Uses a YouTube embed of the F1 season opener as an immersive backdrop.
-// Falls back to an animated speed-line CSS effect when video cannot load.
-// ---------------------------------------------------------------------------
-
 const SPEED_LINES = Array.from({ length: 12 }).map((_, i) => ({
   top: `${8 + i * 7.5}%`,
   width: `${150 + [57, 42, 196, 95, 90, 87, 155, 138, 33, 157, 114, 55][i]}px`,
-  color: i % 3 === 0 ? '#E10600' : i % 3 === 1 ? '#00d2be' : 'rgba(255,255,255,0.4)',
+  opacity: 0.15 + (i % 4) * 0.04,
   delay: `${i * 0.15}s`,
   duration: `${[2.73, 2.44, 2.74, 2.53, 1.82, 1.73, 1.64, 1.66, 1.64, 2.58, 1.74, 2.94][i]}s`,
-  opacity: [0.63, 0.65, 0.60, 0.48, 0.38, 0.63, 0.40, 0.36, 0.61, 0.68, 0.67, 0.63][i],
 }));
 
 export function VideoHero() {
@@ -22,11 +15,10 @@ export function VideoHero() {
   const [videoError, setVideoError] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
-  // Mark video loaded after iframe fires onLoad
   useEffect(() => {
     const timer = setTimeout(() => {
       if (!videoLoaded) setVideoError(true);
-    }, 8000); // 8s timeout fallback
+    }, 8000);
     return () => clearTimeout(timer);
   }, [videoLoaded]);
 
@@ -53,16 +45,14 @@ export function VideoHero() {
         </div>
       )}
 
-      {/* Layer 2: Fallback animated speed-lines (shows when video fails or during loading) */}
+      {/* Layer 2: Fallback speed-lines (shows when video fails or during loading) */}
       <div
         className={`absolute inset-0 transition-opacity duration-1000 ${
           videoLoaded && !videoError ? 'opacity-0' : 'opacity-100'
         }`}
       >
-        {/* Deep dark base */}
         <div className="absolute inset-0 bg-[#050607]" />
 
-        {/* Animated speed lines */}
         <div className="absolute inset-0 overflow-hidden">
           {SPEED_LINES.map((line, i) => (
             <div
@@ -72,7 +62,7 @@ export function VideoHero() {
                 top: line.top,
                 left: '-100%',
                 width: line.width,
-                background: `linear-gradient(90deg, transparent, ${line.color} 40%, transparent)`,
+                background: `linear-gradient(90deg, transparent, rgba(255,255,255,${line.opacity}) 40%, transparent)`,
                 animationDelay: line.delay,
                 animationDuration: line.duration,
                 opacity: line.opacity,
@@ -80,21 +70,9 @@ export function VideoHero() {
             />
           ))}
         </div>
-
-        {/* Red ambient glow */}
-        <div
-          className="absolute top-1/3 -left-24 w-[500px] h-[500px] rounded-full blur-[160px] opacity-[0.15]"
-          style={{ background: 'radial-gradient(circle, #E10600, transparent 70%)' }}
-        />
-
-        {/* Cyan ambient glow */}
-        <div
-          className="absolute bottom-1/4 -right-24 w-[400px] h-[400px] rounded-full blur-[130px] opacity-[0.10]"
-          style={{ background: 'radial-gradient(circle, #00d2be, transparent 70%)' }}
-        />
       </div>
 
-      {/* Layer 3: Dark overlay gradient — always visible for text readability */}
+      {/* Layer 3: Dark overlay gradient for text readability */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
@@ -122,15 +100,7 @@ export function VideoHero() {
         }}
       />
 
-      {/* Layer 6: Subtle red accent line */}
-      <div
-        className="absolute bottom-0 left-0 right-0 h-[2px] opacity-40"
-        style={{
-          background: 'linear-gradient(90deg, transparent 10%, #E10600 50%, transparent 90%)',
-        }}
-      />
-
-      {/* Speed line keyframes injected as style tag */}
+      {/* Speed line keyframes */}
       <style dangerouslySetInnerHTML={{ __html: `
         @keyframes speedLine {
           0% { transform: translateX(0); opacity: 0; }

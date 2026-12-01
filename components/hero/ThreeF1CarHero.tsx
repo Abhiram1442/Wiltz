@@ -59,7 +59,7 @@ export function ThreeF1CarHero() {
     rimRed.position.set(-6, 2.5, -4);
     scene.add(rimRed);
 
-    const cyanUnder = new THREE.PointLight(0x00d2be, 1.8, 12);
+    const cyanUnder = new THREE.PointLight(0x6b7280, 1.8, 12);
     cyanUnder.position.set(0, 0.25, 0);
     scene.add(cyanUnder);
 
@@ -280,7 +280,7 @@ export function ThreeF1CarHero() {
       {/* Floating 3D Telemetry HUD Controls */}
       <div className="absolute bottom-6 right-6 z-20 flex flex-col items-end gap-3 pointer-events-auto">
         <div className="bg-[#0e1015]/90 backdrop-blur-md border border-white/10 rounded-xl p-2.5 flex items-center gap-2 shadow-2xl">
-          <div className="flex items-center gap-1.5 mr-1 text-xs font-mono font-bold text-gray-400 uppercase">
+          <div className="flex items-center gap-1.5 mr-1 text-xs font-mono font-bold text-gray-400">
             <Camera size={13} className="text-[#e10600]" />
             <span>Angle</span>
           </div>
@@ -288,7 +288,7 @@ export function ThreeF1CarHero() {
           <button
             type="button"
             onClick={() => switchCamera('hero')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase transition ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition ${
               activeCam === 'hero'
                 ? 'bg-[#e10600] text-white shadow-md shadow-[#e10600]/40'
                 : 'bg-white/5 text-gray-300 hover:text-white hover:bg-white/10'
@@ -300,7 +300,7 @@ export function ThreeF1CarHero() {
           <button
             type="button"
             onClick={() => switchCamera('front')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase transition ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition ${
               activeCam === 'front'
                 ? 'bg-[#e10600] text-white shadow-md shadow-[#e10600]/40'
                 : 'bg-white/5 text-gray-300 hover:text-white hover:bg-white/10'
@@ -312,7 +312,7 @@ export function ThreeF1CarHero() {
           <button
             type="button"
             onClick={() => switchCamera('top')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase transition ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition ${
               activeCam === 'top'
                 ? 'bg-[#e10600] text-white shadow-md shadow-[#e10600]/40'
                 : 'bg-white/5 text-gray-300 hover:text-white hover:bg-white/10'

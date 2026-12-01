@@ -37,7 +37,7 @@ export function Leaderboard({ data, onSelectDriver }: LeaderboardProps) {
   return (
     <div className="bg-[#0a0b0e] border border-white/[0.04] rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
       {/* Table header */}
-      <div className="hidden md:grid grid-cols-[3rem_1fr_7.5rem_3.5rem_3rem_6rem_3rem_4.5rem] gap-2 px-5 py-3 bg-[#0d0e12] border-b border-white/[0.06] text-[9px] font-black text-[#5a6070] uppercase tracking-[0.15em]">
+      <div className="hidden md:grid grid-cols-[3rem_1fr_7.5rem_3.5rem_3rem_6rem_3rem_4.5rem] gap-2 px-5 py-3 bg-[#0d0e12] border-b border-white/[0.06] text-[9px] font-medium text-[#5a6070] tracking-[0.15em]">
         <span className="text-center">POS</span>
         <span className="pl-2">DRIVER</span>
         <span>TEAM</span>
@@ -91,7 +91,7 @@ export function Leaderboard({ data, onSelectDriver }: LeaderboardProps) {
               <div className="md:hidden flex items-center gap-3 pl-4 pr-4 py-3">
                 {/* Position number */}
                 <div className="flex flex-col items-center w-8 shrink-0">
-                  <span className={`font-mono font-black text-lg leading-none ${
+                  <span className={`font-mono font-medium text-lg leading-none ${
                     isLeader ? 'text-[#FFD700]' : 'text-white'
                   }`}>
                     {pos.position}
@@ -114,7 +114,7 @@ export function Leaderboard({ data, onSelectDriver }: LeaderboardProps) {
                   />
                 ) : (
                   <div
-                    className="w-10 h-10 rounded-full flex items-center justify-center font-black text-xs text-white/60 bg-white/[0.05] border-2 shrink-0"
+                    className="w-10 h-10 rounded-full flex items-center justify-center font-medium text-xs text-white/60 bg-white/[0.05] border-2 shrink-0"
                     style={{ borderColor: teamColor }}
                   >
                     {driver.abbreviation}
@@ -123,10 +123,10 @@ export function Leaderboard({ data, onSelectDriver }: LeaderboardProps) {
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-black text-sm text-white">{driver.abbreviation}</span>
+                    <span className="font-medium text-sm text-white">{driver.abbreviation}</span>
                     <span className="text-[10px] text-[#5a6070] font-mono">#{driver.number}</span>
                     {hasFastestLap && (
-                      <span className="flex items-center gap-0.5 px-1 py-0.5 rounded text-[8px] font-black bg-purple-500/20 text-purple-300">
+                      <span className="flex items-center gap-0.5 px-1 py-0.5 rounded text-[8px] font-medium bg-purple-500/20 text-purple-300">
                         <Zap size={8} /> FL
                       </span>
                     )}
@@ -139,7 +139,7 @@ export function Leaderboard({ data, onSelectDriver }: LeaderboardProps) {
                   <span className={`font-mono text-xs font-bold ${gapColor}`}>{pos.gapToLeader}</span>
                   <div className="flex items-center gap-1.5">
                     <div
-                      className="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-black animate-[rotateTrack_4s_linear_infinite]"
+                      className="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-medium animate-[rotateTrack_4s_linear_infinite]"
                       style={{ backgroundColor: getTyreCircleColor(pos.tyre), color: pos.tyre === 'HARD' || pos.tyre === 'MEDIUM' ? '#000' : '#fff' }}
                     >
                       {pos.tyre[0]}
@@ -153,7 +153,7 @@ export function Leaderboard({ data, onSelectDriver }: LeaderboardProps) {
               <div className="hidden md:grid grid-cols-[3rem_1fr_7.5rem_3.5rem_3rem_6rem_3rem_4.5rem] gap-2 items-center pl-5 pr-5 py-3">
                 {/* POS — large bold number with position change indicator */}
                 <div className="flex items-center justify-center gap-1">
-                  <span className={`font-mono font-black text-xl leading-none ${
+                  <span className={`font-mono font-medium text-xl leading-none ${
                     isLeader ? 'text-[#FFD700] drop-shadow-[0_0_6px_rgba(255,215,0,0.4)]' : 'text-white'
                   }`}>
                     {pos.position}
@@ -172,13 +172,13 @@ export function Leaderboard({ data, onSelectDriver }: LeaderboardProps) {
                     <img
                       src={driver.imageUrl}
                       alt={driver.name}
-                      className="w-9 h-9 rounded-full bg-black/60 border-2 object-cover object-top shrink-0 shadow-lg group-hover:scale-105 transition-transform"
+                      className="w-9 h-9 rounded-full bg-black/60 border-2 object-cover object-top shrink-0 shadow-lg group-transition-transform"
                       style={{ borderColor: teamColor }}
                       loading="lazy"
                     />
                   ) : (
                     <div
-                      className="w-9 h-9 rounded-full flex items-center justify-center font-black text-[10px] text-white/40 bg-white/[0.04] border-2 shrink-0"
+                      className="w-9 h-9 rounded-full flex items-center justify-center font-medium text-[10px] text-white/40 bg-white/[0.04] border-2 shrink-0"
                       style={{ borderColor: teamColor }}
                     >
                       {driver.abbreviation}
@@ -186,10 +186,10 @@ export function Leaderboard({ data, onSelectDriver }: LeaderboardProps) {
                   )}
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="font-black text-sm text-white tracking-wide">{driver.abbreviation}</span>
+                      <span className="font-medium text-sm text-white tracking-wide">{driver.abbreviation}</span>
                       <span className="hidden xl:block text-[11px] text-[#8890a0] truncate">{driver.name}</span>
                       {hasFastestLap && (
-                        <span className="flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[8px] font-black bg-purple-500/20 text-purple-300 border border-purple-500/20">
+                        <span className="flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[8px] font-medium bg-purple-500/20 text-purple-300 border border-purple-500/20">
                           <Zap size={8} /> FL
                         </span>
                       )}
@@ -212,7 +212,7 @@ export function Leaderboard({ data, onSelectDriver }: LeaderboardProps) {
                 {/* TYRE — colored circle */}
                 <div className="flex items-center justify-center gap-1.5">
                   <div
-                    className="w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-black shadow-sm animate-[rotateTrack_4s_linear_infinite]"
+                    className="w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-medium shadow-sm animate-[rotateTrack_4s_linear_infinite]"
                     style={{
                       backgroundColor: getTyreCircleColor(pos.tyre),
                       color: pos.tyre === 'HARD' || pos.tyre === 'MEDIUM' ? '#000' : '#fff',
@@ -232,7 +232,7 @@ export function Leaderboard({ data, onSelectDriver }: LeaderboardProps) {
                 {/* GAP — color coded */}
                 <div className={`text-right font-mono text-xs font-bold tabular-nums ${gapColor}`}>
                   {isLeader ? (
-                    <span className="text-[#FFD700] text-[10px] font-black tracking-wider">LEADER</span>
+                    <span className="text-[#FFD700] text-[10px] font-medium">LEADER</span>
                   ) : (
                     pos.gapToLeader
                   )}
@@ -245,7 +245,7 @@ export function Leaderboard({ data, onSelectDriver }: LeaderboardProps) {
 
                 {/* STATUS */}
                 <div className="text-right">
-                  <span className={`text-[9px] font-black font-mono px-2 py-0.5 rounded-sm tracking-wider ${
+                  <span className={`text-[9px] font-medium font-mono px-2 py-0.5 rounded-sm ${
                     pos.status === 'RUNNING' ? 'bg-emerald-500/10 text-emerald-400' :
                     pos.status === 'PIT' ? 'bg-blue-500/15 text-blue-400' :
                     pos.status === 'DNF' || pos.status === 'OUT' ? 'bg-red-500/15 text-red-400' :

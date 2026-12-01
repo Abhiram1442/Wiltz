@@ -52,7 +52,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       {/* ------------------------------------------------------------------ */}
       {/* Cinematic Hero Banner                                               */}
       {/* ------------------------------------------------------------------ */}
-      <div className="animate-fade-up">
+      <div className="">
         <div
           className="relative max-w-7xl mx-auto px-4 md:px-8 mt-6 rounded-2xl overflow-hidden border border-white/[0.08]"
           style={{
@@ -63,7 +63,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
         >
           {/* Giant ghosted championship count watermark */}
           <div
-            className="absolute right-4 md:right-12 top-1/2 -translate-y-1/2 font-black italic text-[10rem] md:text-[16rem] select-none pointer-events-none font-mono leading-none"
+            className="absolute right-4 md:right-12 top-1/2 -translate-y-1/2 font-medium italic text-[10rem] md:text-[16rem] select-none pointer-events-none font-mono leading-none"
             style={{ color: `${legend.color}0A` }}
           >
             {legend.titles}x
@@ -89,7 +89,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
                 <span className="text-xs text-gray-400 font-semibold">{legend.nationality}</span>
                 <span className="text-xs text-gray-600">{lifespan}</span>
                 <span
-                  className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border"
+                  className="px-2.5 py-1 rounded-full text-[10px] font-medium border"
                   style={{
                     borderColor: `${legend.color}40`,
                     backgroundColor: `${legend.color}15`,
@@ -99,29 +99,29 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
                   {legend.titles}x World Champion
                 </span>
               </div>
-              <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight leading-none">
+              <h1 className="text-4xl sm:text-5xl font-medium text-white tracking-tight leading-none">
                 {legend.name}
               </h1>
               <p className="text-sm text-gray-500 mt-2">{legend.birthplace}</p>
 
               <div className="flex items-center gap-6 mt-5">
                 <div>
-                  <div className="text-3xl font-black font-mono" style={{ color: legend.color }}>
+                  <div className="text-3xl font-medium font-mono" style={{ color: legend.color }}>
                     {legend.stats.championships}
                   </div>
-                  <div className="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Titles</div>
+                  <div className="text-[10px] text-gray-500 font-bold">Titles</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-black text-[#00d2be] font-mono">{legend.stats.wins}</div>
-                  <div className="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Wins</div>
+                  <div className="text-3xl font-medium text-white font-mono">{legend.stats.wins}</div>
+                  <div className="text-[10px] text-gray-500 font-bold">Wins</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-black text-white font-mono">{legend.stats.podiums}</div>
-                  <div className="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Podiums</div>
+                  <div className="text-3xl font-medium text-white font-mono">{legend.stats.podiums}</div>
+                  <div className="text-[10px] text-gray-500 font-bold">Podiums</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-black text-white font-mono">{legend.stats.poles}</div>
-                  <div className="text-[10px] text-gray-500 uppercase tracking-wider font-bold">Poles</div>
+                  <div className="text-3xl font-medium text-white font-mono">{legend.stats.poles}</div>
+                  <div className="text-[10px] text-gray-500 font-bold">Poles</div>
                 </div>
               </div>
             </div>
@@ -142,7 +142,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
                   }}
                 >
                   <span
-                    className="text-6xl md:text-7xl font-black opacity-40"
+                    className="text-6xl md:text-7xl font-medium opacity-40"
                     style={{ color: legend.color }}
                   >
                     {initials}
@@ -162,10 +162,10 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       {/* Championship Years                                                   */}
       {/* ------------------------------------------------------------------ */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
-        <div className="animate-fade-up bg-gradient-to-r from-yellow-400/[0.04] to-transparent border border-yellow-400/10 rounded-2xl p-6">
+        <div className="bg-gradient-to-r from-yellow-400/[0.04] to-transparent border border-yellow-400/10 rounded-2xl p-6">
           <div className="flex items-center gap-2 mb-4">
             <Trophy size={16} className="text-yellow-400 fill-yellow-400/30" />
-            <h2 className="text-xs font-mono font-bold uppercase tracking-widest text-yellow-400">
+            <h2 className="text-xs font-mono font-bold text-yellow-400">
               World Championship Titles
             </h2>
           </div>
@@ -175,8 +175,8 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
                 key={year}
                 className="px-4 py-2.5 rounded-xl bg-yellow-400/10 border border-yellow-400/20 text-center"
               >
-                <div className="text-xl font-black font-mono text-yellow-400">{year}</div>
-                <div className="text-[9px] text-yellow-400/60 uppercase tracking-wider font-bold mt-0.5">Champion</div>
+                <div className="text-xl font-medium font-mono text-yellow-400">{year}</div>
+                <div className="text-[9px] text-yellow-400/60 font-bold mt-0.5">Champion</div>
               </div>
             ))}
           </div>
@@ -187,9 +187,9 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       {/* Biography                                                           */}
       {/* ------------------------------------------------------------------ */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
-        <div className="animate-fade-up bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6" style={{ animationDelay: '50ms' }}>
-          <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-gray-400 mb-4">
-            <User size={14} className="text-[#00d2be]" />
+        <div className="bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
+          <h2 className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 mb-4">
+            <User size={14} className="text-white" />
             Biography
           </h2>
           <p className="text-[15px] leading-relaxed text-gray-300">
@@ -202,8 +202,8 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       {/* Career Statistics                                                    */}
       {/* ------------------------------------------------------------------ */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
-        <div className="animate-fade-up bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6" style={{ animationDelay: '100ms' }}>
-          <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-gray-400 mb-4">
+        <div className="bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
+          <h2 className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 mb-4">
             <Award size={14} className="text-yellow-400" />
             Career Statistics
           </h2>
@@ -217,15 +217,15 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
               { label: 'TITLES', value: legend.stats.championships.toString(), accent: true },
             ].map(({ label, value, accent }) => (
               <div key={label} className="text-center bg-[#0a0c10] border border-white/[0.06] rounded-xl p-3">
-                <div className={`text-xl font-black ${accent ? 'text-yellow-400' : 'text-white'}`}>{value}</div>
-                <div className="text-[9px] text-gray-500 uppercase tracking-wider mt-1 font-bold">{label}</div>
+                <div className={`text-xl font-medium ${accent ? 'text-yellow-400' : 'text-white'}`}>{value}</div>
+                <div className="text-[9px] text-gray-500 mt-1 font-bold">{label}</div>
               </div>
             ))}
           </div>
 
           {/* Win rate bar */}
           <div className="mt-5 pt-4 border-t border-white/5">
-            <div className="flex items-center justify-between text-[10px] text-gray-400 font-bold uppercase tracking-wider mb-2">
+            <div className="flex items-center justify-between text-[10px] text-gray-400 font-bold mb-2">
               <span>Win Rate</span>
               <span className="text-white font-mono">
                 {legend.stats.raceStarts > 0 ? Math.round((legend.stats.wins / legend.stats.raceStarts) * 100) : 0}%
@@ -248,8 +248,8 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       {/* Teams                                                                */}
       {/* ------------------------------------------------------------------ */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
-        <div className="animate-fade-up bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6" style={{ animationDelay: '150ms' }}>
-          <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-gray-400 mb-4">
+        <div className="bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
+          <h2 className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 mb-4">
             <Flag size={14} style={{ color: legend.color }} />
             Teams
           </h2>
@@ -271,7 +271,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       {/* ------------------------------------------------------------------ */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
         <div
-          className="animate-fade-up relative rounded-2xl overflow-hidden border p-6 md:p-8"
+          className="relative rounded-2xl overflow-hidden border p-6 md:p-8"
           style={{
             animationDelay: '200ms',
             borderColor: `${legend.color}20`,
@@ -285,7 +285,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
           <div className="relative z-10">
             <div className="flex items-center gap-2 mb-4">
               <Quote size={14} style={{ color: legend.color }} />
-              <h2 className="text-xs font-mono font-bold uppercase tracking-widest" style={{ color: legend.color }}>
+              <h2 className="text-xs font-mono font-bold" style={{ color: legend.color }}>
                 Career Highlight
               </h2>
             </div>
@@ -302,8 +302,8 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
         <div className="grid sm:grid-cols-2 gap-6">
           {/* Racing Style */}
-          <div className="animate-fade-up bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6" style={{ animationDelay: '250ms' }}>
-            <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-gray-400 mb-4">
+          <div className="bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
+            <h2 className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 mb-4">
               <Zap size={14} className="text-[#e10600]" />
               Racing Style
             </h2>
@@ -313,8 +313,8 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
           </div>
 
           {/* Legacy */}
-          <div className="animate-fade-up bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6" style={{ animationDelay: '300ms' }}>
-            <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-gray-400 mb-4">
+          <div className="bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
+            <h2 className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 mb-4">
               <Star size={14} className="text-[#ffd700]" />
               Legacy
             </h2>
@@ -329,8 +329,8 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       {/* Notable Records                                                      */}
       {/* ------------------------------------------------------------------ */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
-        <div className="animate-fade-up bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6" style={{ animationDelay: '350ms' }}>
-          <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-gray-400 mb-4">
+        <div className="bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
+          <h2 className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 mb-4">
             <BookOpen size={14} style={{ color: legend.color }} />
             Notable Records &amp; Achievements
           </h2>
@@ -353,8 +353,8 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       {/* ------------------------------------------------------------------ */}
       {legend.family && (
         <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
-          <div className="animate-fade-up bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6" style={{ animationDelay: '400ms' }}>
-            <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-gray-400 mb-4">
+          <div className="bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
+            <h2 className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 mb-4">
               <Users size={14} className="text-gray-500" />
               Family
             </h2>
@@ -371,8 +371,8 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
         <Link
           href="/history"
-          className="animate-fade-up group flex items-center justify-between p-5 rounded-2xl bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] hover:border-white/20 transition-all"
-          style={{ animationDelay: '450ms' }}
+          className="group flex items-center justify-between p-5 rounded-2xl bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] hover:border-white/20 transition-all"
+         
         >
           <div className="flex items-center gap-3">
             <ArrowLeft size={16} className="text-gray-500 group-hover:text-[#e10600] transition-colors" />

@@ -37,7 +37,7 @@ export function DriverDetailPanel({ driver, position, fastestLap, onClose }: Dri
         </button>
         <div className="flex items-start gap-3">
           <div>
-            <div className="text-3xl font-black text-white/10 leading-none font-mono">
+            <div className="text-3xl font-medium text-white/10 leading-none font-mono">
               {driver.number}
             </div>
           </div>
@@ -162,7 +162,7 @@ function MiniStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="bg-[#1a1a1a] rounded px-2 py-1.5 text-center">
       <div className="text-sm font-bold">{value}</div>
-      <div className="text-[9px] text-gray-600 uppercase tracking-wider mt-0.5">{label}</div>
+      <div className="text-[9px] text-gray-600 mt-0.5">{label}</div>
     </div>
   );
 }

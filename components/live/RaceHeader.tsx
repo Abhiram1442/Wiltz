@@ -59,19 +59,19 @@ export function RaceHeader({
           <div className="flex items-start gap-4">
             {/* LIVE badge */}
             {dataSource === 'LIVE' ? (
-              <div className="inline-flex items-center gap-1.5 bg-[#E10600] text-white text-xs font-black px-3 py-1 rounded shadow-lg shadow-[#E10600]/40 shrink-0 mt-1">
-                <Radio size={12} className="animate-pulse" />
+              <div className="inline-flex items-center gap-1.5 bg-[#E10600] text-white text-xs font-medium px-3 py-1 rounded shadow-lg shadow-[#E10600]/40 shrink-0 mt-1">
+                <Radio size={12} className="" />
                 LIVE
               </div>
             ) : (
-              <div className="inline-flex items-center gap-1.5 bg-amber-500/90 text-black text-xs font-black px-2.5 py-1 rounded shrink-0 mt-1 uppercase tracking-wider">
+              <div className="inline-flex items-center gap-1.5 bg-amber-500/90 text-black text-xs font-medium px-2.5 py-1 rounded shrink-0 mt-1">
                 Simulated
               </div>
             )}
 
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tight text-white">{raceName}</h1>
+                <h1 className="text-2xl sm:text-4xl font-medium tracking-tight text-white">{raceName}</h1>
               </div>
               <p className="text-xs sm:text-sm text-[#AEB4BE] mt-1 flex items-center gap-2">
                 <span>{circuitName}</span>
@@ -95,16 +95,16 @@ export function RaceHeader({
             </div>
 
             {/* Status Pill */}
-            <div className={`px-4 py-1.5 rounded-xl font-black text-xs uppercase tracking-wider shadow-md ${statusColorClass}`} role="status">
+            <div className={`px-4 py-1.5 rounded-xl font-medium text-xs shadow-md ${statusColorClass}`} role="status">
               {statusLabel}
             </div>
 
             {/* Lap Counter */}
             <div className="border-l border-white/10 pl-4 sm:pl-6 text-right">
-              <div className="text-[10px] font-bold tracking-widest text-[#AEB4BE] uppercase">
+              <div className="text-[10px] font-bold text-[#AEB4BE]">
                 Lap Progress
               </div>
-              <div className="font-mono text-2xl sm:text-3xl font-black text-white">
+              <div className="font-mono text-2xl sm:text-3xl font-medium text-white">
                 <span>{currentLap}</span>
                 <span className="text-base text-[#AEB4BE] font-normal"> / {totalLaps}</span>
               </div>

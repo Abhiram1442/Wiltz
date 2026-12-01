@@ -17,14 +17,14 @@ export default function TeamsPage() {
         label="Constructors Championship"
         title="2026 Constructors"
         description="Championship standings, team specifications, power unit manufacturers, factory bases, and driver pairings for the 2026 FIA Formula One World Championship."
-        accentColor="#00d2be"
+        accentColor="#e10600"
       />
 
       {/* Top 3 Constructors - Featured */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 pt-10 pb-2">
         <div className="flex items-center gap-2 mb-6">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#00d2be]" />
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#00d2be]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#e10600]" />
+          <span className="text-xs font-mono font-bold text-white">
             Top 3 Constructors
           </span>
         </div>
@@ -54,7 +54,7 @@ export default function TeamsPage() {
       <div className="max-w-7xl mx-auto px-4 md:px-8 pt-6 pb-10">
         <div className="flex items-center gap-2 mb-6">
           <span className="w-1.5 h-1.5 rounded-full bg-gray-500" />
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-gray-500">
+          <span className="text-xs font-mono font-bold text-gray-500">
             Midfield & Newcomers
           </span>
         </div>

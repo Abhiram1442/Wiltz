@@ -78,7 +78,7 @@ const F1_ERAS: Era[] = [
     id: 'tech-revolution',
     years: '1990 -- 2008',
     title: 'The Tech Revolution',
-    color: '#00d2be',
+    color: '#eef0f5',
     summary:
       'This period saw the greatest technological leap in F1 history. Electronic driver aids -- traction control, active suspension, ABS, and semi-automatic gearboxes -- transformed the cars until many were banned for 1994. Michael Schumacher rewrote every record book with Ferrari, winning five consecutive titles (2000-2004). The 2000s brought V10 engines screaming to 20,000 RPM, aerodynamic refinement to an art form, and Fernando Alonso ending Ferrari\'s dominance before Lewis Hamilton burst onto the scene.',
     keyFacts: [
@@ -155,7 +155,7 @@ const NOTABLE_CHAMPIONS: Champion[] = [
   { id: 'ayrton-senna', name: 'Ayrton Senna', titles: 3, years: '1988-1991', nationality: 'Brazilian', color: '#ffd700', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Ayrton_Senna_8_%28cropped%29.jpg/220px-Ayrton_Senna_8_%28cropped%29.jpg', teams: 'Toleman, Lotus, McLaren, Williams' },
   { id: 'jackie-stewart', name: 'Jackie Stewart', titles: 3, years: '1969-1973', nationality: 'British', color: '#005AFF', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Jackie_Stewart_2007.jpg/220px-Jackie_Stewart_2007.jpg', teams: 'BRM, Matra, Tyrrell' },
   { id: 'niki-lauda', name: 'Niki Lauda', titles: 3, years: '1975-1984', nationality: 'Austrian', color: '#E10600', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Lauda_at_1982_Dutch_Grand_Prix_%28cropped%29.jpg/220px-Lauda_at_1982_Dutch_Grand_Prix_%28cropped%29.jpg', teams: 'March, BRM, Ferrari, Brabham, McLaren' },
-  { id: 'nelson-piquet', name: 'Nelson Piquet', titles: 3, years: '1981-1987', nationality: 'Brazilian', color: '#00d2be', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Nelson_Piquet_Junior_2008.jpg/220px-Nelson_Piquet_Junior_2008.jpg', teams: 'Ensign, Brabham, Williams, Lotus, Benetton' },
+  { id: 'nelson-piquet', name: 'Nelson Piquet', titles: 3, years: '1981-1987', nationality: 'Brazilian', color: '#eef0f5', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Nelson_Piquet_Junior_2008.jpg/220px-Nelson_Piquet_Junior_2008.jpg', teams: 'Ensign, Brabham, Williams, Lotus, Benetton' },
 ];
 
 interface RegulationMilestone {
@@ -186,8 +186,8 @@ const REGULATION_MILESTONES: RegulationMilestone[] = [
 
 export default function HistoryPage() {
   return (
-    <div className="min-h-screen text-[#F4F6F8] bg-[#07080a] pb-24 selection:bg-[#E10600] selection:text-white">
-      {/* Cinematic header */}
+    <div className="min-h-screen text-[var(--w-text)] bg-[var(--w-bg)] pb-24 selection:bg-[var(--w-red)] selection:text-white">
+      {/* Header */}
       <div className="relative overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.06]"
@@ -196,14 +196,6 @@ export default function HistoryPage() {
               'linear-gradient(to right, #262B38 1px, transparent 1px), linear-gradient(to bottom, #262B38 1px, transparent 1px)',
             backgroundSize: '64px 64px',
           }}
-        />
-        <div
-          className="absolute top-0 left-1/4 w-[600px] h-[300px] rounded-full blur-[150px] opacity-[0.10]"
-          style={{ background: 'radial-gradient(circle, #E10600, transparent 70%)' }}
-        />
-        <div
-          className="absolute bottom-0 right-1/4 w-[400px] h-[200px] rounded-full blur-[120px] opacity-[0.08]"
-          style={{ background: 'radial-gradient(circle, #00d2be, transparent 70%)' }}
         />
 
         <PageHeader
@@ -215,21 +207,21 @@ export default function HistoryPage() {
         />
       </div>
 
-      {/* ── ERA TIMELINE ── */}
+      {/* Era timeline */}
       <section className="max-w-5xl mx-auto px-4 md:px-8 py-16">
         <div className="flex items-center gap-2 mb-2">
-          <div className="h-4 w-[3px] rounded-full bg-[#E10600]" />
-          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E10600]">
+          <div className="h-4 w-[3px] rounded-full bg-[var(--w-red)]" />
+          <span className="font-mono text-[12px] text-[var(--w-text-secondary)]">
             Timeline
           </span>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-black text-white mb-10">
+        <h2 className="text-2xl sm:text-3xl font-semibold text-[var(--w-text)] mb-10">
           The Eras of Formula 1
         </h2>
 
         <div className="relative">
           {/* Vertical timeline line */}
-          <div className="absolute left-5 md:left-8 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#E10600]/50 via-white/10 to-[#00d2be]/50" />
+          <div className="absolute left-5 md:left-8 top-0 bottom-0 w-[2px] bg-[var(--w-border)]" />
 
           <div className="flex flex-col gap-8">
             {F1_ERAS.map((era, eraIdx) => (
@@ -240,7 +232,7 @@ export default function HistoryPage() {
               >
                 {/* Timeline dot */}
                 <div
-                  className="absolute left-[12px] md:left-[24px] top-6 w-[18px] h-[18px] rounded-full border-[3px] z-10 transition-transform group-hover:scale-125"
+                  className="absolute left-[12px] md:left-[24px] top-6 w-[18px] h-[18px] rounded-full border-[3px] z-10"
                   style={{
                     borderColor: era.color,
                     backgroundColor: `${era.color}20`,
@@ -252,10 +244,10 @@ export default function HistoryPage() {
                   />
                 </div>
 
-                <div className="bg-[#0e1015] border border-white/[0.06] rounded-2xl p-6 md:p-8 hover:border-white/[0.12] transition-all hover:translate-x-1">
+                <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-xl p-6 md:p-8 hover:border-[rgba(238,240,245,0.12)] transition-colors">
                   <div className="flex flex-wrap items-baseline gap-3 mb-3">
                     <span
-                      className="font-mono text-xs font-black px-2.5 py-1 rounded-lg border"
+                      className="font-mono text-xs font-medium px-2.5 py-1 rounded-lg border"
                       style={{
                         color: era.color,
                         backgroundColor: `${era.color}10`,
@@ -264,20 +256,20 @@ export default function HistoryPage() {
                     >
                       {era.years}
                     </span>
-                    <h3 className="text-xl font-black text-white">{era.title}</h3>
+                    <h3 className="text-xl font-medium text-[var(--w-text)]">{era.title}</h3>
                   </div>
 
-                  <p className="text-sm text-gray-400 leading-relaxed mb-5">{era.summary}</p>
+                  <p className="text-sm text-[var(--w-text-secondary)] leading-relaxed mb-5">{era.summary}</p>
 
                   {/* Key Facts */}
                   <div className="mb-4">
-                    <div className="text-[10px] font-mono font-bold text-gray-500 uppercase tracking-wider mb-2">
-                      Key Facts
+                    <div className="font-mono text-[12px] text-[var(--w-text-secondary)] mb-2">
+                      Key facts
                     </div>
                     <ul className="grid grid-cols-1 md:grid-cols-2 gap-1.5">
                       {era.keyFacts.map((fact, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-xs text-gray-300">
-                          <Zap size={10} className="mt-1 shrink-0" style={{ color: era.color }} />
+                        <li key={idx} className="flex items-start gap-2 text-xs text-[var(--w-text-secondary)]">
+                          <Zap size={10} className="mt-1 shrink-0 text-[var(--w-text-muted)]" />
                           <span>{fact}</span>
                         </li>
                       ))}
@@ -286,14 +278,14 @@ export default function HistoryPage() {
 
                   {/* Champions */}
                   <div>
-                    <div className="text-[10px] font-mono font-bold text-gray-500 uppercase tracking-wider mb-2">
-                      World Champions
+                    <div className="font-mono text-[12px] text-[var(--w-text-secondary)] mb-2">
+                      World champions
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {era.champions.map((name) => (
                         <span
                           key={name}
-                          className="px-2 py-0.5 text-[10px] font-bold rounded-md bg-white/[0.04] text-gray-300 border border-white/[0.06]"
+                          className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-white/[0.04] text-[var(--w-text-secondary)] border border-[var(--w-border)]"
                         >
                           {name}
                         </span>
@@ -307,15 +299,15 @@ export default function HistoryPage() {
         </div>
       </section>
 
-      {/* ── NOTABLE CHAMPIONS ── */}
-      <section className="max-w-5xl mx-auto px-4 md:px-8 py-14 border-t border-white/[0.04]">
+      {/* Notable champions */}
+      <section className="max-w-5xl mx-auto px-4 md:px-8 py-14 border-t border-[var(--w-border)]">
         <div className="flex items-center gap-2 mb-2">
-          <div className="h-4 w-[3px] rounded-full bg-[#ffd700]" />
-          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#ffd700]">
+          <div className="h-4 w-[3px] rounded-full bg-[var(--w-red)]" />
+          <span className="font-mono text-[12px] text-[var(--w-text-secondary)]">
             Legends
           </span>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-black text-white mb-8">
+        <h2 className="text-2xl sm:text-3xl font-semibold text-[var(--w-text)] mb-8">
           Notable World Champions
         </h2>
 
@@ -324,9 +316,9 @@ export default function HistoryPage() {
             <Link
               key={champ.id}
               href={`/history/${champ.id}`}
-              className="relative bg-[#0e1015] border border-white/[0.06] rounded-xl overflow-hidden hover:border-white/[0.15] hover:scale-[1.02] transition-all duration-300 group"
+              className="relative bg-[var(--w-surface)] border border-[var(--w-border)] rounded-xl overflow-hidden hover:border-[rgba(238,240,245,0.12)] transition-colors group"
             >
-              <div className="h-1 w-full" style={{ background: `linear-gradient(90deg, ${champ.color}, ${champ.color}44 70%, transparent)` }} />
+              <div className="h-[2px] w-full" style={{ backgroundColor: champ.color }} />
               <div className="p-5 flex gap-4">
                 <div className="shrink-0 w-16 h-16 rounded-full overflow-hidden border-2" style={{ borderColor: `${champ.color}60` }}>
                   <img
@@ -338,22 +330,22 @@ export default function HistoryPage() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-1">
-                    <h3 className="font-bold text-white group-hover:text-[#E10600] transition-colors truncate">
+                    <h3 className="font-medium text-[var(--w-text)] group-hover:text-[var(--w-red)] transition-colors truncate">
                       {champ.name}
                     </h3>
                     <div className="flex items-center gap-1 shrink-0">
-                      <Trophy size={12} className="text-[#ffd700]" />
-                      <span className="font-mono text-sm font-black" style={{ color: champ.color }}>
+                      <Trophy size={12} className="text-[var(--w-text-muted)]" />
+                      <span className="font-mono text-sm font-medium" style={{ color: champ.color }}>
                         {champ.titles}x
                       </span>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 text-[10px] font-mono text-gray-500">
+                  <div className="flex items-center gap-3 text-[10px] font-mono text-[var(--w-text-muted)]">
                     <span>{champ.nationality}</span>
-                    <span className="text-gray-600">&middot;</span>
+                    <span>&middot;</span>
                     <span>{champ.years}</span>
                   </div>
-                  <div className="mt-1 text-[10px] text-gray-500 truncate">{champ.teams}</div>
+                  <div className="mt-1 text-[10px] text-[var(--w-text-muted)] truncate">{champ.teams}</div>
 
                   <div className="mt-2 h-1.5 w-full bg-white/[0.04] rounded-full overflow-hidden">
                     <div
@@ -365,8 +357,8 @@ export default function HistoryPage() {
                     />
                   </div>
 
-                  <div className="mt-2 flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ color: champ.color }}>
-                    <span>View Profile</span>
+                  <div className="mt-2 flex items-center gap-1 text-[10px] font-mono font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ color: champ.color }}>
+                    <span>View profile</span>
                     <ArrowRight size={10} />
                   </div>
                 </div>
@@ -376,15 +368,15 @@ export default function HistoryPage() {
         </div>
       </section>
 
-      {/* ── REGULATION MILESTONES ── */}
-      <section className="max-w-5xl mx-auto px-4 md:px-8 py-14 border-t border-white/[0.04]">
+      {/* Regulation milestones */}
+      <section className="max-w-5xl mx-auto px-4 md:px-8 py-14 border-t border-[var(--w-border)]">
         <div className="flex items-center gap-2 mb-2">
-          <div className="h-4 w-[3px] rounded-full bg-[#00d2be]" />
-          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#00d2be]">
+          <div className="h-4 w-[3px] rounded-full bg-[var(--w-red)]" />
+          <span className="font-mono text-[12px] text-[var(--w-text-secondary)]">
             Evolution
           </span>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-black text-white mb-8">
+        <h2 className="text-2xl sm:text-3xl font-semibold text-[var(--w-text)] mb-8">
           Regulation Milestones
         </h2>
 
@@ -392,42 +384,38 @@ export default function HistoryPage() {
           {REGULATION_MILESTONES.map((milestone) => (
             <div
               key={milestone.year}
-              className="flex gap-4 p-4 bg-[#0e1015] border border-white/[0.06] rounded-xl hover:border-white/[0.12] transition-all"
+              className="flex gap-4 p-4 bg-[var(--w-surface)] border border-[var(--w-border)] rounded-xl hover:border-[rgba(238,240,245,0.12)] transition-colors"
             >
               <div className="shrink-0">
-                <span className="font-mono text-xs font-black text-[#00d2be] bg-[#00d2be]/10 px-2.5 py-1 rounded-lg border border-[#00d2be]/20">
+                <span className="font-mono text-xs font-medium text-[var(--w-text-secondary)] bg-[var(--w-raised)] px-2.5 py-1 rounded-lg border border-[var(--w-border)]">
                   {milestone.year}
                 </span>
               </div>
               <div>
-                <h4 className="font-bold text-sm text-white mb-1">{milestone.title}</h4>
-                <p className="text-xs text-gray-400 leading-relaxed">{milestone.description}</p>
+                <h4 className="font-medium text-sm text-[var(--w-text)] mb-1">{milestone.title}</h4>
+                <p className="text-xs text-[var(--w-text-secondary)] leading-relaxed">{milestone.description}</p>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* ── THE 2026 NEW ERA ── */}
-      <section className="max-w-5xl mx-auto px-4 md:px-8 py-14 border-t border-white/[0.04]">
-        <div className="relative rounded-2xl overflow-hidden border border-[#E10600]/20 bg-[#0e1015]">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#E10600]/[0.06] via-transparent to-[#00d2be]/[0.04] pointer-events-none" />
-          <div
-            className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full blur-[150px] opacity-[0.08] pointer-events-none"
-            style={{ background: 'radial-gradient(circle, #E10600, transparent 70%)' }}
-          />
+      {/* The 2026 new era */}
+      <section className="max-w-5xl mx-auto px-4 md:px-8 py-14 border-t border-[var(--w-border)]">
+        <div className="relative rounded-xl overflow-hidden border border-[var(--w-border)] bg-[var(--w-surface)]">
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--w-red)]/[0.04] via-transparent to-transparent pointer-events-none" />
 
           <div className="relative p-8 md:p-12">
             <div className="flex items-center gap-2 mb-3">
-              <div className="h-4 w-[3px] rounded-full bg-[#E10600]" />
-              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E10600]">
-                Current Season
+              <div className="h-4 w-[3px] rounded-full bg-[var(--w-red)]" />
+              <span className="font-mono text-[12px] text-[var(--w-text-secondary)]">
+                Current season
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-white mb-4">
-              2026: <span className="text-[#E10600]">The New Era</span>
+            <h2 className="text-3xl sm:text-4xl font-semibold text-[var(--w-text)] mb-4">
+              2026: <span className="text-[var(--w-red)]">The New Era</span>
             </h2>
-            <p className="text-sm text-gray-400 leading-relaxed max-w-3xl mb-8">
+            <p className="text-sm text-[var(--w-text-secondary)] leading-relaxed max-w-3xl mb-8">
               The 2026 regulations represent the most ambitious overhaul in Formula 1 history. Every aspect of the car has been rethought: from the power unit architecture to the aerodynamic philosophy. The goal is simple -- closer racing, sustainable technology, and the most spectacular cars ever to grace a Grand Prix circuit.
             </p>
 
@@ -437,27 +425,24 @@ export default function HistoryPage() {
                   icon: Zap,
                   title: 'Power Unit',
                   desc: '50/50 split between ICE and electric. MGU-K tripled to 350 kW. MGU-H eliminated for cost reduction.',
-                  color: '#E10600',
                 },
                 {
                   icon: Flag,
                   title: 'Active Aero',
                   desc: 'Driver-adjustable aerodynamic surfaces replace DRS. Low-drag and high-downforce modes for strategic racing.',
-                  color: '#00d2be',
                 },
                 {
                   icon: Clock,
                   title: 'Sustainability',
                   desc: '100% sustainable fuel mandated. F1 on track for net-zero carbon by 2030. New manufacturer entries encouraged.',
-                  color: '#ffd700',
                 },
-              ].map(({ icon: Icon, title, desc, color }) => (
-                <div key={title} className="bg-black/30 rounded-xl p-5 border border-white/[0.06]">
-                  <div className="w-9 h-9 rounded-lg flex items-center justify-center mb-3" style={{ backgroundColor: `${color}12` }}>
-                    <Icon size={18} style={{ color }} />
+              ].map(({ icon: Icon, title, desc }) => (
+                <div key={title} className="bg-[var(--w-raised)] rounded-xl p-5 border border-[var(--w-border)]">
+                  <div className="w-9 h-9 rounded-lg flex items-center justify-center mb-3 bg-white/[0.04]">
+                    <Icon size={18} className="text-[var(--w-text-secondary)]" />
                   </div>
-                  <h4 className="font-bold text-sm text-white mb-1">{title}</h4>
-                  <p className="text-xs text-gray-400 leading-relaxed">{desc}</p>
+                  <h4 className="font-medium text-sm text-[var(--w-text)] mb-1">{title}</h4>
+                  <p className="text-xs text-[var(--w-text-secondary)] leading-relaxed">{desc}</p>
                 </div>
               ))}
             </div>
@@ -465,16 +450,16 @@ export default function HistoryPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/standings"
-                className="inline-flex items-center gap-2 bg-[#E10600] text-white px-5 py-2.5 rounded-xl font-mono text-[11px] font-black uppercase tracking-wider hover:bg-[#ff1801] transition-all hover:scale-[1.02] active:scale-95 shadow-[0_0_15px_rgba(225,6,0,0.3)]"
+                className="inline-flex items-center gap-2 bg-[var(--w-red)] text-white px-5 py-2.5 rounded-xl text-[12px] font-medium hover:brightness-110 transition-colors"
               >
                 <Trophy size={13} />
-                <span>2026 Standings</span>
+                <span>2026 standings</span>
               </Link>
               <Link
                 href="/calendar"
-                className="inline-flex items-center gap-2 bg-white/[0.06] text-white border border-white/[0.08] px-5 py-2.5 rounded-xl font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-white/[0.1] hover:border-white/[0.15] transition-all"
+                className="inline-flex items-center gap-2 bg-white/[0.06] text-[var(--w-text)] border border-[var(--w-border)] px-5 py-2.5 rounded-xl text-[12px] font-medium hover:bg-white/[0.1] transition-colors"
               >
-                <span>2026 Calendar</span>
+                <span>2026 calendar</span>
                 <ArrowRight size={12} />
               </Link>
             </div>
@@ -482,10 +467,10 @@ export default function HistoryPage() {
         </div>
       </section>
 
-      {/* ── FOOTER NOTE ── */}
+      {/* Footer note */}
       <div className="max-w-5xl mx-auto px-4 md:px-8">
-        <div className="text-center py-6 border-t border-white/[0.04]">
-          <p className="text-[10px] text-gray-600 font-mono">
+        <div className="text-center py-6 border-t border-[var(--w-border)]">
+          <p className="text-[10px] text-[var(--w-text-muted)] font-mono">
             Historical data compiled from FIA records and official Formula 1 archives. WILTZ is an independent fan project.
           </p>
         </div>

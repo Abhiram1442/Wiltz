@@ -60,7 +60,7 @@ export function CircuitInfoCard({ circuit, weather }: CircuitInfoCardProps) {
 function CircuitStat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div className="bg-[#1a1a1a] rounded p-2.5">
-      <div className="text-[10px] text-gray-600 uppercase tracking-wider mb-0.5">{label}</div>
+      <div className="text-[10px] text-gray-600 mb-0.5">{label}</div>
       <div className="text-sm font-bold font-mono">{value}</div>
       {sub && <div className="text-[10px] text-gray-600 mt-0.5 truncate">{sub}</div>}
     </div>

@@ -12,7 +12,7 @@ export function StaggeredGrid({ children, className = '' }: StaggeredGridProps) 
     <div className={className}>
       {Children.map(children, (child, i) => (
         <div
-          className="animate-fade-up"
+          className=""
           style={{ animationDelay: `${i * 60}ms` }}
         >
           {child}

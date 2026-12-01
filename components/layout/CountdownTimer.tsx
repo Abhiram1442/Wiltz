@@ -26,28 +26,26 @@ export function CountdownTimer({ targetDate }: CountdownTimerProps) {
   }, [targetDate]);
 
   const units = [
-    { label: 'DAYS', value: timeLeft.days },
-    { label: 'HRS', value: timeLeft.hours },
-    { label: 'MIN', value: timeLeft.mins },
-    { label: 'SEC', value: timeLeft.secs },
+    { label: 'Days', value: timeLeft.days },
+    { label: 'Hrs', value: timeLeft.hours },
+    { label: 'Min', value: timeLeft.mins },
+    { label: 'Sec', value: timeLeft.secs },
   ];
 
   return (
-    <div className="flex items-center gap-2 sm:gap-3">
+    <div className="flex items-center gap-3">
       {units.map((u, i) => (
-        <div key={u.label} className="flex items-center gap-2 sm:gap-3">
+        <div key={u.label} className="flex items-center gap-3">
           <div className="text-center">
-            <div className="bg-[#0e1015] border border-white/[0.08] rounded-xl px-3 py-2 sm:px-4 sm:py-3 min-w-[52px] sm:min-w-[64px] shadow-lg">
-              <div className="font-mono font-black text-2xl sm:text-3xl text-white tabular-nums leading-none">
-                {String(u.value).padStart(2, '0')}
-              </div>
+            <div className="font-mono font-medium text-2xl sm:text-3xl text-white tabular-nums leading-none">
+              {String(u.value).padStart(2, '0')}
             </div>
-            <div className="text-[9px] font-bold text-[#a1a8b3] tracking-widest mt-1.5">
+            <div className="text-[11px] text-[#6b7280] mt-1">
               {u.label}
             </div>
           </div>
           {i < units.length - 1 && (
-            <span className="text-[#e10600] font-black text-xl leading-none mb-4 animate-pulse">:</span>
+            <span className="text-[#6b7280] text-xl leading-none mb-3">:</span>
           )}
         </div>
       ))}
