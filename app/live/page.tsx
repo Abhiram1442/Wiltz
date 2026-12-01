@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { MOCK_LIVE_RACE } from '@/lib/mock-data';
 import { DRIVERS_2026, TEAMS_2026 } from '@/lib/f1-2026-data';
+import { CIRCUIT_TRACK_IMAGES } from '@/lib/circuit-media';
 import { RaceHeader } from '@/components/live/RaceHeader';
 import { Leaderboard } from '@/components/live/Leaderboard';
 import { RaceEventFeed } from '@/components/live/RaceEventFeed';
@@ -12,7 +13,7 @@ import { CircuitInfoCard } from '@/components/live/CircuitInfoCard';
 import { GapVisualization } from '@/components/live/GapVisualization';
 import { TyreStrategy } from '@/components/live/TyreStrategy';
 import { VirtualTrackView } from '@/components/live/VirtualTrackView';
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle, Trophy, Clock, Flag } from 'lucide-react';
 import { Driver } from '@/types/f1';
 
 export default function LivePage() {
@@ -144,6 +145,40 @@ export default function LivePage() {
             <GapVisualization positions={data.positions} maxDrivers={12} />
           </section>
         </div>
+
+        {/* Race History */}
+        <section className="relative rounded-2xl overflow-hidden animate-fade-up" style={{ animationDelay: '220ms' }}>
+          <div className="absolute inset-0 z-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={CIRCUIT_TRACK_IMAGES[circuit.id] || CIRCUIT_TRACK_IMAGES['albert_park'] || ''}
+              alt=""
+              className="w-full h-full object-cover opacity-20"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#07080a] via-[#07080a]/80 to-[#07080a]/60" />
+          </div>
+          <div className="relative z-10 p-6 md:p-8">
+            <h2 className="section-header mb-4 flex items-center gap-2">
+              <Clock size={14} className="text-[#ffd700]" />
+              RACE HISTORY — {circuit.name.toUpperCase()}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="bg-black/40 backdrop-blur rounded-xl p-4 border border-white/[0.06]">
+                <div className="text-[10px] font-mono text-gray-500 uppercase tracking-wider mb-1">Total Laps</div>
+                <div className="text-lg font-black text-white">{circuit.laps}</div>
+              </div>
+              <div className="bg-black/40 backdrop-blur rounded-xl p-4 border border-white/[0.06]">
+                <div className="text-[10px] font-mono text-gray-500 uppercase tracking-wider mb-1">Lap Record</div>
+                <div className="text-lg font-black text-[#e10600]">{circuit.lapRecord ?? 'N/A'}</div>
+                <div className="text-[10px] text-gray-400 mt-0.5">{circuit.lapRecordHolder} ({circuit.lapRecordYear})</div>
+              </div>
+              <div className="bg-black/40 backdrop-blur rounded-xl p-4 border border-white/[0.06]">
+                <div className="text-[10px] font-mono text-gray-500 uppercase tracking-wider mb-1">Circuit Length</div>
+                <div className="text-lg font-black text-[#00d2be]">{circuit.trackLength} km</div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Bottom panels */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">

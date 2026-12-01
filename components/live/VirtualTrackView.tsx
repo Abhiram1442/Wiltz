@@ -304,11 +304,11 @@ export function VirtualTrackView({
         {/* ============================================================ */}
         {/* MAIN CONTENT ROW                                             */}
         {/* ============================================================ */}
-        <div className="flex flex-1 overflow-hidden">
+        <div className="flex flex-1 overflow-hidden flex-col-reverse md:flex-row">
           {/* ---------------------------------------------------------- */}
-          {/* LEFT SIDEBAR                                                */}
+          {/* RIGHT SIDEBAR — Live Positions & Telemetry                  */}
           {/* ---------------------------------------------------------- */}
-          <div className="w-[320px] flex-shrink-0 bg-[#0e1015] border-r border-white/[0.06] flex flex-col overflow-hidden">
+          <div className="w-full md:w-[320px] flex-shrink-0 bg-[#0e1015] border-l border-white/[0.06] flex flex-col overflow-hidden md:order-2">
             {/* Sidebar header */}
             <div className="px-4 py-3 border-b border-white/[0.06] bg-[#0a0c10]">
               <div className="flex items-center gap-2">
@@ -653,9 +653,9 @@ export function VirtualTrackView({
           </div>
 
           {/* ---------------------------------------------------------- */}
-          {/* MAIN TRACK MAP                                              */}
+          {/* MAIN TRACK MAP (center)                                     */}
           {/* ---------------------------------------------------------- */}
-          <div className="flex-1 relative bg-[#111111] overflow-hidden flex items-center justify-center">
+          <div className="flex-1 relative bg-[#111111] overflow-hidden flex items-center justify-center md:order-1">
             {/* Grid background */}
             <div
               className="absolute inset-0 opacity-[0.07] pointer-events-none"
@@ -670,9 +670,8 @@ export function VirtualTrackView({
             <svg
               ref={svgRef}
               viewBox="0 0 200 200"
-              className="w-full h-full"
+              className="w-full h-full max-w-[480px] max-h-[480px]"
               style={{
-                maxHeight: '100%',
                 transform: `scale(${zoom})`,
                 transition: 'transform 0.3s ease',
                 animation: 'vtv-glow 4s ease-in-out infinite',

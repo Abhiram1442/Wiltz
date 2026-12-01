@@ -42,7 +42,7 @@ export default function RootLayout({
               <div className="md:col-span-1">
                 <div className="flex items-center gap-2.5 mb-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/logo.png" alt="WILTZ" width={32} height={32} className="rounded-lg" />
+                  <img src="/logo.png" alt="WILTZ" width={32} height={32} className="rounded-lg" style={{ mixBlendMode: 'screen' }} />
                   <div>
                     <span className="font-black text-sm text-white uppercase tracking-tight block leading-none">WILTZ</span>
                     <span className="text-[9px] font-mono text-gray-500 uppercase tracking-widest">Motorsport</span>

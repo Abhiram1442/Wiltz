@@ -139,7 +139,7 @@ export function Leaderboard({ data, onSelectDriver }: LeaderboardProps) {
                   <span className={`font-mono text-xs font-bold ${gapColor}`}>{pos.gapToLeader}</span>
                   <div className="flex items-center gap-1.5">
                     <div
-                      className="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-black"
+                      className="w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-black animate-[rotateTrack_4s_linear_infinite]"
                       style={{ backgroundColor: getTyreCircleColor(pos.tyre), color: pos.tyre === 'HARD' || pos.tyre === 'MEDIUM' ? '#000' : '#fff' }}
                     >
                       {pos.tyre[0]}
@@ -204,7 +204,7 @@ export function Leaderboard({ data, onSelectDriver }: LeaderboardProps) {
                 {/* TEAM */}
                 <div className="flex items-center gap-2 text-xs font-bold truncate">
                   {team?.logoUrl && (
-                    <img src={team.logoUrl} alt={team.name} className="h-4 w-auto max-w-[24px] object-contain shrink-0 opacity-80" />
+                    <img src={team.logoUrl} alt={team.name} className="h-4 w-auto max-w-[24px] object-contain shrink-0 opacity-80 animate-[rotateTrack_6s_linear_infinite]" />
                   )}
                   <span className="truncate text-[11px]" style={{ color: teamColor }}>{team?.shortName}</span>
                 </div>
@@ -212,7 +212,7 @@ export function Leaderboard({ data, onSelectDriver }: LeaderboardProps) {
                 {/* TYRE — colored circle */}
                 <div className="flex items-center justify-center gap-1.5">
                   <div
-                    className="w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-black shadow-sm"
+                    className="w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-black shadow-sm animate-[rotateTrack_4s_linear_infinite]"
                     style={{
                       backgroundColor: getTyreCircleColor(pos.tyre),
                       color: pos.tyre === 'HARD' || pos.tyre === 'MEDIUM' ? '#000' : '#fff',

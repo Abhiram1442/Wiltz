@@ -147,6 +147,42 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     readTime: '5 min read',
     imageUrl: 'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=800&q=80',
   },
+  {
+    id: 'news-17',
+    title: 'TECH FOCUS: 2026 power units deliver 50% electric power -- how the new hybrid era works',
+    summary: 'The 2026 power unit regulations mandate a near-equal split between internal combustion and electric energy. We explain the MGU-K upgrades, battery technology, and how teams are managing energy deployment across a full race distance.',
+    category: 'TECHNICAL',
+    publishedAt: '2026-11-15T09:30:00Z',
+    readTime: '8 min read',
+    imageUrl: 'https://images.unsplash.com/photo-1562911791-c7a97b729ec5?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'news-18',
+    title: 'Verstappen fires back with dominant qualifying lap in Qatar: "The car felt incredible"',
+    summary: 'Max Verstappen silenced doubters with a blistering pole position lap at the Lusail International Circuit, 0.4 seconds clear of Antonelli in a statement drive that sets up a dramatic penultimate race.',
+    category: 'RACE REPORT',
+    publishedAt: '2026-11-29T17:00:00Z',
+    readTime: '4 min read',
+    imageUrl: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'news-19',
+    title: 'Sustainable fuels in F1: the science behind the 2026 mandate',
+    summary: 'All 2026 power units run on 100% sustainable fuel. We explore the carbon-neutral production process, the performance trade-offs, and what it means for the road car industry.',
+    category: 'TECHNICAL',
+    publishedAt: '2026-11-08T11:00:00Z',
+    readTime: '6 min read',
+    imageUrl: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    id: 'news-20',
+    title: 'Lindblad stuns with maiden podium: the youngest driver on the 2026 grid delivers',
+    summary: 'Red Bull junior Arvid Lindblad claimed his first F1 podium at the Brazilian Grand Prix in a rain-affected thriller, showcasing the raw talent that earned him a seat at RB for the 2026 season.',
+    category: 'RACE REPORT',
+    publishedAt: '2026-11-16T19:00:00Z',
+    readTime: '4 min read',
+    imageUrl: 'https://images.unsplash.com/photo-1541348263662-e068662d82af?auto=format&fit=crop&w=800&q=80',
+  },
 ];
 
 export const MOCK_VIDEOS: VideoClip[] = [

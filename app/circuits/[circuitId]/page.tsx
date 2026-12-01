@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { CIRCUITS_2026, CALENDAR_2026, DRIVERS_2026, TEAMS_2026 } from '@/lib/f1-2026-data';
-import { CIRCUIT_IMAGES, CIRCUIT_PLACES, type PlaceType } from '@/lib/circuit-media';
+import { CIRCUIT_IMAGES, CIRCUIT_TRACK_IMAGES, CIRCUIT_PLACES, type PlaceType } from '@/lib/circuit-media';
 import { CIRCUIT_SVG_PATHS } from '@/lib/circuit-maps';
 import {
   ArrowLeft, MapPin, Trophy, Gauge, Flag, CornerDownRight, Timer, Ruler,
@@ -265,20 +265,16 @@ export default async function CircuitDetailPage({ params }: Props) {
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Left column — track visual + characteristics */}
           <div className="lg:col-span-2 space-y-6">
-            {/* City hero image */}
+            {/* Circuit track hero image */}
             <div className="rounded-2xl border border-white/10 overflow-hidden bg-gradient-to-br from-[#14171F] to-[#0D0F14]">
               <div className="relative h-64 md:h-80">
-                {CIRCUIT_IMAGES[circuitId] ? (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    src={CIRCUIT_IMAGES[circuitId]}
-                    alt={`${circuit.city}, ${circuit.country}`}
-                    className="absolute inset-0 w-full h-full object-cover"
-                    loading="eager"
-                  />
-                ) : (
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#14171F] to-[#0D0F14]" />
-                )}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={CIRCUIT_TRACK_IMAGES[circuitId] || CIRCUIT_IMAGES[circuitId] || ''}
+                  alt={`${circuit.name} — ${circuit.city}, ${circuit.country}`}
+                  className="absolute inset-0 w-full h-full object-cover"
+                  loading="eager"
+                />
                 {/* Gradient overlay for text legibility */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                 <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
@@ -308,8 +304,8 @@ export default async function CircuitDetailPage({ params }: Props) {
                   <Flag size={14} />
                   Track Layout
                 </h2>
-                <div className="flex items-center justify-center py-4">
-                  <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-w-sm h-auto">
+                <div className="flex items-center justify-center py-2">
+                  <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-w-[200px] h-auto">
                     <path d={CIRCUIT_SVG_PATHS[circuitId]} stroke="#e10600" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity={0.9} />
                     <path d={CIRCUIT_SVG_PATHS[circuitId]} stroke="#e10600" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity={0.08} />
                   </svg>

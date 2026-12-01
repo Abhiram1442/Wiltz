@@ -172,6 +172,16 @@ body {
   animation: trophyBounce 4s ease-in-out infinite;
 }
 
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes rotateTrack {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 .animate-speed-pulse {
   animation: speedPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }

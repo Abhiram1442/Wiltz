@@ -59,7 +59,7 @@ export function Navigation() {
           {/* Brand */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.png" alt="WILTZ" width={36} height={36} className="rounded-lg group-hover:scale-105 transition-transform duration-300" />
+            <img src="/logo.png" alt="WILTZ" width={36} height={36} className="rounded-lg group-hover:scale-105 transition-transform duration-300" style={{ mixBlendMode: 'screen' }} />
             <div className="flex items-baseline gap-1.5">
               <span className="text-white font-black text-base tracking-tight uppercase">WILTZ</span>
               <span className="text-[9px] font-mono font-bold text-gray-500 tracking-widest uppercase hidden sm:inline">

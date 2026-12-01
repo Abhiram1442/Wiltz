@@ -30,6 +30,34 @@ export const CIRCUIT_IMAGES: Record<string, string> = {
   jeddah: 'https://images.unsplash.com/photo-1586724237569-f3d0c1dee8c6?w=1200&h=600&fit=crop',
 };
 
+// Real circuit/track aerial photos (Wikipedia Commons & Unsplash)
+export const CIRCUIT_TRACK_IMAGES: Record<string, string> = {
+  albert_park: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Albert_Park_Circuit%2C_Melbourne%2C_2023.jpg/1280px-Albert_Park_Circuit%2C_Melbourne%2C_2023.jpg',
+  shanghai: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Shanghai_International_Circuit.jpg/1280px-Shanghai_International_Circuit.jpg',
+  suzuka: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Suzuka_circuit_aerial.jpg/1280px-Suzuka_circuit_aerial.jpg',
+  miami: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Miami_International_Autodrome_in_2022.jpg/1280px-Miami_International_Autodrome_in_2022.jpg',
+  villeneuve: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Montreal_-_Circuit_Gilles-Villeneuve.jpg/1280px-Montreal_-_Circuit_Gilles-Villeneuve.jpg',
+  monaco: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Monte_Carlo_Formula_1_track.jpg/1280px-Monte_Carlo_Formula_1_track.jpg',
+  catalunya: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Circuit_de_Barcelona-Catalunya%2C_April_2023.jpg/1280px-Circuit_de_Barcelona-Catalunya%2C_April_2023.jpg',
+  red_bull_ring: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Red-Bull-Ring_2011.jpg/1280px-Red-Bull-Ring_2011.jpg',
+  silverstone: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Silverstone_Circuit_2020.jpg/1280px-Silverstone_Circuit_2020.jpg',
+  spa: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Spa-Francorchamps_overview.jpg/1280px-Spa-Francorchamps_overview.jpg',
+  hungaroring: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Hungaroring.jpg/1280px-Hungaroring.jpg',
+  zandvoort: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Circuit_Zandvoort_1.jpg/1280px-Circuit_Zandvoort_1.jpg',
+  monza: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Monza_aerial_photo.jpg/1280px-Monza_aerial_photo.jpg',
+  baku: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Baku_city_circuit.jpg/1280px-Baku_city_circuit.jpg',
+  sepang: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Sepang_International_Circuit.jpg/1280px-Sepang_International_Circuit.jpg',
+  marina_bay: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/1_marina_bay_street_circuit_2012.jpg/1280px-1_marina_bay_street_circuit_2012.jpg',
+  americas: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Austin_circuit_of_the_Americas.jpg/1280px-Austin_circuit_of_the_Americas.jpg',
+  rodriguez: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez.jpg/1280px-Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez.jpg',
+  interlagos: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Interlagos_2006.jpg/1280px-Interlagos_2006.jpg',
+  vegas: 'https://images.unsplash.com/photo-1581351721010-8cf859cb14a4?w=1200&h=600&fit=crop',
+  losail: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Losail_International_Circuit.jpg/1280px-Losail_International_Circuit.jpg',
+  yas_marina: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Yas-Marina-Circuit.jpg/1280px-Yas-Marina-Circuit.jpg',
+  jeddah: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Jeddah_Corniche_Circuit.jpg/1280px-Jeddah_Corniche_Circuit.jpg',
+  madring: 'https://images.unsplash.com/photo-1543783207-ec64e4d95325?w=1200&h=600&fit=crop',
+};
+
 export type PlaceType = 'Landmark' | 'Marina' | 'Circuit Feature' | 'Nature' | 'Culture' | 'Viewpoint' | 'Architecture' | 'Entertainment' | 'Historic' | 'District' | 'Park' | 'Museum';
 
 export interface CircuitPlace {

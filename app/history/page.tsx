@@ -141,19 +141,21 @@ interface Champion {
   years: string;
   nationality: string;
   color: string;
+  imageUrl: string;
+  teams: string;
 }
 
 const NOTABLE_CHAMPIONS: Champion[] = [
-  { id: 'juan-manuel-fangio', name: 'Juan Manuel Fangio', titles: 5, years: '1951-1957', nationality: 'Argentine', color: '#6692FF' },
-  { id: 'michael-schumacher', name: 'Michael Schumacher', titles: 7, years: '1994-2004', nationality: 'German', color: '#E8002D' },
-  { id: 'lewis-hamilton', name: 'Lewis Hamilton', titles: 7, years: '2008-2020', nationality: 'British', color: '#27F4D2' },
-  { id: 'max-verstappen', name: 'Max Verstappen', titles: 4, years: '2021-2024', nationality: 'Dutch', color: '#3671C6' },
-  { id: 'alain-prost', name: 'Alain Prost', titles: 4, years: '1985-1993', nationality: 'French', color: '#FF8000' },
-  { id: 'sebastian-vettel', name: 'Sebastian Vettel', titles: 4, years: '2010-2013', nationality: 'German', color: '#1E41FF' },
-  { id: 'ayrton-senna', name: 'Ayrton Senna', titles: 3, years: '1988-1991', nationality: 'Brazilian', color: '#ffd700' },
-  { id: 'jackie-stewart', name: 'Jackie Stewart', titles: 3, years: '1969-1973', nationality: 'British', color: '#005AFF' },
-  { id: 'niki-lauda', name: 'Niki Lauda', titles: 3, years: '1975-1984', nationality: 'Austrian', color: '#E10600' },
-  { id: 'nelson-piquet', name: 'Nelson Piquet', titles: 3, years: '1981-1987', nationality: 'Brazilian', color: '#00d2be' },
+  { id: 'juan-manuel-fangio', name: 'Juan Manuel Fangio', titles: 5, years: '1951-1957', nationality: 'Argentine', color: '#6692FF', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Fangio_1952.jpg/220px-Fangio_1952.jpg', teams: 'Alfa Romeo, Maserati, Mercedes, Ferrari' },
+  { id: 'michael-schumacher', name: 'Michael Schumacher', titles: 7, years: '1994-2004', nationality: 'German', color: '#E8002D', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Michael_Schumacher-I%27m_the_man_%28cropped%29.jpg/220px-Michael_Schumacher-I%27m_the_man_%28cropped%29.jpg', teams: 'Jordan, Benetton, Ferrari, Mercedes' },
+  { id: 'lewis-hamilton', name: 'Lewis Hamilton', titles: 7, years: '2008-2020', nationality: 'British', color: '#27F4D2', imageUrl: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/L/LEWHAM01_Lewis_Hamilton/lewham01.png', teams: 'McLaren, Mercedes, Ferrari' },
+  { id: 'max-verstappen', name: 'Max Verstappen', titles: 4, years: '2021-2024', nationality: 'Dutch', color: '#3671C6', imageUrl: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/M/MAXVER01_Max_Verstappen/maxver01.png', teams: 'Toro Rosso, Red Bull' },
+  { id: 'alain-prost', name: 'Alain Prost', titles: 4, years: '1985-1993', nationality: 'French', color: '#FF8000', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Alain_Prost_2009_China.jpg/220px-Alain_Prost_2009_China.jpg', teams: 'McLaren, Ferrari, Williams, Renault' },
+  { id: 'sebastian-vettel', name: 'Sebastian Vettel', titles: 4, years: '2010-2013', nationality: 'German', color: '#1E41FF', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Sebastian_Vettel_2022.jpg/220px-Sebastian_Vettel_2022.jpg', teams: 'BMW Sauber, Toro Rosso, Red Bull, Ferrari, Aston Martin' },
+  { id: 'ayrton-senna', name: 'Ayrton Senna', titles: 3, years: '1988-1991', nationality: 'Brazilian', color: '#ffd700', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Ayrton_Senna_8_%28cropped%29.jpg/220px-Ayrton_Senna_8_%28cropped%29.jpg', teams: 'Toleman, Lotus, McLaren, Williams' },
+  { id: 'jackie-stewart', name: 'Jackie Stewart', titles: 3, years: '1969-1973', nationality: 'British', color: '#005AFF', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Jackie_Stewart_2007.jpg/220px-Jackie_Stewart_2007.jpg', teams: 'BRM, Matra, Tyrrell' },
+  { id: 'niki-lauda', name: 'Niki Lauda', titles: 3, years: '1975-1984', nationality: 'Austrian', color: '#E10600', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Lauda_at_1982_Dutch_Grand_Prix_%28cropped%29.jpg/220px-Lauda_at_1982_Dutch_Grand_Prix_%28cropped%29.jpg', teams: 'March, BRM, Ferrari, Brabham, McLaren' },
+  { id: 'nelson-piquet', name: 'Nelson Piquet', titles: 3, years: '1981-1987', nationality: 'Brazilian', color: '#00d2be', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Nelson_Piquet_Junior_2008.jpg/220px-Nelson_Piquet_Junior_2008.jpg', teams: 'Ensign, Brabham, Williams, Lotus, Benetton' },
 ];
 
 interface RegulationMilestone {
@@ -230,8 +232,12 @@ export default function HistoryPage() {
           <div className="absolute left-5 md:left-8 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#E10600]/50 via-white/10 to-[#00d2be]/50" />
 
           <div className="flex flex-col gap-8">
-            {F1_ERAS.map((era) => (
-              <div key={era.id} className="relative pl-14 md:pl-20 group">
+            {F1_ERAS.map((era, eraIdx) => (
+              <div
+                key={era.id}
+                className="relative pl-14 md:pl-20 group opacity-0 animate-[slideInLeft_0.6s_ease-out_forwards]"
+                style={{ animationDelay: `${eraIdx * 150}ms` }}
+              >
                 {/* Timeline dot */}
                 <div
                   className="absolute left-[12px] md:left-[24px] top-6 w-[18px] h-[18px] rounded-full border-[3px] z-10 transition-transform group-hover:scale-125"
@@ -246,7 +252,7 @@ export default function HistoryPage() {
                   />
                 </div>
 
-                <div className="bg-[#0e1015] border border-white/[0.06] rounded-2xl p-6 md:p-8 hover:border-white/[0.12] transition-all">
+                <div className="bg-[#0e1015] border border-white/[0.06] rounded-2xl p-6 md:p-8 hover:border-white/[0.12] transition-all hover:translate-x-1">
                   <div className="flex flex-wrap items-baseline gap-3 mb-3">
                     <span
                       className="font-mono text-xs font-black px-2.5 py-1 rounded-lg border"
@@ -321,39 +327,48 @@ export default function HistoryPage() {
               className="relative bg-[#0e1015] border border-white/[0.06] rounded-xl overflow-hidden hover:border-white/[0.15] hover:scale-[1.02] transition-all duration-300 group"
             >
               <div className="h-1 w-full" style={{ background: `linear-gradient(90deg, ${champ.color}, ${champ.color}44 70%, transparent)` }} />
-              <div className="p-5">
-                <div className="flex items-center justify-between mb-2">
-                  <h3 className="font-bold text-white group-hover:text-[#E10600] transition-colors">
-                    {champ.name}
-                  </h3>
-                  <div className="flex items-center gap-1">
-                    <Trophy size={12} className="text-[#ffd700]" />
-                    <span className="font-mono text-sm font-black" style={{ color: champ.color }}>
-                      {champ.titles}x
-                    </span>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 text-[10px] font-mono text-gray-500">
-                  <span>{champ.nationality}</span>
-                  <span className="text-gray-600">&middot;</span>
-                  <span>{champ.years}</span>
-                </div>
-
-                {/* Title bar visualization */}
-                <div className="mt-3 h-1.5 w-full bg-white/[0.04] rounded-full overflow-hidden">
-                  <div
-                    className="h-full rounded-full transition-all"
-                    style={{
-                      width: `${(champ.titles / 7) * 100}%`,
-                      backgroundColor: champ.color,
-                    }}
+              <div className="p-5 flex gap-4">
+                <div className="shrink-0 w-16 h-16 rounded-full overflow-hidden border-2" style={{ borderColor: `${champ.color}60` }}>
+                  <img
+                    src={champ.imageUrl}
+                    alt={champ.name}
+                    className="w-full h-full object-cover"
+                    onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                   />
                 </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between mb-1">
+                    <h3 className="font-bold text-white group-hover:text-[#E10600] transition-colors truncate">
+                      {champ.name}
+                    </h3>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <Trophy size={12} className="text-[#ffd700]" />
+                      <span className="font-mono text-sm font-black" style={{ color: champ.color }}>
+                        {champ.titles}x
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 text-[10px] font-mono text-gray-500">
+                    <span>{champ.nationality}</span>
+                    <span className="text-gray-600">&middot;</span>
+                    <span>{champ.years}</span>
+                  </div>
+                  <div className="mt-1 text-[10px] text-gray-500 truncate">{champ.teams}</div>
 
-                {/* View Profile indicator on hover */}
-                <div className="mt-3 flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ color: champ.color }}>
-                  <span>View Profile</span>
-                  <ArrowRight size={10} />
+                  <div className="mt-2 h-1.5 w-full bg-white/[0.04] rounded-full overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all"
+                      style={{
+                        width: `${(champ.titles / 7) * 100}%`,
+                        backgroundColor: champ.color,
+                      }}
+                    />
+                  </div>
+
+                  <div className="mt-2 flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ color: champ.color }}>
+                    <span>View Profile</span>
+                    <ArrowRight size={10} />
+                  </div>
                 </div>
               </div>
             </Link>

@@ -204,20 +204,22 @@ export function F1OpeningAnimation() {
               zIndex: 10,
             }}
           >
-            {/* Main logo */}
-            <div
-              style={{
-                fontSize: 'clamp(4rem, 10vw, 8rem)',
-                fontWeight: 900,
-                letterSpacing: '0.3em',
-                color: '#f4f6f8',
-                textTransform: 'uppercase',
-                animation: 'f1ScaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                willChange: 'transform, opacity',
-                textShadow: '0 0 60px rgba(225,6,0,0.5), 0 0 120px rgba(225,6,0,0.2)',
-              }}
-            >
-              WILTZ
+            {/* Logo image + text */}
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', animation: 'f1ScaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards', willChange: 'transform, opacity' }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logo.png" alt="" width={120} height={120} style={{ mixBlendMode: 'screen', filter: 'drop-shadow(0 0 40px rgba(225,6,0,0.6))' }} />
+              <div
+                style={{
+                  fontSize: 'clamp(3rem, 8vw, 6rem)',
+                  fontWeight: 900,
+                  letterSpacing: '0.3em',
+                  color: '#f4f6f8',
+                  textTransform: 'uppercase',
+                  textShadow: '0 0 60px rgba(225,6,0,0.5), 0 0 120px rgba(225,6,0,0.2)',
+                }}
+              >
+                WILTZ
+              </div>
             </div>
 
             {/* Red sweep line */}
