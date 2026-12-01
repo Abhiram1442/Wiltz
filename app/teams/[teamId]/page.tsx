@@ -90,7 +90,7 @@ export default async function TeamProfilePage({ params }: TeamPageProps) {
                   <img
                     src={team.carImageUrl}
                     alt={`${team.name} 2026 car`}
-                    className="w-72 h-auto object-contain drop-shadow-[0_6px_20px_rgba(0,0,0,0.5)]"
+                    className="animate-car-slide-in w-72 h-auto object-contain drop-shadow-[0_6px_20px_rgba(0,0,0,0.5)]"
                   />
                 ) : (
                   <svg viewBox="0 0 240 80" className="w-64 h-auto opacity-25" fill="none">
