@@ -173,8 +173,8 @@ export default function CalendarPage() {
                           )}
 
                           {/* Gradient overlays */}
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0c10] via-[#0a0c10]/70 to-transparent" />
-                          <div className="absolute inset-0 bg-gradient-to-r from-[#0a0c10]/50 to-transparent" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[var(--w-bg)] via-[var(--w-bg)]/70 to-transparent" />
+                          <div className="absolute inset-0 bg-gradient-to-r from-[var(--w-bg)]/50 to-transparent" />
 
                           {/* Top status bar overlaid */}
                           <div

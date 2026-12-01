@@ -5,7 +5,7 @@
 
 export const CIRCUIT_IMAGES: Record<string, string> = {
   albert_park: 'https://images.unsplash.com/photo-1514395462725-fb4566210144?w=1200&h=600&fit=crop',
-  shanghai: 'https://images.unsplash.com/photo-1537531383496-f4749b16c447?w=1200&h=600&fit=crop',
+  shanghai: '/circuits/shanghai.jpg',
   suzuka: 'https://images.unsplash.com/photo-1480796927426-f609979314bd?w=1200&h=600&fit=crop',
   miami: 'https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?w=1200&h=600&fit=crop',
   villeneuve: 'https://images.unsplash.com/photo-1519178614-68673b201f36?w=1200&h=600&fit=crop',

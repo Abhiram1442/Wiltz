@@ -34,7 +34,7 @@ export default async function TeamProfilePage({ params }: TeamPageProps) {
       <div className="h-1.5 w-full" style={{ background: `linear-gradient(90deg, ${teamColor}, ${teamColor}66 80%, transparent)` }} />
 
       {/* Hero Banner */}
-      <div className="relative bg-gradient-to-b from-[#0e1015] to-[#07080a] border-b border-white/10 overflow-hidden">
+      <div className="relative bg-gradient-to-b from-[var(--w-surface)] to-[var(--w-bg)] border-b border-white/10 overflow-hidden">
         {/* Background team color aura */}
         <div
           className="absolute -top-32 -right-32 w-96 h-96 rounded-full blur-[120px] opacity-[0.08] pointer-events-none"

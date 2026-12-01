@@ -50,11 +50,11 @@ export default async function RacePage({ params }: RacePageProps) {
           />
         )}
         {/* Dark gradient overlays for readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#07080a] via-[#07080a]/80 to-[#07080a]/40" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#07080a]/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[var(--w-bg)] via-[var(--w-bg)]/80 to-[var(--w-bg)]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[var(--w-bg)]/70 to-transparent" />
 
         {!circuitImage && (
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0e1015] via-[#07080a] to-[#07080a]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[var(--w-surface)] via-[var(--w-bg)] to-[var(--w-bg)]" />
         )}
 
         {isLive && (
@@ -117,7 +117,7 @@ export default async function RacePage({ params }: RacePageProps) {
 
             {/* Right side: lap counter or winner badge */}
             {isLive && race.currentLap && (
-              <div className="text-right bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl px-6 py-4">
+              <div className="text-right bg-[var(--w-surface)]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl px-6 py-4">
                 <div className="font-mono font-medium text-4xl text-white tabular-nums">
                   L{race.currentLap}<span className="text-gray-600 text-2xl">/{race.totalLaps}</span>
                 </div>
@@ -158,7 +158,7 @@ export default async function RacePage({ params }: RacePageProps) {
               <div className="absolute -inset-px rounded-2xl bg-gradient-to-r from-yellow-400/30 via-yellow-600/20 to-yellow-400/30" />
               <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#ffd700]/5 via-transparent to-[#ffd700]/5" />
 
-              <div className="relative bg-[#0a0c10] rounded-2xl border border-yellow-400/20 overflow-hidden">
+              <div className="relative bg-[var(--w-bg)] rounded-2xl border border-yellow-400/20 overflow-hidden">
                 {/* Top gold accent bar with team color blend */}
                 <div className="h-1.5 w-full bg-gradient-to-r from-[#ffd700] via-[#ffd700]" style={{
                   backgroundImage: `linear-gradient(to right, #ffd700, ${winnerTeam?.color || '#ffd700'}, #ffd700)`
@@ -254,7 +254,7 @@ export default async function RacePage({ params }: RacePageProps) {
               <Info size={18} className="text-white" />
               Circuit Info
             </h2>
-            <div className="bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl overflow-hidden">
+            <div className="bg-[var(--w-surface)]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl overflow-hidden">
               {/* Circuit image strip */}
               {circuitImage && (
                 <div className="relative h-32 sm:h-40 overflow-hidden">
@@ -263,7 +263,7 @@ export default async function RacePage({ params }: RacePageProps) {
                     alt={circuit.name}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0e1015] via-[#0e1015]/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--w-surface)] via-[var(--w-surface)]/40 to-transparent" />
                   <div className="absolute bottom-3 left-6 flex items-center gap-2">
                     <MapPin size={14} className="text-white" />
                     <span className="text-sm font-bold text-white drop-shadow-lg">{circuit.city}, {circuit.country}</span>
@@ -318,7 +318,7 @@ export default async function RacePage({ params }: RacePageProps) {
             <h2 className="text-xl font-medium mb-4 tracking-tight">
               Current Race Order — Lap {race.currentLap}
             </h2>
-            <div className="bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl overflow-hidden">
+            <div className="bg-[var(--w-surface)]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl overflow-hidden">
               <div className="divide-y divide-white/5">
                 {MOCK_LIVE_RACE.positions.slice(0, 10).map((pos) => {
                   const driver = DRIVERS_2026[pos.driverId] ?? null;
@@ -355,11 +355,11 @@ export default async function RacePage({ params }: RacePageProps) {
                   alt={circuit?.name || race.name}
                   className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-[#07080a]/80 backdrop-blur-sm" />
+                <div className="absolute inset-0 bg-[var(--w-bg)]/80 backdrop-blur-sm" />
               </>
             )}
             {!circuitImage && (
-              <div className="absolute inset-0 bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08]" />
+              <div className="absolute inset-0 bg-[var(--w-surface)]/85 backdrop-blur-xl border border-white/[0.08]" />
             )}
             <div className="relative p-12 text-center">
               <div className="text-5xl mb-4">{race.flagEmoji}</div>

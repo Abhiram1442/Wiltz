@@ -131,7 +131,7 @@ export const MOCK_DRIVERS: Record<string, Driver> = {
     id: 'ANT', name: 'Kimi Antonelli', abbreviation: 'ANT', number: 12,
     team: 'Mercedes', teamId: 'MER', nationality: 'Italian', flagEmoji: '🇮🇹',
     dateOfBirth: '2006-08-25',
-    imageUrl: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/K/KIMANT01_Kimi_Antonelli/kimant01.png',
+    imageUrl: '/drivers/antonelli.png',
   },
   DOO: {
     id: 'DOO', name: 'Jack Doohan', abbreviation: 'DOO', number: 7,

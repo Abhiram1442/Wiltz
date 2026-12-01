@@ -152,7 +152,7 @@ export default function LivePage() {
               alt=""
               className="w-full h-full object-cover opacity-20"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#07080a] via-[#07080a]/80 to-[#07080a]/60" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[var(--w-bg)] via-[var(--w-bg)]/80 to-[var(--w-bg)]/60" />
           </div>
           <div className="relative z-10 p-6 md:p-8">
             <h2 className="section-header mb-4 flex items-center gap-2">

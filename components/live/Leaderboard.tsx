@@ -35,9 +35,9 @@ export function Leaderboard({ data, onSelectDriver }: LeaderboardProps) {
   };
 
   return (
-    <div className="bg-[#0a0b0e] border border-white/[0.04] rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
+    <div className="bg-[var(--w-bg)] border border-white/[0.04] rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.6)]">
       {/* Table header */}
-      <div className="hidden md:grid grid-cols-[3rem_1fr_7.5rem_3.5rem_3rem_6rem_3rem_4.5rem] gap-2 px-5 py-3 bg-[#0d0e12] border-b border-white/[0.06] text-[9px] font-medium text-[#5a6070] tracking-[0.15em]">
+      <div className="hidden md:grid grid-cols-[3rem_1fr_7.5rem_3.5rem_3rem_6rem_3rem_4.5rem] gap-2 px-5 py-3 bg-[var(--w-surface)] border-b border-white/[0.06] text-[9px] font-medium text-[#5a6070] tracking-[0.15em]">
         <span className="text-center">POS</span>
         <span className="pl-2">DRIVER</span>
         <span>TEAM</span>
@@ -74,7 +74,7 @@ export function Leaderboard({ data, onSelectDriver }: LeaderboardProps) {
               onClick={() => handleRowClick(pos.driverId)}
               className={`
                 w-full text-left transition-all duration-200 cursor-pointer relative group
-                ${idx % 2 === 0 ? 'bg-[#0a0b0e]' : 'bg-[#0d0e13]'}
+                ${idx % 2 === 0 ? 'bg-[var(--w-bg)]' : 'bg-[var(--w-surface)]'}
                 ${isLeader ? 'bg-gradient-to-r from-[#FFD700]/[0.08] via-[#FFD700]/[0.03] to-transparent' : ''}
                 ${isSelected ? 'bg-[#E10600]/[0.08]' : 'hover:bg-white/[0.03]'}
                 ${isDNF ? 'opacity-35' : ''}

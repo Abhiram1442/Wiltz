@@ -31,12 +31,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark">
-      <body className={`${geist.variable} ${geistMono.variable} antialiased bg-[#0a0b0f] text-white min-h-screen`}>
+      <body className={`${geist.variable} ${geistMono.variable} antialiased bg-[var(--w-bg)] text-white min-h-screen`}>
         <Navigation />
         <main className="min-h-screen page-enter">
           {children}
         </main>
-        <footer className="border-t border-white/[0.08] bg-[#0a0b0f]">
+        <footer className="border-t border-white/[0.08] bg-[var(--w-bg)]">
           <div className="max-w-7xl mx-auto px-4 md:px-8 py-10">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
               <div className="md:col-span-1">

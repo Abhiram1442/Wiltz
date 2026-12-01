@@ -14,7 +14,7 @@ interface PageHeaderProps {
 
 export function PageHeader({ label, title, description, icon: Icon, accentColor = '#e10600', children }: PageHeaderProps) {
   return (
-    <div className="relative border-b border-white/[0.08] py-12 overflow-hidden bg-gradient-to-b from-[#101218] via-[#0a0b0f] to-[#0a0b0f]">
+    <div className="relative border-b border-white/[0.08] py-12 overflow-hidden bg-gradient-to-b from-[var(--w-surface)] via-[var(--w-bg)] to-[var(--w-bg)]">
       <div
         className="absolute top-0 left-1/4 w-96 h-48 rounded-full blur-3xl pointer-events-none"
         style={{ backgroundColor: `${accentColor}10` }}

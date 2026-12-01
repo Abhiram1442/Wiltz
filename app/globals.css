@@ -237,6 +237,20 @@ button:focus-visible {
   --w-surface: #140d0e;
   --w-raised: #1e1416;
   --w-border: rgba(225, 6, 0, 0.12);
+  background-color: var(--w-bg);
+
+  /* Legacy aliases need red values too */
+  --wiltz-bg: var(--w-bg);
+  --wiltz-surface-1: var(--w-surface);
+  --wiltz-surface-2: var(--w-raised);
+  --wiltz-surface-3: #261a1c;
+  --wiltz-card: var(--w-surface);
+  --f1-dark: var(--w-bg);
+  --f1-surface-1: var(--w-surface);
+  --f1-surface-2: var(--w-raised);
+  --f1-surface-3: #261a1c;
+  --f1-card: var(--w-surface);
+  --f1-border: var(--w-border);
 }
 .theme-red .f1-card-interactive:hover {
   border-color: rgba(225, 6, 0, 0.2);

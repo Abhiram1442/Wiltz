@@ -187,7 +187,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       {/* Biography                                                           */}
       {/* ------------------------------------------------------------------ */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
-        <div className="bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
+        <div className="bg-[var(--w-surface)]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
           <h2 className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 mb-4">
             <User size={14} className="text-white" />
             Biography
@@ -202,7 +202,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       {/* Career Statistics                                                    */}
       {/* ------------------------------------------------------------------ */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
-        <div className="bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
+        <div className="bg-[var(--w-surface)]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
           <h2 className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 mb-4">
             <Award size={14} className="text-yellow-400" />
             Career Statistics
@@ -216,7 +216,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
               { label: 'FASTEST LAPS', value: legend.stats.fastestLaps.toString() },
               { label: 'TITLES', value: legend.stats.championships.toString(), accent: true },
             ].map(({ label, value, accent }) => (
-              <div key={label} className="text-center bg-[#0a0c10] border border-white/[0.06] rounded-xl p-3">
+              <div key={label} className="text-center bg-[var(--w-bg)] border border-white/[0.06] rounded-xl p-3">
                 <div className={`text-xl font-medium ${accent ? 'text-yellow-400' : 'text-white'}`}>{value}</div>
                 <div className="text-[9px] text-gray-500 mt-1 font-bold">{label}</div>
               </div>
@@ -248,7 +248,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       {/* Teams                                                                */}
       {/* ------------------------------------------------------------------ */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
-        <div className="bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
+        <div className="bg-[var(--w-surface)]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
           <h2 className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 mb-4">
             <Flag size={14} style={{ color: legend.color }} />
             Teams
@@ -302,7 +302,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
         <div className="grid sm:grid-cols-2 gap-6">
           {/* Racing Style */}
-          <div className="bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
+          <div className="bg-[var(--w-surface)]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
             <h2 className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 mb-4">
               <Zap size={14} className="text-[#e10600]" />
               Racing Style
@@ -313,7 +313,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
           </div>
 
           {/* Legacy */}
-          <div className="bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
+          <div className="bg-[var(--w-surface)]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
             <h2 className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 mb-4">
               <Star size={14} className="text-[#ffd700]" />
               Legacy
@@ -329,7 +329,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       {/* Notable Records                                                      */}
       {/* ------------------------------------------------------------------ */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
-        <div className="bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
+        <div className="bg-[var(--w-surface)]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
           <h2 className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 mb-4">
             <BookOpen size={14} style={{ color: legend.color }} />
             Notable Records &amp; Achievements
@@ -353,7 +353,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       {/* ------------------------------------------------------------------ */}
       {legend.family && (
         <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
-          <div className="bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
+          <div className="bg-[var(--w-surface)]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-6">
             <h2 className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 mb-4">
               <Users size={14} className="text-gray-500" />
               Family
@@ -371,7 +371,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
         <Link
           href="/history"
-          className="group flex items-center justify-between p-5 rounded-2xl bg-[#0e1015]/85 backdrop-blur-xl border border-white/[0.08] hover:border-white/20 transition-all"
+          className="group flex items-center justify-between p-5 rounded-2xl bg-[var(--w-surface)]/85 backdrop-blur-xl border border-white/[0.08] hover:border-white/20 transition-all"
          
         >
           <div className="flex items-center gap-3">

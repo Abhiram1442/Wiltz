@@ -191,12 +191,12 @@ export default async function CircuitDetailPage({ params }: Props) {
               alt=""
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0b0f] via-[#0a0b0f]/85 to-[#0a0b0f]/60" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0a0b0f]/90 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[var(--w-bg)] via-[var(--w-bg)]/85 to-[var(--w-bg)]/60" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[var(--w-bg)]/90 to-transparent" />
           </div>
         )}
         {!CIRCUIT_IMAGES[circuitId] && (
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0e1015] via-[var(--w-bg)] to-[var(--w-bg)]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[var(--w-surface)] via-[var(--w-bg)] to-[var(--w-bg)]" />
         )}
 
         <div className="max-w-7xl mx-auto px-4 md:px-8 pt-8 pb-12 relative z-10">

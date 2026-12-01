@@ -153,7 +153,7 @@ export const DRIVERS_2026: Record<string, Driver> = {
     id: 'ANT', name: 'Andrea Kimi Antonelli', abbreviation: 'ANT', number: 12,
     team: 'Mercedes', teamId: 'mercedes', nationality: 'Italian', flagEmoji: '🇮🇹',
     dateOfBirth: '2006-08-25',
-    imageUrl: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/K/KIMANT01_Kimi_Antonelli/kimant01.png',
+    imageUrl: '/drivers/antonelli.png',
   },
   VER: {
     id: 'VER', name: 'Max Verstappen', abbreviation: 'VER', number: 3,
