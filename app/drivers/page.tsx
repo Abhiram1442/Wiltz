@@ -21,7 +21,7 @@ export default function DriversPage() {
   });
 
   return (
-    <div className="min-h-screen text-white pb-20">
+    <div className="min-h-screen theme-red text-white pb-20">
       <PageHeader
         label="FIA Formula One World Championship"
         title="2026 Grid Lineup"

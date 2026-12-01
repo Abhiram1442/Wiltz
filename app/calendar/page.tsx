@@ -65,7 +65,7 @@ export default function CalendarPage() {
   const upcomingCount = CALENDAR_2026.filter((r) => r.status === 'UPCOMING').length;
 
   return (
-    <div className="min-h-screen text-white pb-24">
+    <div className="min-h-screen theme-red text-white pb-24">
       <PageHeader
         label="2026 FIA Formula One Season"
         title="2026 Championship Calendar"

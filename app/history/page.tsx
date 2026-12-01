@@ -186,7 +186,7 @@ const REGULATION_MILESTONES: RegulationMilestone[] = [
 
 export default function HistoryPage() {
   return (
-    <div className="min-h-screen text-[var(--w-text)] bg-[var(--w-bg)] pb-24 selection:bg-[var(--w-red)] selection:text-white">
+    <div className="min-h-screen theme-red text-[var(--w-text)] bg-[var(--w-bg)] pb-24 selection:bg-[var(--w-red)] selection:text-white">
       {/* Header */}
       <div className="relative overflow-hidden">
         <div

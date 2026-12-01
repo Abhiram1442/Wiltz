@@ -40,7 +40,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
     .join('');
 
   return (
-    <div className="min-h-screen text-white pb-20">
+    <div className="min-h-screen theme-red text-white pb-20">
       {/* Back link */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 pt-6">
         <Link href="/history" className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-white transition-colors">

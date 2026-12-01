@@ -14,7 +14,7 @@ export default function StandingsPage() {
   const constructorLeaderPoints = CONSTRUCTOR_STANDINGS_2026[0]?.points ?? 1;
 
   return (
-    <div className="min-h-screen text-white">
+    <div className="min-h-screen theme-red text-white">
       <PageHeader label="World Championship Table" title="2026 FIA Standings">
         <div className="flex items-center gap-3">
           <button

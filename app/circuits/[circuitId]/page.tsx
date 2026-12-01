@@ -179,12 +179,25 @@ export default async function CircuitDetailPage({ params }: Props) {
   };
 
   return (
-    <div className="min-h-screen text-white pb-20">
-      {/* Header */}
-      <div className="relative border-b border-[var(--w-border)] overflow-hidden bg-gradient-to-b from-[#0e1015] via-[var(--w-bg)] to-[var(--w-bg)]">
-        {/* Ambient glow */}
-        <div className="absolute top-0 left-1/4 w-96 h-48 rounded-full blur-3xl pointer-events-none bg-[var(--w-red)]/10" />
-        <div className="absolute top-0 right-1/4 w-72 h-36 rounded-full blur-3xl pointer-events-none bg-[var(--w-text-secondary)]/8" />
+    <div className="min-h-screen theme-red text-white pb-20">
+      {/* Header with circuit background image */}
+      <div className="relative border-b border-[var(--w-border)] overflow-hidden min-h-[320px]">
+        {/* Circuit photo background */}
+        {CIRCUIT_IMAGES[circuitId] && (
+          <div className="absolute inset-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={CIRCUIT_IMAGES[circuitId]}
+              alt=""
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0b0f] via-[#0a0b0f]/85 to-[#0a0b0f]/60" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0a0b0f]/90 to-transparent" />
+          </div>
+        )}
+        {!CIRCUIT_IMAGES[circuitId] && (
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0e1015] via-[var(--w-bg)] to-[var(--w-bg)]" />
+        )}
 
         <div className="max-w-7xl mx-auto px-4 md:px-8 pt-8 pb-12 relative z-10">
           {/* Back link */}

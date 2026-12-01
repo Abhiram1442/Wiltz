@@ -75,7 +75,7 @@ export default async function DriverProfilePage({ params }: DriverPageProps) {
   const teamColor = team?.color || '#e10600';
 
   return (
-    <div className="min-h-screen text-[#eef0f5] bg-[var(--w-bg)] pb-20">
+    <div className="min-h-screen theme-red text-[#eef0f5] bg-[var(--w-bg)] pb-20">
       {/* Back link */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 pt-6">
         <Link href="/drivers" className="inline-flex items-center gap-1.5 text-sm text-[#6b7280] hover:text-white transition-colors duration-150">

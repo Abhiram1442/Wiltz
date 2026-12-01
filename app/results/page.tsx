@@ -13,7 +13,7 @@ export default function ResultsPage() {
   const completed = CALENDAR_2026.filter(r => r.status === 'COMPLETED').reverse();
 
   return (
-    <div className="min-h-screen text-white pb-20">
+    <div className="min-h-screen theme-red text-white pb-20">
       <PageHeader
         label="2026 Season"
         title="2026 Race Results"

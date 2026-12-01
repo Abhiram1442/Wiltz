@@ -361,7 +361,18 @@ export function VirtualTrackView({
                           {pos.position}
                         </span>
 
-                        {/* Abbreviation */}
+                        {/* Driver image + abbreviation */}
+                        {driver.imageUrl ? (
+                          <img
+                            src={driver.imageUrl}
+                            alt={driver.abbreviation}
+                            className="w-6 h-6 rounded-full object-cover object-top border border-white/10 shrink-0"
+                          />
+                        ) : (
+                          <span className="w-6 h-6 rounded-full bg-white/[0.06] flex items-center justify-center text-[9px] text-white/40 shrink-0">
+                            {driver.abbreviation.slice(0, 2)}
+                          </span>
+                        )}
                         <span
                           className="w-10 text-sm font-bold text-[#f4f6f8]"
                           style={{ fontFamily: 'var(--font-geist-mono)' }}
@@ -893,17 +904,42 @@ export function VirtualTrackView({
                           </circle>
                         )}
 
-                        {/* Driver dot */}
-                        <circle
-                          r={isSelected ? 5.5 : 4}
-                          fill={teamColor}
-                          stroke={isSelected ? '#ffffff' : '#111111'}
-                          strokeWidth={isSelected ? 1.2 : 0.8}
-                        />
+                        {/* Driver image circle */}
+                        <defs>
+                          <clipPath id={`clip-${pos.driverId}`}>
+                            <circle r={isSelected ? 6 : 4.5} />
+                          </clipPath>
+                        </defs>
+                        {driver.imageUrl ? (
+                          <>
+                            <image
+                              href={driver.imageUrl}
+                              x={isSelected ? -6 : -4.5}
+                              y={isSelected ? -6 : -4.5}
+                              width={isSelected ? 12 : 9}
+                              height={isSelected ? 12 : 9}
+                              clipPath={`url(#clip-${pos.driverId})`}
+                              preserveAspectRatio="xMidYMin slice"
+                            />
+                            <circle
+                              r={isSelected ? 6 : 4.5}
+                              fill="none"
+                              stroke={teamColor}
+                              strokeWidth={isSelected ? 1.5 : 1}
+                            />
+                          </>
+                        ) : (
+                          <circle
+                            r={isSelected ? 5.5 : 4}
+                            fill={teamColor}
+                            stroke={isSelected ? '#ffffff' : '#111111'}
+                            strokeWidth={isSelected ? 1.2 : 0.8}
+                          />
+                        )}
 
-                        {/* Driver abbreviation text */}
+                        {/* Driver abbreviation label */}
                         <text
-                          x={isSelected ? 8 : 6}
+                          x={isSelected ? 9 : 7}
                           y={1.5}
                           fill="#ffffff"
                           fontSize={isSelected ? 5.5 : 4.5}

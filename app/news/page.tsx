@@ -17,7 +17,7 @@ export default function NewsPage() {
   const featured = MOCK_NEWS_ARTICLES.find(a => a.featured) || MOCK_NEWS_ARTICLES[0];
 
   return (
-    <div className="min-h-screen text-white">
+    <div className="min-h-screen theme-red text-white">
       <PageHeader
         label="2026 Season Editorial & Newsroom"
         title="Headlines & Analysis"

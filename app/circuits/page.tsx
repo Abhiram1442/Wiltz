@@ -13,7 +13,7 @@ export default function CircuitsPage() {
   const circuits = Object.values(CIRCUITS_2026);
 
   return (
-    <div className="min-h-screen text-white pb-20">
+    <div className="min-h-screen theme-red text-white pb-20">
       <PageHeader
         label="Global Championship Venues"
         title="2026 Circuits"

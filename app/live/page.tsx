@@ -31,7 +31,7 @@ export default function LivePage() {
     : 0;
 
   return (
-    <div className="min-h-screen text-white pb-20">
+    <div className="min-h-screen theme-red text-white pb-20">
       {/* Demo Mode Banner */}
       <div className="bg-amber-500/90 backdrop-blur-sm border-b border-amber-600">
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-2.5 flex items-center justify-center gap-2.5">

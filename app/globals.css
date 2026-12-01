@@ -122,8 +122,8 @@ button:focus-visible {
 }
 
 @keyframes rotateTrack {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
 }
 
 /* Car entrance — kept for constructor cards */
@@ -229,6 +229,26 @@ button:focus-visible {
 /* Live pulse — only for genuinely live indicators */
 .live-pulse {
   animation: fadeIn 1.5s ease-in-out infinite alternate;
+}
+
+/* Red theme for subpages */
+.theme-red {
+  --w-bg: #0c0708;
+  --w-surface: #140d0e;
+  --w-raised: #1e1416;
+  --w-border: rgba(225, 6, 0, 0.12);
+}
+.theme-red .f1-card-interactive:hover {
+  border-color: rgba(225, 6, 0, 0.2);
+}
+.theme-red ::selection {
+  background: rgba(225, 6, 0, 0.35);
+}
+.theme-red ::-webkit-scrollbar-thumb {
+  background: #2a1418;
+}
+.theme-red ::-webkit-scrollbar-thumb:hover {
+  background: #3d1c20;
 }
 
 /* Footer link quiet hover */

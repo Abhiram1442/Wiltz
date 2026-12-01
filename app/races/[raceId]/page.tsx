@@ -38,7 +38,7 @@ export default async function RacePage({ params }: RacePageProps) {
   const winnerTeam = winnerDriver ? TEAMS_2026[winnerDriver.teamId] : null;
 
   return (
-    <div className="min-h-screen text-white pb-20">
+    <div className="min-h-screen theme-red text-white pb-20">
       {/* Cinematic Race Header with Circuit Image */}
       <div className="relative border-b border-white/10 overflow-hidden min-h-[340px] sm:min-h-[400px]">
         {/* Circuit background image */}
