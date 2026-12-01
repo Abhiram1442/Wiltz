@@ -468,3 +468,89 @@ body {
   filter: blur(12px);
   animation: motionBlurTrail 0.6s ease-out 0.1s both;
 }
+
+/* ── Enhanced Link & Interactive Styling ── */
+footer a {
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+footer a:hover {
+  color: #e10600;
+  transform: translateX(2px);
+}
+
+/* Subtle text selection color */
+::selection {
+  background: rgba(225, 6, 0, 0.3);
+  color: #fff;
+}
+
+/* Page section separator glow */
+.section-glow {
+  position: relative;
+}
+.section-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(225, 6, 0, 0.3), transparent);
+}
+
+/* Smooth image loading */
+img {
+  transition: opacity 0.3s ease;
+}
+
+/* Focus visible styles for accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #e10600;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Gradient text utility */
+.text-gradient-red {
+  background: linear-gradient(135deg, #e10600, #ff4444);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card shine effect on hover */
+@keyframes cardShine {
+  0% { transform: translateX(-100%) rotate(25deg); }
+  100% { transform: translateX(200%) rotate(25deg); }
+}
+
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+.card-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+  transform: translateX(-100%) rotate(25deg);
+  pointer-events: none;
+}
+.card-shine:hover::after {
+  animation: cardShine 0.6s ease-out;
+}
+
+/* Subtle pulse for live indicators */
+@keyframes livePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.live-indicator {
+  animation: livePulse 2s ease-in-out infinite;
+}

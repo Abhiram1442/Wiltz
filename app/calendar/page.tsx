@@ -92,6 +92,36 @@ export default function CalendarPage() {
       </PageHeader>
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-10">
+        {/* Season Progress Bar */}
+        <div className="bg-[#14171f] border border-white/5 rounded-2xl p-5 animate-fade-up">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-xs font-mono font-bold text-gray-400 uppercase tracking-wider flex items-center gap-2">
+              <Flag size={12} className="text-[#e10600]" />
+              Season Progress
+            </span>
+            <span className="text-xs font-mono font-bold text-white">
+              {completedCount} / {CALENDAR_2026.length} Races
+            </span>
+          </div>
+          <div className="relative w-full h-3 bg-white/5 rounded-full overflow-hidden">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[#e10600] via-[#ff1801] to-[#e10600] transition-all duration-1000"
+              style={{ width: `${(completedCount / CALENDAR_2026.length) * 100}%` }}
+            />
+            {/* Upcoming race marker */}
+            {upcomingCount > 0 && (
+              <div
+                className="absolute top-0 h-full w-0.5 bg-[#00d2be] animate-pulse"
+                style={{ left: `${((completedCount + 0.5) / CALENDAR_2026.length) * 100}%` }}
+              />
+            )}
+          </div>
+          <div className="flex items-center justify-between mt-2 text-[10px] font-mono text-gray-500">
+            <span className="flex items-center gap-1"><CheckCircle2 size={10} className="text-emerald-400" /> {completedCount} Complete</span>
+            <span className="flex items-center gap-1"><Radio size={10} className="text-[#e10600]" /> {upcomingCount} Remaining</span>
+          </div>
+        </div>
+
         {Object.entries(grouped).map(([month, races]) => (
           <section key={month}>
             <div className="sticky top-16 z-10 py-3 -mx-4 px-4 md:-mx-8 md:px-8 bg-[#07080a]/90 backdrop-blur-md border-b border-white/5 mb-6">

@@ -250,22 +250,27 @@ export default function HomePage() {
               <Link
                 key={team.id}
                 href={`/teams/${team.id}`}
-                className="group flex items-center gap-4 p-4 bg-[#0e1015] border border-white/[0.06] rounded-xl hover:border-white/[0.12] transition-all"
+                className="group relative overflow-hidden p-4 bg-[#0e1015] border border-white/[0.06] rounded-xl hover:border-white/[0.12] transition-all"
               >
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 relative z-10">
                   <div className="w-1 h-8 rounded-full" style={{ backgroundColor: team.color }} />
-                  <div>
+                  <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-xs font-black text-gray-500">P{cs.position}</span>
-                      <span className="font-bold text-sm text-white group-hover:text-[#E10600] transition-colors">{team.name}</span>
+                      <span className="font-bold text-sm text-white group-hover:text-[#E10600] transition-colors truncate">{team.name}</span>
                     </div>
                     <span className="text-[10px] text-gray-500">{cs.wins} Wins &middot; {cs.podiums} Podiums</span>
                   </div>
+                  <div className="text-right shrink-0">
+                    <span className="font-mono text-lg font-black text-[#00d2be]">{cs.points}</span>
+                    <span className="text-[9px] text-gray-500 ml-0.5">PTS</span>
+                  </div>
                 </div>
-                <div className="ml-auto text-right">
-                  <span className="font-mono text-lg font-black text-[#00d2be]">{cs.points}</span>
-                  <span className="text-[9px] text-gray-500 ml-0.5">PTS</span>
-                </div>
+                {team.carImageUrl && (
+                  <div className="absolute -right-4 -bottom-2 h-16 opacity-[0.12] group-hover:opacity-25 transition-opacity duration-500 pointer-events-none">
+                    <img src={team.carImageUrl} alt="" className="h-full w-auto object-contain" />
+                  </div>
+                )}
               </Link>
             );
           })}
@@ -375,10 +380,13 @@ export default function HomePage() {
             <Link
               key={href}
               href={href}
-              className="group flex items-center gap-3 p-4 bg-[#0e1015] border border-white/[0.06] rounded-xl hover:border-white/[0.12] transition-all hover:-translate-y-0.5"
+              className="group flex items-center gap-3 p-4 bg-[#0e1015] border border-white/[0.06] rounded-xl transition-all hover:-translate-y-0.5 border-l-2 border-l-transparent hover:border-l-current"
+              style={{ '--tw-border-opacity': 1, color: 'inherit' } as React.CSSProperties}
+              onMouseEnter={(e) => { e.currentTarget.style.borderLeftColor = color; e.currentTarget.style.boxShadow = `0 8px 24px -8px ${color}25`; e.currentTarget.style.borderColor = `${color}30`; e.currentTarget.style.borderLeftColor = color; }}
+              onMouseLeave={(e) => { e.currentTarget.style.borderLeftColor = 'transparent'; e.currentTarget.style.boxShadow = 'none'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'; e.currentTarget.style.borderLeftColor = 'transparent'; }}
             >
               <div
-                className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
+                className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110"
                 style={{ backgroundColor: `${color}12` }}
               >
                 <Icon size={16} style={{ color }} />
@@ -447,6 +455,39 @@ export default function HomePage() {
               </div>
             </div>
           </Link>
+
+          {/* More Headlines Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
+            {MOCK_NEWS_ARTICLES.filter((a) => a.id !== featured.id).slice(0, 3).map((article) => (
+              <Link
+                key={article.id}
+                href="/news"
+                className="group bg-[#0e1015] border border-white/[0.06] rounded-xl overflow-hidden hover:border-white/[0.12] transition-all hover:-translate-y-0.5"
+              >
+                <div className="relative h-32 overflow-hidden">
+                  <img
+                    src={article.imageUrl}
+                    alt={article.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-4">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="px-1.5 py-0.5 rounded text-[8px] font-black uppercase tracking-wider bg-white/[0.08] text-gray-300">
+                      {article.category}
+                    </span>
+                    <span className="text-[9px] text-gray-500 font-mono flex items-center gap-1">
+                      <Clock size={9} /> {article.readTime}
+                    </span>
+                  </div>
+                  <h4 className="text-sm font-bold text-white leading-tight line-clamp-2 group-hover:text-[#00d2be] transition-colors">
+                    {article.title}
+                  </h4>
+                </div>
+              </Link>
+            ))}
+          </div>
         </section>
       )}
 
@@ -475,8 +516,8 @@ export default function HomePage() {
 
         {/* Era timeline */}
         <div className="relative">
-          {/* Connecting line */}
-          <div className="absolute left-[15px] md:left-1/2 md:-translate-x-px top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#E10600]/40 via-white/10 to-[#00d2be]/40" />
+          {/* Connecting line with glow */}
+          <div className="absolute left-[15px] md:left-1/2 md:-translate-x-px top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#E10600]/40 via-white/10 to-[#00d2be]/40 animate-glow-pulse" />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {[
@@ -489,12 +530,18 @@ export default function HomePage() {
             ].map((item, idx) => (
               <div
                 key={item.era}
-                className={`relative flex items-start gap-4 p-4 bg-[#0e1015] border border-white/[0.06] rounded-xl hover:border-white/[0.12] transition-all group ${
+                className={`relative flex items-start gap-4 p-4 bg-[#0e1015] border border-white/[0.06] rounded-xl hover:border-white/[0.12] transition-all duration-300 group overflow-hidden ${
                   idx % 2 === 0 ? 'md:pr-10' : 'md:pl-10'
                 }`}
               >
+                {/* Shimmer overlay on hover */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none bg-gradient-to-r from-transparent via-white/[0.03] to-transparent translate-x-[-100%] group-hover:translate-x-[100%]" style={{ transition: 'opacity 0.5s, transform 0.8s' }} />
+
+                {/* Color accent bar on left edge */}
+                <div className="absolute left-0 top-0 bottom-0 w-[3px] rounded-l-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ backgroundColor: item.color }} />
+
                 <div
-                  className="w-[30px] h-[30px] rounded-full shrink-0 flex items-center justify-center border-2 relative z-10"
+                  className="w-[30px] h-[30px] rounded-full shrink-0 flex items-center justify-center border-2 relative z-10 group-hover:scale-110 transition-transform duration-300"
                   style={{ borderColor: item.color, backgroundColor: `${item.color}15` }}
                 >
                   <div className="w-2 h-2 rounded-full" style={{ backgroundColor: item.color }} />

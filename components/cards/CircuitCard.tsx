@@ -14,7 +14,7 @@ export function CircuitCard({ circuit }: CircuitCardProps) {
   return (
     <Link
       href={`/circuits/${circuit.id}`}
-      className="group rounded-2xl f1-card-interactive flex flex-col justify-between overflow-hidden border border-white/10 hover:border-[#e10600]/60 transition-all duration-300"
+      className="group rounded-2xl f1-card-interactive flex flex-col justify-between overflow-hidden border border-white/10 hover:border-[#e10600]/60 transition-all duration-300 hover:-translate-y-1"
     >
       {/* Top Accent Blade */}
       <div className="h-1.5 w-full bg-gradient-to-r from-[#e10600] via-[#00d2be]/70 to-transparent relative z-20" />
@@ -34,7 +34,7 @@ export function CircuitCard({ circuit }: CircuitCardProps) {
           )}
 
           {/* Dark overlay for legibility */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0c10] via-[#0a0c10]/60 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0c10] via-[#0a0c10]/70 to-[#0a0c10]/20 pointer-events-none" />
 
           {/* Glowing Speed Beam */}
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#e10600]/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none" />

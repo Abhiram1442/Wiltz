@@ -122,15 +122,21 @@ export function Navigation() {
                   key={href}
                   href={href}
                   className={`
-                    flex flex-col items-center gap-1 p-3 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-colors
+                    relative flex flex-col items-center gap-1 p-3 rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all duration-200
                     ${active
-                      ? 'text-white bg-[#e10600]/15 border border-[#e10600]/30'
-                      : 'text-gray-500 hover:text-white hover:bg-white/[0.04] border border-transparent'
+                      ? 'text-white bg-[#e10600]/15 border border-[#e10600]/30 shadow-[0_0_12px_rgba(225,6,0,0.15)]'
+                      : 'text-gray-500 hover:text-white hover:bg-white/[0.06] border border-white/[0.04]'
                     }
                   `}
                 >
-                  <Icon size={16} className={active ? 'text-[#e10600]' : 'text-gray-500'} />
+                  <Icon size={16} className={active ? 'text-[#e10600]' : isLive ? 'text-[#e10600]' : 'text-gray-500'} />
                   <span>{label}</span>
+                  {isLive && (
+                    <span className="absolute top-1.5 right-1.5 flex h-1.5 w-1.5">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#e10600] opacity-75" />
+                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#e10600]" />
+                    </span>
+                  )}
                 </Link>
               );
             })}

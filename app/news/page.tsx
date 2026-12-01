@@ -103,7 +103,7 @@ export default function NewsPage() {
             {filteredArticles.map((article, i) => (
               <div
                 key={article.id}
-                className="bg-[#14171f] border border-white/5 rounded-xl overflow-hidden hover:border-[#e10600]/50 transition-all hover:-translate-y-1 group flex flex-col justify-between shadow-lg animate-fade-up"
+                className="bg-[#14171f] border border-white/5 rounded-xl overflow-hidden hover:border-[#e10600]/50 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_16px_40px_-12px_rgba(225,6,0,0.15)] group flex flex-col justify-between shadow-lg animate-fade-up"
                 style={{ animationDelay: `${i * 60}ms` }}
               >
                 <div>
@@ -111,7 +111,7 @@ export default function NewsPage() {
                     <img
                       src={article.imageUrl}
                       alt={article.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                     />
                     <span className="absolute bottom-3 left-3 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-black/80 backdrop-blur text-white border border-white/10">
                       {article.category}
@@ -132,7 +132,7 @@ export default function NewsPage() {
                 </div>
 
                 <div className="p-5 pt-0 flex items-center justify-between text-xs font-semibold text-white">
-                  <span className="text-[#00d2be] group-hover:underline">Explore Article &rarr;</span>
+                  <span className="text-[#00d2be] group-hover:underline flex items-center gap-1">Explore Article <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" /></span>
                 </div>
               </div>
             ))}

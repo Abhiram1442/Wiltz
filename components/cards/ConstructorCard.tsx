@@ -34,7 +34,7 @@ export function ConstructorCard({ team, rank, points, wins, podiums, drivers, is
     <Link
       href={`/teams/${team.id}`}
       onClick={handleClick}
-      className={`group relative rounded-2xl flex flex-col justify-between overflow-hidden border transition-all duration-300 ${
+      className={`group relative rounded-2xl flex flex-col justify-between overflow-hidden border transition-all duration-300 hover:-translate-y-1 ${
         isTopThree
           ? 'border-white/15 hover:border-white/30'
           : 'border-white/[0.08] hover:border-white/20'
@@ -45,6 +45,8 @@ export function ConstructorCard({ team, rank, points, wins, podiums, drivers, is
           ? `0 0 40px -10px ${teamColor}25, 0 10px 30px -15px rgba(0,0,0,0.6)`
           : `0 10px 30px -15px ${teamColor}15`,
       }}
+      onMouseEnter={(e) => { e.currentTarget.style.boxShadow = `0 0 50px -8px ${teamColor}40, 0 20px 40px -15px rgba(0,0,0,0.7)`; }}
+      onMouseLeave={(e) => { e.currentTarget.style.boxShadow = isTopThree ? `0 0 40px -10px ${teamColor}25, 0 10px 30px -15px rgba(0,0,0,0.6)` : `0 10px 30px -15px ${teamColor}15`; }}
     >
       {/* Top Brand Stripe */}
       <div
@@ -53,6 +55,19 @@ export function ConstructorCard({ team, rank, points, wins, podiums, drivers, is
           background: `linear-gradient(90deg, ${teamColor}, ${teamColor}88 70%, transparent)`,
         }}
       />
+
+      {/* Podium badge for top 3 */}
+      {isTopThree && (
+        <div className={`absolute top-4 right-4 z-30 w-8 h-8 rounded-full flex items-center justify-center text-xs font-black ${
+          rank === 1
+            ? 'bg-gradient-to-br from-yellow-400 to-yellow-600 text-black shadow-[0_0_16px_rgba(234,179,8,0.4)]'
+            : rank === 2
+              ? 'bg-gradient-to-br from-gray-300 to-gray-400 text-black shadow-[0_0_12px_rgba(156,163,175,0.3)]'
+              : 'bg-gradient-to-br from-amber-600 to-amber-700 text-black shadow-[0_0_12px_rgba(217,119,6,0.3)]'
+        }`}>
+          {rank === 1 ? '1st' : rank === 2 ? '2nd' : '3rd'}
+        </div>
+      )}
 
       {/* Atmospheric Radial Aura */}
       <div
@@ -102,7 +117,7 @@ export function ConstructorCard({ team, rank, points, wins, podiums, drivers, is
         </div>
 
         {/* Car Image Section */}
-        <div className="car-hover-container relative h-28 my-3 rounded-xl overflow-hidden border border-white/5 group-hover:border-white/10 transition-all">
+        <div className={`car-hover-container relative my-3 rounded-xl overflow-hidden border border-white/5 group-hover:border-white/10 transition-all ${isTopThree ? 'h-36' : 'h-28'}`}>
           {/* Team color gradient background */}
           <div
             className="absolute inset-0 opacity-[0.12] group-hover:opacity-[0.2] transition-opacity duration-500"

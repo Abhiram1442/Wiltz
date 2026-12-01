@@ -1,11 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { DRIVER_STANDINGS_2026, CONSTRUCTOR_STANDINGS_2026, DRIVERS_2026, TEAMS_2026 } from '@/lib/f1-2026-data';
+import { DRIVER_STANDINGS_2026, CONSTRUCTOR_STANDINGS_2026, DRIVERS_2026, TEAMS_2026, DATA_META } from '@/lib/f1-2026-data';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { PointsBar } from '@/components/layout/PointsBar';
 import Link from 'next/link';
-import { Trophy } from 'lucide-react';
+import { Trophy, TrendingUp } from 'lucide-react';
 
 export default function StandingsPage() {
   const [tab, setTab] = useState<'DRIVERS' | 'CONSTRUCTORS'>('DRIVERS');
@@ -41,6 +41,49 @@ export default function StandingsPage() {
       </PageHeader>
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-8">
+        {/* Championship Progress */}
+        <div className="mb-8 bg-[#14171f] border border-white/5 rounded-2xl p-5 animate-fade-up">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold text-gray-400 uppercase tracking-wider">
+              <TrendingUp size={14} className="text-[#00d2be]" />
+              Season Progress
+            </div>
+            <span className="text-xs font-mono font-bold text-white">
+              {DATA_META.roundsCompleted} / {DATA_META.totalRounds} Rounds
+            </span>
+          </div>
+          <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[#e10600] to-[#ff1801] transition-all duration-1000"
+              style={{ width: `${(DATA_META.roundsCompleted / DATA_META.totalRounds) * 100}%` }}
+            />
+          </div>
+          {tab === 'DRIVERS' && DRIVER_STANDINGS_2026[0] && DRIVER_STANDINGS_2026[1] && (
+            <div className="flex items-center justify-between mt-3 pt-3 border-t border-white/5">
+              <span className="text-[11px] font-bold text-gray-400">Title Gap</span>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-black text-white">{DRIVERS_2026[DRIVER_STANDINGS_2026[0].driverId]?.abbreviation}</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#e10600]/15 text-[#e10600] text-xs font-black font-mono border border-[#e10600]/30">
+                  +{DRIVER_STANDINGS_2026[0].points - DRIVER_STANDINGS_2026[1].points} PTS
+                </span>
+                <span className="text-xs font-bold text-gray-500">over {DRIVERS_2026[DRIVER_STANDINGS_2026[1].driverId]?.abbreviation}</span>
+              </div>
+            </div>
+          )}
+          {tab === 'CONSTRUCTORS' && CONSTRUCTOR_STANDINGS_2026[0] && CONSTRUCTOR_STANDINGS_2026[1] && (
+            <div className="flex items-center justify-between mt-3 pt-3 border-t border-white/5">
+              <span className="text-[11px] font-bold text-gray-400">Title Gap</span>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-black text-white">{TEAMS_2026[CONSTRUCTOR_STANDINGS_2026[0].teamId]?.shortName}</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#00d2be]/15 text-[#00d2be] text-xs font-black font-mono border border-[#00d2be]/30">
+                  +{CONSTRUCTOR_STANDINGS_2026[0].points - CONSTRUCTOR_STANDINGS_2026[1].points} PTS
+                </span>
+                <span className="text-xs font-bold text-gray-500">over {TEAMS_2026[CONSTRUCTOR_STANDINGS_2026[1].teamId]?.shortName}</span>
+              </div>
+            </div>
+          )}
+        </div>
+
         {tab === 'DRIVERS' ? (
           <div className="space-y-6 animate-fade-in" key="drivers">
             {/* Top 3 Podium — P2 | P1 (elevated) | P3 */}
@@ -67,7 +110,9 @@ export default function StandingsPage() {
 
                     <div className="p-6">
                       <div className="flex items-start justify-between">
-                        <span className={`font-mono text-3xl font-black ${isChampionshipLeader ? 'text-yellow-400' : 'text-white/20'}`}>
+                        <span className={`font-mono text-3xl font-black ${
+                          isChampionshipLeader ? 'text-yellow-400' : idx === 1 ? 'text-gray-300' : 'text-amber-600'
+                        }`}>
                           P{s.position}
                         </span>
                         <span className="text-sm font-bold font-mono text-[#00d2be]">{s.points} PTS</span>
@@ -79,7 +124,7 @@ export default function StandingsPage() {
                             src={driver.imageUrl}
                             alt={driver.name}
                             className={`rounded-full object-cover object-top border-2 shrink-0 shadow-lg ${
-                              isChampionshipLeader ? 'w-20 h-20 border-yellow-400/30' : 'w-16 h-16 border-white/10'
+                              isChampionshipLeader ? 'w-20 h-20 border-yellow-400/30' : idx === 1 ? 'w-16 h-16 border-gray-300/30' : 'w-16 h-16 border-amber-600/30'
                             }`}
                           />
                         )}
@@ -136,7 +181,9 @@ export default function StandingsPage() {
                       }`}
                     >
                       <div>
-                        <span className={`font-mono font-bold text-sm ${isLeader ? 'text-yellow-400' : 'text-[#AEB4BE]'}`}>
+                        <span className={`font-mono font-bold text-sm ${
+                          s.position === 1 ? 'text-yellow-400' : s.position === 2 ? 'text-gray-300' : s.position === 3 ? 'text-amber-600' : 'text-[#AEB4BE]'
+                        }`}>
                           {s.position}
                         </span>
                       </div>
@@ -198,7 +245,9 @@ export default function StandingsPage() {
 
                     <div className="p-6">
                       <div className="flex items-start justify-between">
-                        <span className={`font-mono text-3xl font-black ${isLeader ? 'text-yellow-400' : 'text-white/20'}`}>
+                        <span className={`font-mono text-3xl font-black ${
+                          isLeader ? 'text-yellow-400' : idx === 1 ? 'text-gray-300' : 'text-amber-600'
+                        }`}>
                           P{s.position}
                         </span>
                         <span className="text-sm font-bold font-mono text-[#00d2be]">{s.points} PTS</span>
@@ -263,7 +312,9 @@ export default function StandingsPage() {
                       }`}
                     >
                       <div>
-                        <span className={`font-mono font-bold text-sm ${isLeader ? 'text-yellow-400' : 'text-[#AEB4BE]'}`}>
+                        <span className={`font-mono font-bold text-sm ${
+                          s.position === 1 ? 'text-yellow-400' : s.position === 2 ? 'text-gray-300' : s.position === 3 ? 'text-amber-600' : 'text-[#AEB4BE]'
+                        }`}>
                           {s.position}
                         </span>
                       </div>
