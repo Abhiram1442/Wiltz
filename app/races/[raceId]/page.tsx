@@ -117,7 +117,7 @@ export default async function RacePage({ params }: RacePageProps) {
 
             {/* Right side: lap counter or winner badge */}
             {isLive && race.currentLap && (
-              <div className="text-right bg-[var(--w-surface)]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl px-6 py-4">
+              <div className="text-right bg-[var(--w-surface)] backdrop-blur-xl border border-white/[0.08] rounded-2xl px-6 py-4">
                 <div className="font-mono font-medium text-4xl text-white tabular-nums">
                   L{race.currentLap}<span className="text-gray-600 text-2xl">/{race.totalLaps}</span>
                 </div>
@@ -254,7 +254,7 @@ export default async function RacePage({ params }: RacePageProps) {
               <Info size={18} className="text-white" />
               Circuit Info
             </h2>
-            <div className="bg-[var(--w-surface)]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl overflow-hidden">
+            <div className="bg-[var(--w-surface)] backdrop-blur-xl border border-white/[0.08] rounded-2xl overflow-hidden">
               {/* Circuit image strip */}
               {circuitImage && (
                 <div className="relative h-32 sm:h-40 overflow-hidden">
@@ -318,7 +318,7 @@ export default async function RacePage({ params }: RacePageProps) {
             <h2 className="text-xl font-medium mb-4 tracking-tight">
               Current Race Order — Lap {race.currentLap}
             </h2>
-            <div className="bg-[var(--w-surface)]/85 backdrop-blur-xl border border-white/[0.08] rounded-2xl overflow-hidden">
+            <div className="bg-[var(--w-surface)] backdrop-blur-xl border border-white/[0.08] rounded-2xl overflow-hidden">
               <div className="divide-y divide-white/5">
                 {MOCK_LIVE_RACE.positions.slice(0, 10).map((pos) => {
                   const driver = DRIVERS_2026[pos.driverId] ?? null;
@@ -355,11 +355,11 @@ export default async function RacePage({ params }: RacePageProps) {
                   alt={circuit?.name || race.name}
                   className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-[var(--w-bg)]/80 backdrop-blur-sm" />
+                <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" />
               </>
             )}
             {!circuitImage && (
-              <div className="absolute inset-0 bg-[var(--w-surface)]/85 backdrop-blur-xl border border-white/[0.08]" />
+              <div className="absolute inset-0 bg-[var(--w-surface)] backdrop-blur-xl border border-white/[0.08]" />
             )}
             <div className="relative p-12 text-center">
               <div className="text-5xl mb-4">{race.flagEmoji}</div>

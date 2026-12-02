@@ -43,7 +43,7 @@ export default function LivePage() {
       </div>
 
       {/* Sticky Race Progress Bar */}
-      <div className="sticky top-16 z-40 bg-[var(--w-bg)]/95 backdrop-blur-xl border-b border-[var(--w-border)]">
+      <div className="sticky top-16 z-40 bg-black/90 backdrop-blur-xl border-b border-[var(--w-border)]">
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-2 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="inline-flex rounded-full h-2 w-2 bg-[var(--w-red)]" />

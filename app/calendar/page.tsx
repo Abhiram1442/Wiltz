@@ -124,7 +124,7 @@ export default function CalendarPage() {
 
         {Object.entries(grouped).map(([month, races]) => (
           <section key={month}>
-            <div className="sticky top-16 z-10 py-3 -mx-4 px-4 md:-mx-8 md:px-8 bg-[var(--w-bg)]/90 backdrop-blur-md border-b border-[var(--w-border)] mb-6">
+            <div className="sticky top-16 z-10 py-3 -mx-4 px-4 md:-mx-8 md:px-8 bg-black/85 backdrop-blur-md border-b border-[var(--w-border)] mb-6">
               <h2 className="text-sm font-medium text-[var(--w-text-secondary)] flex items-center gap-2">
                 <CalendarIcon size={14} className="text-[var(--w-red)]" />
                 {month}

@@ -47,7 +47,7 @@ export function Navigation() {
 
   return (
     <header className={`sticky top-0 z-50 transition-colors duration-150 ${
-      scrolled ? 'bg-[var(--w-bg)]/95 backdrop-blur-xl' : 'bg-[var(--w-bg)]/80 backdrop-blur-md'
+      scrolled ? 'bg-black/90 backdrop-blur-xl' : 'bg-black/70 backdrop-blur-md'
     } border-b border-white/[0.08]`}>
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="flex items-center justify-between h-14 gap-4">
@@ -107,7 +107,7 @@ export function Navigation() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[var(--w-bg)]/98 backdrop-blur-2xl border-b border-white/[0.08] px-4 py-3 animate-slide-down">
+        <div className="lg:hidden bg-black/95 backdrop-blur-2xl border-b border-white/[0.08] px-4 py-3 animate-slide-down">
           <div className="grid grid-cols-3 gap-1.5">
             {NAV_LINKS.map(({ href, label, isLive, icon: Icon }) => {
               const active = isActive(href);

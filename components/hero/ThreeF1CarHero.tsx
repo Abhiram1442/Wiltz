@@ -279,7 +279,7 @@ export function ThreeF1CarHero() {
 
       {/* Floating 3D Telemetry HUD Controls */}
       <div className="absolute bottom-6 right-6 z-20 flex flex-col items-end gap-3 pointer-events-auto">
-        <div className="bg-[var(--w-surface)]/90 backdrop-blur-md border border-white/10 rounded-xl p-2.5 flex items-center gap-2 shadow-2xl">
+        <div className="bg-[var(--w-surface)] backdrop-blur-md border border-white/10 rounded-xl p-2.5 flex items-center gap-2 shadow-2xl">
           <div className="flex items-center gap-1.5 mr-1 text-xs font-mono font-bold text-gray-400">
             <Camera size={13} className="text-[#e10600]" />
             <span>Angle</span>

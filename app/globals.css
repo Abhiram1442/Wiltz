@@ -231,38 +231,66 @@ button:focus-visible {
   animation: fadeIn 1.5s ease-in-out infinite alternate;
 }
 
-/* Red theme for subpages */
+/* Red theme for subpages — clearly visible dark-red backgrounds */
 .theme-red {
-  --w-bg: #0c0708;
-  --w-surface: #140d0e;
-  --w-raised: #1e1416;
-  --w-border: rgba(225, 6, 0, 0.12);
-  background-color: var(--w-bg);
+  --w-bg: #1a0a0a;
+  --w-surface: #241212;
+  --w-raised: #301818;
+  --w-border: rgba(225, 6, 0, 0.18);
+  background-color: #1a0a0a !important;
+  color: var(--w-text);
 
-  /* Legacy aliases need red values too */
-  --wiltz-bg: var(--w-bg);
-  --wiltz-surface-1: var(--w-surface);
-  --wiltz-surface-2: var(--w-raised);
-  --wiltz-surface-3: #261a1c;
-  --wiltz-card: var(--w-surface);
-  --f1-dark: var(--w-bg);
-  --f1-surface-1: var(--w-surface);
-  --f1-surface-2: var(--w-raised);
-  --f1-surface-3: #261a1c;
-  --f1-card: var(--w-surface);
-  --f1-border: var(--w-border);
+  --wiltz-bg: #1a0a0a;
+  --wiltz-surface-1: #241212;
+  --wiltz-surface-2: #301818;
+  --wiltz-surface-3: #3a2020;
+  --wiltz-card: #241212;
+  --f1-dark: #1a0a0a;
+  --f1-surface-1: #241212;
+  --f1-surface-2: #301818;
+  --f1-surface-3: #3a2020;
+  --f1-card: #241212;
+  --f1-border: rgba(225, 6, 0, 0.18);
+}
+
+/* Force red-tinted backgrounds on ALL descendants */
+.theme-red header,
+.theme-red nav {
+  background-color: rgba(26, 10, 10, 0.95) !important;
+}
+.theme-red footer {
+  background-color: #1a0a0a !important;
+}
+
+/* Cards, panels, surfaces */
+.theme-red .f1-glass-panel,
+.theme-red .f1-panel,
+.theme-red .f1-card,
+.theme-red .f1-card-interactive {
+  background-color: #241212 !important;
+  border-color: rgba(225, 6, 0, 0.15) !important;
 }
 .theme-red .f1-card-interactive:hover {
-  border-color: rgba(225, 6, 0, 0.2);
+  background-color: #301818 !important;
+  border-color: rgba(225, 6, 0, 0.3) !important;
 }
+
+/* Borders get a red tint */
+.theme-red [class*="border-white/"] {
+  border-color: rgba(225, 6, 0, 0.1);
+}
+
 .theme-red ::selection {
   background: rgba(225, 6, 0, 0.35);
 }
+.theme-red ::-webkit-scrollbar-track {
+  background: #1a0a0a;
+}
 .theme-red ::-webkit-scrollbar-thumb {
-  background: #2a1418;
+  background: #3a1a1e;
 }
 .theme-red ::-webkit-scrollbar-thumb:hover {
-  background: #3d1c20;
+  background: #4d2226;
 }
 
 /* Footer link quiet hover */
