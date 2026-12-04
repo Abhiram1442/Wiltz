@@ -33,19 +33,19 @@ export function CountdownTimer({ targetDate }: CountdownTimerProps) {
   ];
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-2 sm:gap-3">
       {units.map((u, i) => (
-        <div key={u.label} className="flex items-center gap-3">
-          <div className="text-center">
-            <div className="font-mono font-medium text-2xl sm:text-3xl text-white tabular-nums leading-none">
+        <div key={u.label} className="flex items-center gap-2 sm:gap-3">
+          <div className="text-center bg-[var(--w-bg)] border border-[var(--w-border)] rounded-xl px-3 py-2 min-w-[54px]">
+            <div className="font-mono font-semibold text-xl sm:text-2xl text-[var(--w-text)] tabular-nums leading-none">
               {String(u.value).padStart(2, '0')}
             </div>
-            <div className="text-[11px] text-[#6b7280] mt-1">
+            <div className="text-[10px] font-mono uppercase tracking-wider text-[var(--w-text-muted)] mt-1">
               {u.label}
             </div>
           </div>
           {i < units.length - 1 && (
-            <span className="text-[#6b7280] text-xl leading-none mb-3">:</span>
+            <span className="text-[var(--w-text-muted)] font-mono text-lg leading-none">:</span>
           )}
         </div>
       ))}

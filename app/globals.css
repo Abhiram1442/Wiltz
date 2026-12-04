@@ -1,102 +1,144 @@
 @import "tailwindcss";
 
 :root {
-  /* Ink-dark neutral ramp */
-  --w-bg: #0a0b0f;
-  --w-surface: #101218;
-  --w-raised: #181a22;
-  --w-border: rgba(238, 240, 245, 0.08);
+  /* Light Editorial Paper & Ink Ramp */
+  --w-bg: #f6f4ef;
+  --w-surface: #ffffff;
+  --w-raised: #ece9e2;
+  --w-border: rgba(17, 18, 22, 0.10);
+  --w-border-strong: rgba(17, 18, 22, 0.20);
 
-  /* Text roles */
-  --w-text: #eef0f5;
-  --w-text-secondary: #a3a9b8;
-  --w-text-muted: #6b7280;
+  /* Editorial Ink Text Roles */
+  --w-text: #111216;
+  --w-text-secondary: #474d59;
+  --w-text-muted: #717885;
 
-  /* One accent */
+  /* Brand & Accent */
   --w-red: #e10600;
+  --w-red-hover: #c20500;
 
   /* Semantic */
-  --w-positive: #4cc38a;
-  --w-negative: #e5484d;
+  --w-positive: #0d8a55;
+  --w-negative: #cf2e2e;
 
-  /* Legacy aliases — keep components working */
+  /* Dark Broadcast Block Tokens (for photo/telemetry contrast insets) */
+  --w-ink-panel: #12141a;
+  --w-ink-surface: #1a1d26;
+
+  /* Legacy aliases — mapped cleanly to light editorial palette */
   --wiltz-bg: var(--w-bg);
   --wiltz-surface-1: var(--w-surface);
   --wiltz-surface-2: var(--w-raised);
-  --wiltz-surface-3: #1c202c;
+  --wiltz-surface-3: #e3dfd6;
   --wiltz-red: var(--w-red);
-  --wiltz-red-hover: #c80500;
-  --wiltz-cyan: #00d2be;
-  --wiltz-yellow: #ffd700;
+  --wiltz-red-hover: var(--w-red-hover);
+  --wiltz-cyan: #0098b3;
+  --wiltz-yellow: #c78d00;
   --wiltz-green: var(--w-positive);
-  --wiltz-purple: #b388ff;
+  --wiltz-purple: #7c3aed;
   --wiltz-text: var(--w-text);
   --wiltz-text-muted: var(--w-text-secondary);
   --wiltz-text-dim: var(--w-text-muted);
   --wiltz-border: var(--w-border);
-  --wiltz-border-glow: rgba(225, 6, 0, 0.35);
+  --wiltz-border-glow: rgba(225, 6, 0, 0.25);
   --wiltz-card: var(--w-surface);
+
   --f1-red: var(--w-red);
-  --f1-red-hover: var(--wiltz-red-hover);
+  --f1-red-hover: var(--w-red-hover);
   --f1-dark: var(--w-bg);
   --f1-surface-1: var(--w-surface);
   --f1-surface-2: var(--w-raised);
-  --f1-surface-3: #1c202c;
+  --f1-surface-3: #e3dfd6;
   --f1-card: var(--w-surface);
   --f1-border: var(--w-border);
   --f1-border-glow: var(--wiltz-border-glow);
-  --f1-cyan: #00d2be;
-  --f1-yellow: #ffd700;
+  --f1-cyan: #0098b3;
+  --f1-yellow: #c78d00;
   --f1-green: var(--w-positive);
-  --f1-purple: #b388ff;
+  --f1-purple: #7c3aed;
   --f1-text-muted: var(--w-text-secondary);
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
 
 body {
   background-color: var(--w-bg);
   color: var(--w-text);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-geist-sans), sans-serif;
 }
 
 /* Scrollbar */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: var(--w-bg); }
-::-webkit-scrollbar-thumb { background: #222634; border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: #383c4a; }
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--w-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #d1cdc3;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #aba69b;
+}
 
 /* Selection */
-::selection { background: rgba(225, 6, 0, 0.25); color: #fff; }
+::selection {
+  background: rgba(225, 6, 0, 0.14);
+  color: #111216;
+}
 
 /* Focus */
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible {
   outline: 2px solid var(--w-red);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-/* Card base */
+/* Editorial Cards & Panels */
 .f1-glass-panel {
   background: var(--w-surface);
   border: 1px solid var(--w-border);
+  box-shadow: 0 1px 2px rgba(17, 18, 22, 0.04);
 }
 
 .f1-card-interactive {
   background: var(--w-surface);
   border: 1px solid var(--w-border);
-  transition: background 160ms ease, border-color 160ms ease;
+  box-shadow: 0 1px 3px rgba(17, 18, 22, 0.04);
+  transition: background 160ms ease, border-color 160ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 .f1-card-interactive:hover {
-  background: var(--w-raised);
-  border-color: rgba(238, 240, 245, 0.12);
+  background: #ffffff;
+  border-color: var(--w-border-strong);
+  box-shadow: 0 10px 28px -10px rgba(17, 18, 22, 0.12);
 }
 
-/* Keyframes — only functional ones */
+.f1-panel,
+.f1-card {
+  background-color: var(--w-surface);
+  border: 1px solid var(--w-border);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgba(17, 18, 22, 0.04);
+}
+
+/* Keyframes */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
@@ -121,12 +163,6 @@ button:focus-visible {
   to { opacity: 1; transform: translateX(0); }
 }
 
-@keyframes rotateTrack {
-  from { transform: rotateY(0deg); }
-  to { transform: rotateY(360deg); }
-}
-
-/* Car entrance — kept for constructor cards */
 @keyframes carSlideIn {
   0% { opacity: 0; transform: translateX(-40%) scale(0.97); }
   100% { opacity: 1; transform: translateX(0) scale(1); }
@@ -146,7 +182,6 @@ button:focus-visible {
   animation: carSlideIn 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Stagger — capped at 6 */
 .stagger-1 { animation-delay: 50ms; }
 .stagger-2 { animation-delay: 100ms; }
 .stagger-3 { animation-delay: 150ms; }
@@ -154,8 +189,9 @@ button:focus-visible {
 .stagger-5 { animation-delay: 250ms; }
 .stagger-6 { animation-delay: 300ms; }
 
-/* Page mount */
-.page-enter { animation: fadeUp 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.page-enter {
+  animation: fadeUp 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 
 /* Utilities */
 .text-f1-red { color: var(--w-red); }
@@ -173,13 +209,15 @@ button:focus-visible {
   border-radius: 9999px;
   font-size: 0.75rem;
   line-height: 1rem;
-  font-weight: 500;
+  font-weight: 600;
 }
+
 .team-strip {
   width: 3px;
   height: 100%;
   border-radius: 2px;
 }
+
 .pos-badge {
   display: inline-flex;
   align-items: center;
@@ -188,23 +226,14 @@ button:focus-visible {
   height: 1.75rem;
   border-radius: 0.25rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-weight: 500;
+  font-weight: 600;
 }
-.f1-panel {
-  background-color: var(--w-surface);
-  border: 1px solid var(--w-border);
-  border-radius: 0.75rem;
-}
-.f1-card {
-  background-color: var(--w-surface);
-  border: 1px solid var(--w-border);
-  border-radius: 0.75rem;
-}
+
 .section-header {
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--w-text-secondary);
   margin-bottom: 12px;
   display: flex;
@@ -215,88 +244,40 @@ button:focus-visible {
   content: '';
   display: inline-block;
   width: 3px;
-  height: 14px;
+  height: 13px;
   background-color: var(--w-red);
   border-radius: 1px;
 }
+
 .driver-number {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-weight: 600;
-  font-size: 1.25rem;
+  font-family: var(--font-display), ui-monospace, monospace;
+  font-weight: 800;
+  font-size: 1.5rem;
   line-height: 1;
 }
 
-/* Live pulse — only for genuinely live indicators */
 .live-pulse {
   animation: fadeIn 1.5s ease-in-out infinite alternate;
 }
 
-/* Red theme for subpages — clearly visible dark-red backgrounds */
+/* Editorial Subpage Theme (unified Light Editorial Paper) */
 .theme-red {
-  --w-bg: #1a0a0a;
-  --w-surface: #241212;
-  --w-raised: #301818;
-  --w-border: rgba(225, 6, 0, 0.18);
-  background-color: #1a0a0a !important;
+  --w-bg: #f6f4ef;
+  --w-surface: #ffffff;
+  --w-raised: #ece9e2;
+  --w-border: rgba(17, 18, 22, 0.10);
+  background-color: var(--w-bg);
   color: var(--w-text);
-
-  --wiltz-bg: #1a0a0a;
-  --wiltz-surface-1: #241212;
-  --wiltz-surface-2: #301818;
-  --wiltz-surface-3: #3a2020;
-  --wiltz-card: #241212;
-  --f1-dark: #1a0a0a;
-  --f1-surface-1: #241212;
-  --f1-surface-2: #301818;
-  --f1-surface-3: #3a2020;
-  --f1-card: #241212;
-  --f1-border: rgba(225, 6, 0, 0.18);
 }
 
-/* Force red-tinted backgrounds on ALL descendants */
-.theme-red header,
-.theme-red nav {
-  background-color: rgba(26, 10, 10, 0.95) !important;
-}
-.theme-red footer {
-  background-color: #1a0a0a !important;
+/* Studio pedestal subtle radial for driver cut-out PNGs on light backgrounds */
+.editorial-portrait-stage {
+  background: radial-gradient(circle at 50% 62%, rgba(17, 18, 22, 0.06) 0%, rgba(17, 18, 22, 0.02) 52%, transparent 72%);
 }
 
-/* Cards, panels, surfaces */
-.theme-red .f1-glass-panel,
-.theme-red .f1-panel,
-.theme-red .f1-card,
-.theme-red .f1-card-interactive {
-  background-color: #241212 !important;
-  border-color: rgba(225, 6, 0, 0.15) !important;
-}
-.theme-red .f1-card-interactive:hover {
-  background-color: #301818 !important;
-  border-color: rgba(225, 6, 0, 0.3) !important;
-}
-
-/* Borders get a red tint */
-.theme-red [class*="border-white/"] {
-  border-color: rgba(225, 6, 0, 0.1);
-}
-
-.theme-red ::selection {
-  background: rgba(225, 6, 0, 0.35);
-}
-.theme-red ::-webkit-scrollbar-track {
-  background: #1a0a0a;
-}
-.theme-red ::-webkit-scrollbar-thumb {
-  background: #3a1a1e;
-}
-.theme-red ::-webkit-scrollbar-thumb:hover {
-  background: #4d2226;
-}
-
-/* Footer link quiet hover */
 footer a {
   transition: color 160ms ease;
 }
 footer a:hover {
-  color: var(--w-text);
+  color: var(--w-red);
 }

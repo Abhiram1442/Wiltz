@@ -1,5 +1,3 @@
-'use client';
-
 import { type ReactNode } from 'react';
 import { type LucideIcon } from 'lucide-react';
 
@@ -14,35 +12,36 @@ interface PageHeaderProps {
 
 export function PageHeader({ label, title, description, icon: Icon, accentColor = '#e10600', children }: PageHeaderProps) {
   return (
-    <div className="relative border-b border-white/[0.08] py-12 overflow-hidden bg-gradient-to-b from-[var(--w-surface)] via-[var(--w-bg)] to-[var(--w-bg)]">
+    <div className="relative border-b border-[var(--w-border)] py-10 md:py-12 overflow-hidden bg-white">
       <div
-        className="absolute top-0 left-1/4 w-96 h-48 rounded-full blur-3xl pointer-events-none"
-        style={{ backgroundColor: `${accentColor}10` }}
+        className="absolute top-0 right-0 w-96 h-48 rounded-full blur-3xl pointer-events-none opacity-40"
+        style={{ backgroundColor: `${accentColor}12` }}
       />
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10">
-        <div className="flex items-center gap-2 mb-3">
+        <div className="flex items-center gap-2.5 mb-3">
           <span
-            className="w-2 h-2 rounded-full block"
+            className="w-2.5 h-2.5 rounded-sm block shrink-0"
             style={{ backgroundColor: accentColor }}
           />
-          <span
-            className="text-[12px] font-mono"
-            style={{ color: '#a3a9b8' }}
-          >
+          {Icon && <Icon size={13} className="text-[var(--w-text-muted)]" />}
+          <span className="text-[11px] font-mono uppercase tracking-[0.14em] font-semibold text-[var(--w-text-secondary)]">
             {label}
           </span>
         </div>
-        <h1 className="text-4xl sm:text-5xl font-medium tracking-tight text-white leading-none">
+
+        <h1 className="font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tight text-[var(--w-text)] leading-[0.96]">
           {title}
         </h1>
+
         {description && (
-          <p className="text-sm text-[#a3a9b8] mt-3 max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-[15px] text-[var(--w-text-secondary)] mt-3 max-w-2xl leading-relaxed">
             {description}
           </p>
         )}
+
         {children && (
-          <div className="mt-8 pt-6 border-t border-white/[0.06]">
+          <div className="mt-7 pt-5 border-t border-[var(--w-border)]">
             {children}
           </div>
         )}

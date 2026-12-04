@@ -179,10 +179,9 @@ export default async function CircuitDetailPage({ params }: Props) {
   };
 
   return (
-    <div className="min-h-screen theme-red text-white pb-20">
-      {/* Header with circuit background image */}
-      <div className="relative border-b border-[var(--w-border)] overflow-hidden min-h-[320px]">
-        {/* Circuit photo background */}
+    <div className="min-h-screen bg-[var(--w-bg)] text-[var(--w-text)] pb-20">
+      {/* Header with circuit photographic background */}
+      <div className="relative bg-[#111216] border-b border-[var(--w-border)] overflow-hidden min-h-[320px] flex items-end">
         {CIRCUIT_IMAGES[circuitId] && (
           <div className="absolute inset-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -191,19 +190,17 @@ export default async function CircuitDetailPage({ params }: Props) {
               alt=""
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[var(--w-bg)] via-[var(--w-bg)]/85 to-[var(--w-bg)]/60" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[var(--w-bg)]/90 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/70 to-black/35" />
           </div>
         )}
         {!CIRCUIT_IMAGES[circuitId] && (
-          <div className="absolute inset-0 bg-gradient-to-b from-[var(--w-surface)] via-[var(--w-bg)] to-[var(--w-bg)]" />
+          <div className="absolute inset-0 bg-[#111216]" />
         )}
 
-        <div className="max-w-7xl mx-auto px-4 md:px-8 pt-8 pb-12 relative z-10">
-          {/* Back link */}
+        <div className="max-w-7xl w-full mx-auto px-4 md:px-8 pt-8 pb-12 relative z-10">
           <Link
             href="/circuits"
-            className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[var(--w-text-muted)] hover:text-[var(--w-text-secondary)] transition-colors mb-8"
+            className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-white/80 hover:text-white transition-colors mb-8"
           >
             <ArrowLeft size={14} />
             All circuits
@@ -214,24 +211,23 @@ export default async function CircuitDetailPage({ params }: Props) {
               <div className="flex items-center gap-3 mb-3">
                 <span className="text-5xl">{circuit.flagEmoji}</span>
                 <div>
-                  <span className="text-xs font-mono font-medium text-[var(--w-red)] block">
+                  <span className="text-xs font-mono font-bold text-red-400 uppercase tracking-wider block">
                     {circuit.city}, {circuit.country}
                   </span>
-                  <div className="flex items-center gap-2 mt-0.5">
-                    <MapPin size={12} className="text-[var(--w-text-secondary)]" />
-                    <span className="text-xs text-[var(--w-text-muted)] font-medium">{circuit.timezone}</span>
+                  <div className="flex items-center gap-1.5 mt-0.5">
+                    <MapPin size={12} className="text-white/70" />
+                    <span className="text-xs text-white/70 font-mono">{circuit.timezone}</span>
                   </div>
                 </div>
               </div>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-white leading-none">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight text-white leading-[0.95]">
                 {circuit.name}
               </h1>
             </div>
 
-            {/* Circuit type badge */}
             <div className="shrink-0">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--w-raised)] border border-[var(--w-border)] text-sm font-medium text-[var(--w-text-secondary)]">
-                <Zap size={14} />
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-black/70 backdrop-blur border border-white/15 text-xs font-mono font-semibold text-white">
+                <Zap size={13} className="text-[var(--w-red)]" />
                 {characteristics.type}
               </span>
             </div>
@@ -242,33 +238,13 @@ export default async function CircuitDetailPage({ params }: Props) {
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-10">
         {/* Stats grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-10">
+          <StatCard icon={<Ruler size={16} className="text-[var(--w-text-secondary)]" />} label="Track Length" value={`${circuit.trackLength} km`} />
+          <StatCard icon={<CornerDownRight size={16} className="text-[var(--w-text-secondary)]" />} label="Turns" value={`${circuit.turns ?? '—'}`} />
+          <StatCard icon={<Flag size={16} className="text-[var(--w-red)]" />} label="Race Laps" value={`${circuit.laps}`} />
+          <StatCard icon={<Gauge size={16} className="text-[var(--w-text-muted)]" />} label="Race Distance" value={`${circuit.raceDistance} km`} />
+          <StatCard icon={<Timer size={16} className="text-[var(--w-text-muted)]" />} label="Lap Record" value={circuit.lapRecord} />
           <StatCard
-            icon={<Ruler size={16} className="text-[var(--w-text-secondary)]" />}
-            label="Track Length"
-            value={`${circuit.trackLength} km`}
-          />
-          <StatCard
-            icon={<CornerDownRight size={16} className="text-[var(--w-text-secondary)]" />}
-            label="Turns"
-            value={`${circuit.turns ?? '—'}`}
-          />
-          <StatCard
-            icon={<Flag size={16} className="text-[var(--w-red)]" />}
-            label="Race Laps"
-            value={`${circuit.laps}`}
-          />
-          <StatCard
-            icon={<Gauge size={16} className="text-[var(--w-text-muted)]" />}
-            label="Race Distance"
-            value={`${circuit.raceDistance} km`}
-          />
-          <StatCard
-            icon={<Timer size={16} className="text-[var(--w-text-muted)]" />}
-            label="Lap Record"
-            value={circuit.lapRecord}
-          />
-          <StatCard
-            icon={<Trophy size={16} className="text-[var(--w-text-secondary)]" />}
+            icon={<Trophy size={16} className="text-amber-500" />}
             label="Record Holder"
             value={circuit.lapRecordHolder}
             sub={circuit.lapRecordYear !== 2026 || circuit.lapRecord !== 'N/A' ? `${circuit.lapRecordYear}` : undefined}
@@ -276,10 +252,9 @@ export default async function CircuitDetailPage({ params }: Props) {
         </div>
 
         <div className="grid lg:grid-cols-3 gap-8">
-          {/* Left column — track visual + characteristics */}
           <div className="lg:col-span-2 space-y-6">
             {/* Circuit track hero image */}
-            <div className="rounded-2xl border border-[var(--w-border)] overflow-hidden bg-[var(--w-raised)]">
+            <div className="rounded-2xl border border-[var(--w-border)] overflow-hidden bg-[#111216] shadow-sm">
               <div className="relative h-64 md:h-80">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -288,22 +263,19 @@ export default async function CircuitDetailPage({ params }: Props) {
                   className="absolute inset-0 w-full h-full object-cover"
                   loading="eager"
                 />
-                {/* Gradient overlay for text legibility */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
 
-                {/* Info overlay */}
                 <div className="absolute bottom-0 left-0 right-0 p-6 z-10">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Camera size={14} className="text-[var(--w-text-secondary)]" />
-                    <span className="text-xs font-mono font-medium text-[var(--w-text-secondary)]">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <Camera size={14} className="text-white/80" />
+                    <span className="text-xs font-mono font-medium text-white/80">
                       {circuit.city}, {circuit.country}
                     </span>
                   </div>
-                  <div className="text-lg font-medium text-white mb-1">
+                  <div className="font-display text-2xl font-bold uppercase text-white mb-1">
                     {circuit.name}
                   </div>
-                  <div className="text-xs font-mono text-[var(--w-text-secondary)]">
+                  <div className="text-xs font-mono text-white/75">
                     {circuit.trackLength} km | {circuit.turns ?? '—'} turns | {circuit.laps} laps
                   </div>
                 </div>
@@ -312,93 +284,67 @@ export default async function CircuitDetailPage({ params }: Props) {
 
             {/* Track layout diagram */}
             {CIRCUIT_SVG_PATHS[circuitId] && (
-              <div className="rounded-2xl border border-[var(--w-border)] bg-[var(--w-surface)] p-6">
-                <h2 className="text-xs font-mono font-medium text-[var(--w-red)] mb-4 flex items-center gap-2">
-                  <Flag size={14} />
-                  Track layout
-                </h2>
-                <div className="flex items-center justify-center py-2">
+              <div className="rounded-2xl border border-[var(--w-border)] bg-white p-6 shadow-sm">
+                <h2 className="section-header">Track layout</h2>
+                <div className="flex items-center justify-center py-4 bg-[var(--w-bg)] rounded-xl border border-[var(--w-border)]">
                   <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-w-[200px] h-auto">
                     <path d={CIRCUIT_SVG_PATHS[circuitId]} stroke="#e10600" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity={0.9} />
-                    <path d={CIRCUIT_SVG_PATHS[circuitId]} stroke="#e10600" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity={0.08} />
+                    <path d={CIRCUIT_SVG_PATHS[circuitId]} stroke="#e10600" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" fill="none" opacity={0.12} />
                   </svg>
                 </div>
-                <div className="flex items-center justify-center gap-6 text-xs font-mono text-[var(--w-text-muted)] mt-2">
+                <div className="flex items-center justify-center gap-6 text-xs font-mono text-[var(--w-text-secondary)] mt-3">
                   <span>{circuit.trackLength} km</span>
-                  <span className="text-white/20">|</span>
+                  <span className="text-[var(--w-border-strong)]">|</span>
                   <span>{circuit.turns ?? '—'} turns</span>
-                  <span className="text-white/20">|</span>
+                  <span className="text-[var(--w-border-strong)]">|</span>
                   <span>{characteristics.type}</span>
                 </div>
               </div>
             )}
 
             {/* Circuit characteristics */}
-            <div className="rounded-2xl border border-[var(--w-border)] bg-[var(--w-surface)] p-6">
-              <h2 className="text-xs font-mono font-medium text-[var(--w-text-secondary)] mb-4 flex items-center gap-2">
-                <Wind size={14} />
-                Circuit characteristics
-              </h2>
+            <div className="rounded-2xl border border-[var(--w-border)] bg-white p-6 shadow-sm">
+              <h2 className="section-header">Circuit characteristics</h2>
               <p className="text-[var(--w-text-secondary)] leading-relaxed text-sm">
                 {characteristics.description}
               </p>
 
-              {/* Visual characteristic tags */}
               <div className="flex flex-wrap gap-2 mt-5">
                 <CharacteristicTag icon={<Ruler size={12} />} label={`${circuit.trackLength} km`} />
                 <CharacteristicTag icon={<CornerDownRight size={12} />} label={`${circuit.turns ?? '—'} turns`} />
-                {circuit.trackLength > 5.5 && (
-                  <CharacteristicTag icon={<Zap size={12} />} label="Long layout" />
-                )}
-                {circuit.trackLength < 4.5 && (
-                  <CharacteristicTag icon={<Building2 size={12} />} label="Short layout" />
-                )}
-                {(circuit.turns ?? 0) > 18 && (
-                  <CharacteristicTag icon={<CornerDownRight size={12} />} label="Technical" />
-                )}
-                {(circuit.turns ?? 0) <= 12 && (
-                  <CharacteristicTag icon={<Gauge size={12} />} label="Power-focused" />
-                )}
-                {characteristics.type.toLowerCase().includes('street') && (
-                  <CharacteristicTag icon={<Building2 size={12} />} label="Street circuit" />
-                )}
-                {characteristics.type.toLowerCase().includes('high-speed') && (
-                  <CharacteristicTag icon={<Zap size={12} />} label="High-speed" />
-                )}
-                {['spa', 'red_bull_ring', 'interlagos', 'americas'].includes(circuitId) && (
-                  <CharacteristicTag icon={<Mountain size={12} />} label="Elevation changes" />
-                )}
-                {['spa', 'albert_park', 'monza'].includes(circuitId) && (
-                  <CharacteristicTag icon={<TreePine size={12} />} label="Parkland setting" />
-                )}
+                {circuit.trackLength > 5.5 && <CharacteristicTag icon={<Zap size={12} />} label="Long layout" />}
+                {circuit.trackLength < 4.5 && <CharacteristicTag icon={<Building2 size={12} />} label="Short layout" />}
+                {(circuit.turns ?? 0) > 18 && <CharacteristicTag icon={<CornerDownRight size={12} />} label="Technical" />}
+                {(circuit.turns ?? 0) <= 12 && <CharacteristicTag icon={<Gauge size={12} />} label="Power-focused" />}
+                {characteristics.type.toLowerCase().includes('street') && <CharacteristicTag icon={<Building2 size={12} />} label="Street circuit" />}
+                {characteristics.type.toLowerCase().includes('high-speed') && <CharacteristicTag icon={<Zap size={12} />} label="High-speed" />}
+                {['spa', 'red_bull_ring', 'interlagos', 'americas'].includes(circuitId) && <CharacteristicTag icon={<Mountain size={12} />} label="Elevation changes" />}
+                {['spa', 'albert_park', 'monza'].includes(circuitId) && <CharacteristicTag icon={<TreePine size={12} />} label="Parkland setting" />}
               </div>
             </div>
 
             {/* Places & Landmarks */}
             {(CIRCUIT_PLACES[circuitId]?.length ?? 0) > 0 && (
-              <div className="rounded-2xl border border-[var(--w-border)] bg-[var(--w-surface)] p-6">
-                <h2 className="text-xs font-mono font-medium text-[var(--w-red)] mb-5 flex items-center gap-2">
-                  <MapPin size={14} />
-                  Places and landmarks
-                </h2>
+              <div className="rounded-2xl border border-[var(--w-border)] bg-white p-6 shadow-sm">
+                <h2 className="section-header">Places and landmarks</h2>
                 <div className="grid sm:grid-cols-2 gap-3">
                   {CIRCUIT_PLACES[circuitId].map((place) => (
                     <div
                       key={place.name}
-                      className="rounded-xl bg-white/[0.03] border border-[var(--w-border)] p-4 hover:border-[var(--w-text-muted)]/40 transition-colors"
+                      className="rounded-xl bg-[var(--w-bg)] border border-[var(--w-border)] p-4 hover:border-[var(--w-border-strong)] transition-colors"
                     >
                       <div className="flex items-start gap-3">
-                        <div className="shrink-0 mt-0.5 p-2 rounded-lg bg-white/5 border border-[var(--w-border)]">
+                        <div className="shrink-0 mt-0.5 p-2 rounded-lg bg-white border border-[var(--w-border)]">
                           {placeIcon(place.type)}
                         </div>
                         <div className="min-w-0">
-                          <div className="text-sm font-medium text-white leading-tight mb-1">
+                          <div className="text-sm font-semibold text-[var(--w-text)] leading-tight mb-1">
                             {place.name}
                           </div>
-                          <div className="text-xs text-[var(--w-text-muted)] leading-relaxed">
+                          <div className="text-xs text-[var(--w-text-secondary)] leading-relaxed">
                             {place.description}
                           </div>
-                          <span className="inline-block mt-2 text-[10px] font-medium font-mono text-[var(--w-text-muted)] px-2 py-0.5 rounded bg-white/5 border border-[var(--w-border)]">
+                          <span className="inline-block mt-2 text-[10px] font-semibold font-mono text-[var(--w-text-muted)] px-2 py-0.5 rounded bg-white border border-[var(--w-border)]">
                             {place.type}
                           </span>
                         </div>
@@ -410,56 +356,42 @@ export default async function CircuitDetailPage({ params }: Props) {
             )}
           </div>
 
-          {/* Right column — race info & record */}
+          {/* Right column */}
           <div className="space-y-6">
-            {/* 2026 Race result — winner card */}
             {completedRace && completedRace.winner && (() => {
               const winnerDriver = findDriverByName(completedRace.winner);
               const winnerTeam = winnerDriver ? TEAMS_2026[winnerDriver.teamId] : undefined;
 
               return (
-                <div className="rounded-2xl border border-[var(--w-border)] bg-[var(--w-surface)] overflow-hidden">
-                  {/* Accent bar */}
-                  <div className="h-1 w-full bg-[var(--w-text-secondary)]" />
-
+                <div className="rounded-2xl border border-[var(--w-border)] bg-white overflow-hidden shadow-sm">
+                  <div className="h-1 w-full bg-[var(--w-red)]" />
                   <div className="p-6">
-                    <h2 className="text-xs font-mono font-medium text-[var(--w-text-secondary)] mb-5 flex items-center gap-2">
-                      <Trophy size={14} />
-                      2026 race winner
-                    </h2>
-
-                    <div className="relative rounded-xl overflow-hidden bg-[var(--w-raised)] border border-[var(--w-border)] p-5">
+                    <h2 className="section-header">2026 race winner</h2>
+                    <div className="relative rounded-xl bg-[var(--w-bg)] border border-[var(--w-border)] p-5">
                       <div className="relative flex items-center gap-4">
-                        {/* Driver headshot */}
                         {winnerDriver?.imageUrl ? (
                           /* eslint-disable-next-line @next/next/no-img-element */
                           <img
                             src={winnerDriver.imageUrl}
                             alt={completedRace.winner}
-                            className="w-16 h-16 rounded-full object-cover object-top border-2 bg-black/60"
-                            style={{
-                              borderColor: winnerTeam?.color ?? 'var(--w-text-secondary)',
-                            }}
+                            className="w-16 h-16 rounded-full object-cover object-top border-2 bg-white"
+                            style={{ borderColor: winnerTeam?.color ?? '#e10600' }}
                           />
                         ) : (
-                          <div className="w-16 h-16 rounded-full bg-[var(--w-raised)] border-2 border-[var(--w-border)] flex items-center justify-center">
-                            <Trophy size={24} className="text-[var(--w-text-secondary)]" />
+                          <div className="w-16 h-16 rounded-full bg-white border border-[var(--w-border)] flex items-center justify-center">
+                            <Trophy size={24} className="text-amber-500" />
                           </div>
                         )}
 
                         <div className="flex-1 min-w-0">
-                          {/* Team color accent line */}
                           {winnerTeam && (
-                            <div
-                              className="w-10 h-0.5 rounded-full mb-2"
-                              style={{ backgroundColor: winnerTeam.color }}
-                            />
+                            <div className="w-10 h-0.5 rounded-full mb-2" style={{ backgroundColor: winnerTeam.color }} />
                           )}
-                          <div className="text-xl font-medium text-white leading-tight">
+                          <div className="text-lg font-bold text-[var(--w-text)] leading-tight">
                             {completedRace.winner}
                           </div>
                           {winnerTeam && (
-                            <div className="text-xs font-medium mt-1" style={{ color: winnerTeam.color }}>
+                            <div className="text-xs font-semibold text-[var(--w-text-secondary)] mt-1">
                               {winnerTeam.name}
                             </div>
                           )}
@@ -475,85 +407,69 @@ export default async function CircuitDetailPage({ params }: Props) {
             })()}
 
             {/* Lap record */}
-            <div className="rounded-2xl border border-[var(--w-border)] bg-[var(--w-surface)] overflow-hidden">
-              {/* Accent bar */}
-              <div className="h-1 w-full bg-[var(--w-text-muted)]" />
-
+            <div className="rounded-2xl border border-[var(--w-border)] bg-white overflow-hidden shadow-sm">
+              <div className="h-1 w-full bg-[var(--w-text)]" />
               <div className="p-6">
-                <h2 className="text-xs font-mono font-medium text-[var(--w-text-muted)] mb-5 flex items-center gap-2">
-                  <Zap size={14} className="text-[var(--w-text-muted)]" />
-                  Lap record
-                </h2>
-
-                <div className="relative rounded-xl overflow-hidden bg-[var(--w-raised)] border border-[var(--w-border)] p-6 text-center">
-                  <div className="relative">
-                    {circuit.lapRecord !== 'N/A' ? (
-                      <>
-                        <div className="text-5xl font-medium font-mono text-[var(--w-text)] mb-2 tracking-tight">
-                          {circuit.lapRecord}
+                <h2 className="section-header">Lap record</h2>
+                <div className="rounded-xl bg-[var(--w-bg)] border border-[var(--w-border)] p-6 text-center">
+                  {circuit.lapRecord !== 'N/A' ? (
+                    <>
+                      <div className="text-4xl font-bold font-mono text-[var(--w-text)] mb-2 tracking-tight">
+                        {circuit.lapRecord}
+                      </div>
+                      <div className="text-sm text-[var(--w-text)] font-semibold">
+                        {circuit.lapRecordHolder}
+                      </div>
+                      {circuit.lapRecordYear && (
+                        <div className="inline-flex items-center gap-1.5 mt-3 px-3 py-1 rounded-full bg-white border border-[var(--w-border)] text-[11px] text-[var(--w-text-muted)] font-mono font-medium">
+                          <Timer size={11} />
+                          Set in {circuit.lapRecordYear}
                         </div>
-                        <div className="text-sm text-white font-medium">
-                          {circuit.lapRecordHolder}
-                        </div>
-                        {circuit.lapRecordYear && (
-                          <div className="inline-flex items-center gap-1.5 mt-3 px-3 py-1 rounded-full bg-white/5 border border-[var(--w-border)] text-[11px] text-[var(--w-text-muted)] font-mono font-medium">
-                            <Timer size={11} />
-                            Set in {circuit.lapRecordYear}
-                          </div>
-                        )}
-                      </>
-                    ) : (
-                      <>
-                        <div className="text-3xl font-medium font-mono text-[var(--w-text-muted)] mb-2">
-                          --:--.---
-                        </div>
-                        <div className="text-xs text-[var(--w-text-muted)] font-mono">
-                          New circuit &mdash; no record yet
-                        </div>
-                      </>
-                    )}
-                  </div>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <div className="text-3xl font-bold font-mono text-[var(--w-text-muted)] mb-2">--:--.---</div>
+                      <div className="text-xs text-[var(--w-text-muted)] font-mono">New circuit &mdash; no record yet</div>
+                    </>
+                  )}
                 </div>
               </div>
             </div>
 
             {/* Race distance breakdown */}
-            <div className="rounded-2xl border border-[var(--w-border)] bg-[var(--w-surface)] p-6">
-              <h2 className="text-xs font-mono font-medium text-[var(--w-text-muted)] mb-4 flex items-center gap-2">
-                <Flag size={14} className="text-[var(--w-red)]" />
-                Race distance
-              </h2>
+            <div className="rounded-2xl border border-[var(--w-border)] bg-white p-6 shadow-sm">
+              <h2 className="section-header">Race distance</h2>
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
                   <span className="text-xs text-[var(--w-text-muted)]">Lap Length</span>
-                  <span className="text-sm font-medium font-mono text-white">{circuit.trackLength} km</span>
+                  <span className="text-sm font-bold font-mono text-[var(--w-text)]">{circuit.trackLength} km</span>
                 </div>
-                <div className="h-px bg-white/5" />
+                <div className="h-px bg-[var(--w-border)]" />
                 <div className="flex justify-between items-center">
                   <span className="text-xs text-[var(--w-text-muted)]">Total Laps</span>
-                  <span className="text-sm font-medium font-mono text-white">{circuit.laps}</span>
+                  <span className="text-sm font-bold font-mono text-[var(--w-text)]">{circuit.laps}</span>
                 </div>
-                <div className="h-px bg-white/5" />
+                <div className="h-px bg-[var(--w-border)]" />
                 <div className="flex justify-between items-center">
                   <span className="text-xs text-[var(--w-text-muted)]">Race Distance</span>
-                  <span className="text-sm font-medium font-mono text-[var(--w-text-secondary)]">{circuit.raceDistance} km</span>
+                  <span className="text-sm font-bold font-mono text-[var(--w-text)]">{circuit.raceDistance} km</span>
                 </div>
                 {circuit.turns && (
                   <>
-                    <div className="h-px bg-white/5" />
+                    <div className="h-px bg-[var(--w-border)]" />
                     <div className="flex justify-between items-center">
                       <span className="text-xs text-[var(--w-text-muted)]">Corners</span>
-                      <span className="text-sm font-medium font-mono text-white">{circuit.turns} turns</span>
+                      <span className="text-sm font-bold font-mono text-[var(--w-text)]">{circuit.turns} turns</span>
                     </div>
                   </>
                 )}
               </div>
             </div>
 
-            {/* Back to circuits link */}
             <Link
               href="/circuits"
-              className="flex items-center justify-center gap-2 w-full px-6 py-3 rounded-xl bg-[var(--w-raised)] border border-[var(--w-border)] text-sm font-medium text-[var(--w-text-muted)] hover:text-white hover:border-[var(--w-red)]/60 transition-all"
+              className="flex items-center justify-center gap-2 w-full px-6 py-3 rounded-xl bg-white border border-[var(--w-border-strong)] text-sm font-mono font-semibold text-[var(--w-text)] hover:border-[var(--w-red)] hover:text-[var(--w-red)] transition-all shadow-xs"
             >
               <ArrowLeft size={14} />
               Back to all circuits
@@ -564,10 +480,6 @@ export default async function CircuitDetailPage({ params }: Props) {
     </div>
   );
 }
-
-// ------------------------------------------------------------------
-// Sub-components
-// ------------------------------------------------------------------
 
 function StatCard({
   icon,
@@ -581,12 +493,12 @@ function StatCard({
   sub?: string;
 }) {
   return (
-    <div className="rounded-xl bg-[var(--w-surface)] border border-[var(--w-border)] p-4">
+    <div className="rounded-xl bg-white border border-[var(--w-border)] p-4 shadow-xs">
       <div className="flex items-center gap-1.5 mb-2">
         {icon}
-        <span className="text-[10px] font-medium text-[var(--w-text-muted)]">{label}</span>
+        <span className="text-[10px] font-mono uppercase font-semibold text-[var(--w-text-muted)]">{label}</span>
       </div>
-      <div className="text-lg font-medium font-mono text-white leading-tight truncate">{value}</div>
+      <div className="text-lg font-bold font-mono text-[var(--w-text)] leading-tight truncate">{value}</div>
       {sub && <div className="text-[10px] text-[var(--w-text-muted)] font-mono mt-0.5">{sub}</div>}
     </div>
   );
@@ -594,7 +506,7 @@ function StatCard({
 
 function CharacteristicTag({ icon, label }: { icon: React.ReactNode; label: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-[var(--w-border)] text-xs font-medium text-[var(--w-text-secondary)]">
+    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--w-bg)] border border-[var(--w-border)] text-xs font-medium text-[var(--w-text-secondary)]">
       {icon}
       {label}
     </span>

@@ -30,7 +30,7 @@ export function TyreBadge({ compound, age, size = 'md', showAge = false }: TyreB
         {initial}
       </span>
       {showAge && age !== undefined && (
-        <span className="text-xs text-gray-500 font-mono">{age}L</span>
+        <span className="text-xs text-[var(--w-text-secondary)] font-mono">{age}L</span>
       )}
     </div>
   );

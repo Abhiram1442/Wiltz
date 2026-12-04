@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Geist, Geist_Mono, Barlow_Condensed } from 'next/font/google';
 import './globals.css';
 import { Navigation } from '@/components/ui/Navigation';
 
@@ -13,13 +13,19 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
+const barlowCondensed = Barlow_Condensed({
+  variable: '--font-display',
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+});
+
 export const metadata: Metadata = {
-  title: 'Wiltz — 2026 Formula 1 Championship',
-  description: 'Wiltz: F1 coverage — live timing, standings, driver profiles, team data, circuit guides, and the complete 2026 season calendar.',
+  title: 'Wiltz — 2026 Formula 1 Editorial & Live Timing',
+  description: 'Wiltz: Formula 1 editorial coverage — live race timing, standings, driver dossiers, constructor engineering, circuit guides, and the 2026 season calendar.',
   keywords: ['Formula 1', 'F1', 'Wiltz', '2026', 'championship', 'live timing', 'standings', 'drivers', 'teams', 'circuits'],
   openGraph: {
-    title: 'Wiltz — 2026 Formula 1 Championship',
-    description: 'Live timing, standings, driver profiles and the complete 2026 season.',
+    title: 'Wiltz — 2026 Formula 1 Editorial & Live Timing',
+    description: 'Live timing, standings, driver dossiers and the complete 2026 Formula 1 season.',
     type: 'website',
   },
 };
@@ -30,62 +36,76 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${geist.variable} ${geistMono.variable} antialiased bg-[var(--w-bg)] text-white min-h-screen`}>
+    <html lang="en">
+      <body
+        className={`${geist.variable} ${geistMono.variable} ${barlowCondensed.variable} antialiased bg-[var(--w-bg)] text-[var(--w-text)] min-h-screen flex flex-col`}
+      >
         <Navigation />
-        <main className="min-h-screen page-enter">
+        <main className="flex-1 page-enter">
           {children}
         </main>
-        <footer className="border-t border-white/[0.08] bg-[var(--w-bg)]">
-          <div className="max-w-7xl mx-auto px-4 md:px-8 py-10">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-              <div className="md:col-span-1">
-                <div className="flex items-center gap-2.5 mb-3">
+        <footer className="border-t border-[var(--w-border-strong)] bg-[var(--w-surface)] mt-auto">
+          <div className="h-[3px] w-full bg-[var(--w-red)]" />
+          <div className="max-w-7xl mx-auto px-4 md:px-8 py-12">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[var(--w-border)]">
+              <div className="md:col-span-4 pr-4">
+                <div className="flex items-center gap-3 mb-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/logo.png" alt="Wiltz" width={32} height={32} className="rounded-lg" />
+                  <img src="/logo.png" alt="Wiltz" width={36} height={36} className="rounded-lg border border-[var(--w-border)] bg-[#111216] p-0.5" />
                   <div>
-                    <span className="font-medium text-sm text-white block leading-none">Wiltz</span>
-                    <span className="text-[11px] font-mono text-[#6b7280]">Motorsport</span>
+                    <span className="font-display text-2xl font-extrabold uppercase tracking-tight text-[var(--w-text)] block leading-none">
+                      WILTZ
+                    </span>
+                    <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-[var(--w-red)] font-semibold">
+                      Motorsport Journal &middot; Vol. 26
+                    </span>
                   </div>
                 </div>
-                <p className="text-xs text-[#6b7280] leading-relaxed">
-                  Formula 1 coverage with verified championship data and real-time insights.
+                <p className="text-xs text-[var(--w-text-secondary)] leading-relaxed max-w-xs">
+                  Independent Formula 1 editorial coverage pairing championship reporting with precision telemetry, circuit dossiers, and full-season archives.
                 </p>
               </div>
 
-              <div>
-                <h4 className="text-[12px] font-medium text-[#6b7280] mb-3">Championship</h4>
-                <ul className="space-y-1.5 text-xs text-[#6b7280]">
-                  <li><a href="/standings">Standings</a></li>
-                  <li><a href="/results">Results</a></li>
-                  <li><a href="/calendar">Calendar</a></li>
+              <div className="md:col-span-2">
+                <h4 className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--w-text)] mb-3">
+                  Championship
+                </h4>
+                <ul className="space-y-2 text-xs text-[var(--w-text-secondary)]">
+                  <li><a href="/standings">Standings Table</a></li>
+                  <li><a href="/results">Race Results</a></li>
+                  <li><a href="/calendar">Season Calendar</a></li>
                 </ul>
               </div>
 
-              <div>
-                <h4 className="text-[12px] font-medium text-[#6b7280] mb-3">Explore</h4>
-                <ul className="space-y-1.5 text-xs text-[#6b7280]">
-                  <li><a href="/drivers">Drivers</a></li>
-                  <li><a href="/teams">Teams</a></li>
-                  <li><a href="/circuits">Circuits</a></li>
+              <div className="md:col-span-3">
+                <h4 className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--w-text)] mb-3">
+                  Paddock Directory
+                </h4>
+                <ul className="space-y-2 text-xs text-[var(--w-text-secondary)]">
+                  <li><a href="/drivers">2026 Driver Lineup</a></li>
+                  <li><a href="/teams">Constructor Teams &amp; Cars</a></li>
+                  <li><a href="/circuits">Championship Circuits</a></li>
                 </ul>
               </div>
 
-              <div>
-                <h4 className="text-[12px] font-medium text-[#6b7280] mb-3">Live</h4>
-                <ul className="space-y-1.5 text-xs text-[#6b7280]">
-                  <li><a href="/live">Race control</a></li>
-                  <li><a href="/news">News</a></li>
+              <div className="md:col-span-3">
+                <h4 className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--w-text)] mb-3">
+                  Broadcast &amp; Archive
+                </h4>
+                <ul className="space-y-2 text-xs text-[var(--w-text-secondary)]">
+                  <li><a href="/live">Live Race Control</a></li>
+                  <li><a href="/news">Editorial Headlines</a></li>
+                  <li><a href="/history">Formula 1 History</a></li>
                 </ul>
               </div>
             </div>
 
-            <div className="pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3">
-              <p className="text-[11px] text-[#6b7280]">
-                &copy; 2026 Wiltz. Not affiliated with Formula 1, FIA, or Formula One World Championship Limited.
+            <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <p className="text-[11px] text-[var(--w-text-muted)]">
+                &copy; 2026 Wiltz Motorsport. Unofficial publication — not affiliated with Formula 1, FIA, or FOWC.
               </p>
-              <p className="text-[11px] text-[#6b7280] font-mono">
-                Data: Jolpica-F1 API &middot; Season 2026
+              <p className="text-[11px] text-[var(--w-text-muted)] font-mono">
+                Source: Jolpica-F1 API &middot; Season 2026 Edition
               </p>
             </div>
           </div>

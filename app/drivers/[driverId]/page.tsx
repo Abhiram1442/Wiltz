@@ -75,10 +75,10 @@ export default async function DriverProfilePage({ params }: DriverPageProps) {
   const teamColor = team?.color || '#e10600';
 
   return (
-    <div className="min-h-screen theme-red text-[#eef0f5] bg-[var(--w-bg)] pb-20">
+    <div className="min-h-screen text-[var(--w-text)] bg-[var(--w-bg)] pb-20">
       {/* Back link */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 pt-6">
-        <Link href="/drivers" className="inline-flex items-center gap-1.5 text-sm text-[#6b7280] hover:text-white transition-colors duration-150">
+        <Link href="/drivers" className="inline-flex items-center gap-1.5 text-sm font-mono text-[var(--w-text-secondary)] hover:text-[var(--w-red)] transition-colors duration-150">
           <ArrowLeft size={14} />
           All drivers
         </Link>
@@ -87,58 +87,57 @@ export default async function DriverProfilePage({ params }: DriverPageProps) {
       {/* Hero Banner */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-6">
         <div
-          className="relative rounded-2xl overflow-hidden border border-[var(--w-border)] bg-[var(--w-surface)]"
-          style={{ borderLeftColor: teamColor, borderLeftWidth: 4 }}
+          className="relative rounded-2xl overflow-hidden border border-[var(--w-border)] bg-white shadow-sm"
+          style={{ borderLeftColor: teamColor, borderLeftWidth: 5 }}
         >
           <div className="relative z-10 p-6 md:p-10 flex flex-col md:flex-row items-start md:items-center gap-6">
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-3 mb-3 flex-wrap">
                 <span className="text-4xl">{driver.flagEmoji}</span>
-                <span className="text-[12px] text-[#a3a9b8]">{driver.nationality}</span>
+                <span className="text-xs font-mono uppercase tracking-wider text-[var(--w-text-secondary)] font-semibold">{driver.nationality}</span>
                 {driver.dateOfBirth && (
-                  <span className="text-[12px] text-[#6b7280]">b. {driver.dateOfBirth}</span>
+                  <span className="text-xs font-mono text-[var(--w-text-muted)]">b. {driver.dateOfBirth}</span>
                 )}
                 <span
-                  className="px-2 py-0.5 rounded text-[11px] font-mono font-medium border"
-                  style={{
-                    borderColor: `${teamColor}40`,
-                    backgroundColor: `${teamColor}12`,
-                    color: teamColor,
-                  }}
+                  className="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-[var(--w-bg)] border border-[var(--w-border)] text-[var(--w-text)]"
                 >
                   #{driver.number}
                 </span>
               </div>
-              <h1 className="text-4xl sm:text-5xl font-medium text-white tracking-tight leading-none">
+              <h1 className="font-display text-4xl sm:text-6xl font-extrabold uppercase text-[var(--w-text)] tracking-tight leading-[0.95]">
                 {driver.name}
               </h1>
-              <p className="text-[15px] mt-2 font-medium" style={{ color: teamColor }}>{team?.name}</p>
-              <p className="text-[13px] text-[#6b7280] mt-1">{team?.chassis} &middot; {team?.powerUnit}</p>
+              <div className="flex items-center gap-2 mt-3">
+                <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: teamColor }} />
+                <p className="text-sm font-bold text-[var(--w-text)]">{team?.name}</p>
+              </div>
+              <p className="text-xs font-mono text-[var(--w-text-muted)] mt-1">{team?.chassis} &middot; {team?.powerUnit}</p>
 
               {standing && (
-                <div className="flex items-center gap-6 mt-5">
+                <div className="flex items-center gap-6 mt-6 pt-5 border-t border-[var(--w-border)]">
                   <div>
-                    <div className="text-2xl font-semibold text-white font-mono tabular-nums">P{standing.position}</div>
-                    <div className="text-[11px] text-[#6b7280]">Championship</div>
+                    <div className="text-2xl font-bold text-[var(--w-red)] font-mono tabular-nums">P{standing.position}</div>
+                    <div className="text-[11px] font-mono uppercase text-[var(--w-text-muted)]">Championship</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-semibold text-white font-mono tabular-nums">{standing.points}</div>
-                    <div className="text-[11px] text-[#6b7280]">Points</div>
+                    <div className="text-2xl font-bold text-[var(--w-text)] font-mono tabular-nums">{standing.points}</div>
+                    <div className="text-[11px] font-mono uppercase text-[var(--w-text-muted)]">Points</div>
                   </div>
                   <div>
-                    <div className="text-2xl font-semibold text-white font-mono tabular-nums">{standing.wins}</div>
-                    <div className="text-[11px] text-[#6b7280]">Wins</div>
+                    <div className="text-2xl font-bold text-[var(--w-text)] font-mono tabular-nums">{standing.wins}</div>
+                    <div className="text-[11px] font-mono uppercase text-[var(--w-text-muted)]">Wins</div>
                   </div>
                 </div>
               )}
             </div>
 
             {driver.imageUrl && (
-              <div className="shrink-0 relative">
+              <div className="shrink-0 relative rounded-xl editorial-portrait-stage px-4 pt-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={driver.imageUrl}
                   alt={driver.name}
-                  className="h-48 md:h-64 w-auto object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.8)]"
+                  className="h-48 md:h-64 w-auto object-contain drop-shadow-[0_12px_18px_rgba(17,18,22,0.2)]"
                 />
               </div>
             )}
@@ -148,13 +147,10 @@ export default async function DriverProfilePage({ params }: DriverPageProps) {
 
       {/* Biography */}
       {bio && (
-        <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
-          <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-xl p-6">
-            <h2 className="flex items-center gap-2 text-[12px] font-mono text-[#6b7280] mb-4">
-              <User size={14} className="text-[#6b7280]" />
-              About the driver
-            </h2>
-            <p className="text-[15px] leading-relaxed text-[#a3a9b8]">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 mt-6">
+          <div className="bg-white border border-[var(--w-border)] rounded-2xl p-6 shadow-sm">
+            <h2 className="section-header">About the driver</h2>
+            <p className="text-[15px] leading-relaxed text-[var(--w-text-secondary)]">
               {bio}
             </p>
           </div>
@@ -163,65 +159,62 @@ export default async function DriverProfilePage({ params }: DriverPageProps) {
 
       {/* Personal Info */}
       {profile && (
-        <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
-          <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-xl p-6">
-            <h2 className="flex items-center gap-2 text-[12px] font-mono text-[#6b7280] mb-5">
-              <MapPin size={14} className="text-[#6b7280]" />
-              Personal info
-            </h2>
+        <div className="max-w-7xl mx-auto px-4 md:px-8 mt-6">
+          <div className="bg-white border border-[var(--w-border)] rounded-2xl p-6 shadow-sm">
+            <h2 className="section-header">Personal info</h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-              <div className="bg-[var(--w-raised)] border border-[var(--w-border)] rounded-lg p-3.5">
-                <div className="flex items-center gap-2 mb-2">
-                  <MapPin size={12} className="text-[#6b7280]" />
-                  <span className="text-[11px] text-[#6b7280]">Hometown</span>
+              <div className="bg-[var(--w-bg)] border border-[var(--w-border)] rounded-xl p-3.5">
+                <div className="flex items-center gap-2 mb-1.5">
+                  <MapPin size={12} className="text-[var(--w-text-muted)]" />
+                  <span className="text-[11px] font-mono text-[var(--w-text-muted)]">Hometown</span>
                 </div>
-                <div className="text-sm font-medium text-white">{profile.hometown}</div>
+                <div className="text-sm font-semibold text-[var(--w-text)]">{profile.hometown}</div>
               </div>
 
-              <div className="bg-[var(--w-raised)] border border-[var(--w-border)] rounded-lg p-3.5">
-                <div className="flex items-center gap-2 mb-2">
-                  <Ruler size={12} className="text-[#6b7280]" />
-                  <span className="text-[11px] text-[#6b7280]">Height</span>
+              <div className="bg-[var(--w-bg)] border border-[var(--w-border)] rounded-xl p-3.5">
+                <div className="flex items-center gap-2 mb-1.5">
+                  <Ruler size={12} className="text-[var(--w-text-muted)]" />
+                  <span className="text-[11px] font-mono text-[var(--w-text-muted)]">Height</span>
                 </div>
-                <div className="text-sm font-medium text-white">{profile.height}</div>
+                <div className="text-sm font-semibold text-[var(--w-text)]">{profile.height}</div>
               </div>
 
-              <div className="bg-[var(--w-raised)] border border-[var(--w-border)] rounded-lg p-3.5">
-                <div className="flex items-center gap-2 mb-2">
-                  <Weight size={12} className="text-[#6b7280]" />
-                  <span className="text-[11px] text-[#6b7280]">Weight</span>
+              <div className="bg-[var(--w-bg)] border border-[var(--w-border)] rounded-xl p-3.5">
+                <div className="flex items-center gap-2 mb-1.5">
+                  <Weight size={12} className="text-[var(--w-text-muted)]" />
+                  <span className="text-[11px] font-mono text-[var(--w-text-muted)]">Weight</span>
                 </div>
-                <div className="text-sm font-medium text-white">{profile.weight}</div>
+                <div className="text-sm font-semibold text-[var(--w-text)]">{profile.weight}</div>
               </div>
 
-              <div className="bg-[var(--w-raised)] border border-[var(--w-border)] rounded-lg p-3.5">
-                <div className="flex items-center gap-2 mb-2">
-                  <Globe2 size={12} className="text-[#6b7280]" />
-                  <span className="text-[11px] text-[#6b7280]">Languages</span>
+              <div className="bg-[var(--w-bg)] border border-[var(--w-border)] rounded-xl p-3.5">
+                <div className="flex items-center gap-2 mb-1.5">
+                  <Globe2 size={12} className="text-[var(--w-text-muted)]" />
+                  <span className="text-[11px] font-mono text-[var(--w-text-muted)]">Languages</span>
                 </div>
-                <div className="text-sm font-medium text-white">{profile.personalDetails.languages.join(', ')}</div>
+                <div className="text-sm font-semibold text-[var(--w-text)]">{profile.personalDetails.languages.join(', ')}</div>
               </div>
 
               {profile.personalDetails.nickname && (
-                <div className="bg-[var(--w-raised)] border border-[var(--w-border)] rounded-lg p-3.5">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Zap size={12} className="text-[#6b7280]" />
-                    <span className="text-[11px] text-[#6b7280]">Nickname</span>
+                <div className="bg-[var(--w-bg)] border border-[var(--w-border)] rounded-xl p-3.5">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <Zap size={12} className="text-[var(--w-red)]" />
+                    <span className="text-[11px] font-mono text-[var(--w-text-muted)]">Nickname</span>
                   </div>
-                  <div className="text-sm font-medium" style={{ color: teamColor }}>&ldquo;{profile.personalDetails.nickname}&rdquo;</div>
+                  <div className="text-sm font-bold text-[var(--w-text)]">&ldquo;{profile.personalDetails.nickname}&rdquo;</div>
                 </div>
               )}
 
-              <div className="col-span-2 sm:col-span-2 lg:col-span-3 bg-[var(--w-raised)] border border-[var(--w-border)] rounded-lg p-3.5">
+              <div className="col-span-2 sm:col-span-2 lg:col-span-3 bg-[var(--w-bg)] border border-[var(--w-border)] rounded-xl p-3.5">
                 <div className="flex items-center gap-2 mb-2">
-                  <Gamepad2 size={12} className="text-[#6b7280]" />
-                  <span className="text-[11px] text-[#6b7280]">Hobbies and interests</span>
+                  <Gamepad2 size={12} className="text-[var(--w-text-muted)]" />
+                  <span className="text-[11px] font-mono text-[var(--w-text-muted)]">Hobbies and interests</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {profile.personalDetails.hobbies.map((hobby) => (
                     <span
                       key={hobby}
-                      className="px-2.5 py-1 rounded text-[12px] font-medium bg-white/[0.04] border border-[var(--w-border)] text-[#a3a9b8]"
+                      className="px-2.5 py-1 rounded text-xs font-medium bg-white border border-[var(--w-border)] text-[var(--w-text-secondary)]"
                     >
                       {hobby}
                     </span>
@@ -230,12 +223,12 @@ export default async function DriverProfilePage({ params }: DriverPageProps) {
               </div>
 
               {profile.personalDetails.education && (
-                <div className="col-span-2 sm:col-span-1 bg-[var(--w-raised)] border border-[var(--w-border)] rounded-lg p-3.5">
-                  <div className="flex items-center gap-2 mb-2">
-                    <GraduationCap size={12} className="text-[#6b7280]" />
-                    <span className="text-[11px] text-[#6b7280]">Education</span>
+                <div className="col-span-2 sm:col-span-1 bg-[var(--w-bg)] border border-[var(--w-border)] rounded-xl p-3.5">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <GraduationCap size={12} className="text-[var(--w-text-muted)]" />
+                    <span className="text-[11px] font-mono text-[var(--w-text-muted)]">Education</span>
                   </div>
-                  <div className="text-sm font-medium text-white">{profile.personalDetails.education}</div>
+                  <div className="text-sm font-semibold text-[var(--w-text)]">{profile.personalDetails.education}</div>
                 </div>
               )}
             </div>
@@ -245,82 +238,77 @@ export default async function DriverProfilePage({ params }: DriverPageProps) {
 
       {/* Family & Background */}
       {profile && (
-        <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
-          <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-xl p-6">
-            <h2 className="flex items-center gap-2 text-[12px] font-mono text-[#6b7280] mb-5">
-              <Users size={14} className="text-[#6b7280]" />
-              Family and background
-            </h2>
+        <div className="max-w-7xl mx-auto px-4 md:px-8 mt-6">
+          <div className="bg-white border border-[var(--w-border)] rounded-2xl p-6 shadow-sm">
+            <h2 className="section-header">Family and background</h2>
 
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-3">
                 {profile.family.father && (
                   <div className="flex items-start gap-3">
-                    <div className="mt-0.5 w-7 h-7 rounded-lg bg-[var(--w-raised)] border border-[var(--w-border)] flex items-center justify-center shrink-0">
-                      <User size={12} className="text-[#6b7280]" />
+                    <div className="mt-0.5 w-7 h-7 rounded-lg bg-[var(--w-bg)] border border-[var(--w-border)] flex items-center justify-center shrink-0">
+                      <User size={12} className="text-[var(--w-text-muted)]" />
                     </div>
                     <div>
-                      <div className="text-[11px] text-[#6b7280]">Father</div>
-                      <div className="text-sm text-white">{profile.family.father}</div>
+                      <div className="text-[11px] font-mono text-[var(--w-text-muted)]">Father</div>
+                      <div className="text-sm font-medium text-[var(--w-text)]">{profile.family.father}</div>
                     </div>
                   </div>
                 )}
 
                 {profile.family.mother && (
                   <div className="flex items-start gap-3">
-                    <div className="mt-0.5 w-7 h-7 rounded-lg bg-[var(--w-raised)] border border-[var(--w-border)] flex items-center justify-center shrink-0">
-                      <Heart size={12} className="text-[#6b7280]" />
+                    <div className="mt-0.5 w-7 h-7 rounded-lg bg-[var(--w-bg)] border border-[var(--w-border)] flex items-center justify-center shrink-0">
+                      <Heart size={12} className="text-[var(--w-text-muted)]" />
                     </div>
                     <div>
-                      <div className="text-[11px] text-[#6b7280]">Mother</div>
-                      <div className="text-sm text-white">{profile.family.mother}</div>
+                      <div className="text-[11px] font-mono text-[var(--w-text-muted)]">Mother</div>
+                      <div className="text-sm font-medium text-[var(--w-text)]">{profile.family.mother}</div>
                     </div>
                   </div>
                 )}
 
                 {profile.family.siblings && (
                   <div className="flex items-start gap-3">
-                    <div className="mt-0.5 w-7 h-7 rounded-lg bg-[var(--w-raised)] border border-[var(--w-border)] flex items-center justify-center shrink-0">
-                      <Users size={12} className="text-[#6b7280]" />
+                    <div className="mt-0.5 w-7 h-7 rounded-lg bg-[var(--w-bg)] border border-[var(--w-border)] flex items-center justify-center shrink-0">
+                      <Users size={12} className="text-[var(--w-text-muted)]" />
                     </div>
                     <div>
-                      <div className="text-[11px] text-[#6b7280]">Siblings</div>
-                      <div className="text-sm text-white">{profile.family.siblings}</div>
+                      <div className="text-[11px] font-mono text-[var(--w-text-muted)]">Siblings</div>
+                      <div className="text-sm font-medium text-[var(--w-text)]">{profile.family.siblings}</div>
                     </div>
                   </div>
                 )}
 
                 {profile.family.partner && (
                   <div className="flex items-start gap-3">
-                    <div className="mt-0.5 w-7 h-7 rounded-lg bg-[var(--w-raised)] border border-[var(--w-border)] flex items-center justify-center shrink-0">
-                      <Heart size={12} className="text-[#6b7280]" />
+                    <div className="mt-0.5 w-7 h-7 rounded-lg bg-[var(--w-bg)] border border-[var(--w-border)] flex items-center justify-center shrink-0">
+                      <Heart size={12} className="text-[var(--w-text-muted)]" />
                     </div>
                     <div>
-                      <div className="text-[11px] text-[#6b7280]">Partner</div>
-                      <div className="text-sm text-white">{profile.family.partner}</div>
+                      <div className="text-[11px] font-mono text-[var(--w-text-muted)]">Partner</div>
+                      <div className="text-sm font-medium text-[var(--w-text)]">{profile.family.partner}</div>
                     </div>
                   </div>
                 )}
 
                 {profile.family.children && (
                   <div className="flex items-start gap-3">
-                    <div className="mt-0.5 w-7 h-7 rounded-lg bg-[var(--w-raised)] border border-[var(--w-border)] flex items-center justify-center shrink-0">
-                      <Baby size={12} className="text-[#6b7280]" />
+                    <div className="mt-0.5 w-7 h-7 rounded-lg bg-[var(--w-bg)] border border-[var(--w-border)] flex items-center justify-center shrink-0">
+                      <Baby size={12} className="text-[var(--w-text-muted)]" />
                     </div>
                     <div>
-                      <div className="text-[11px] text-[#6b7280]">Children</div>
-                      <div className="text-sm text-white">{profile.family.children}</div>
+                      <div className="text-[11px] font-mono text-[var(--w-text-muted)]">Children</div>
+                      <div className="text-sm font-medium text-[var(--w-text)]">{profile.family.children}</div>
                     </div>
                   </div>
                 )}
               </div>
 
               {profile.family.familyBackground && (
-                <div
-                  className="h-full rounded-lg p-4 border border-[var(--w-border)] bg-[var(--w-raised)]"
-                >
-                  <div className="text-[11px] text-[#6b7280] mb-2">Background</div>
-                  <p className="text-sm leading-relaxed text-[#a3a9b8]">{profile.family.familyBackground}</p>
+                <div className="h-full rounded-xl p-4 border border-[var(--w-border)] bg-[var(--w-bg)]">
+                  <div className="text-[11px] font-mono uppercase text-[var(--w-text-muted)] mb-2">Background</div>
+                  <p className="text-sm leading-relaxed text-[var(--w-text-secondary)]">{profile.family.familyBackground}</p>
                 </div>
               )}
             </div>
@@ -330,43 +318,40 @@ export default async function DriverProfilePage({ params }: DriverPageProps) {
 
       {/* Career Timeline */}
       {profile && (
-        <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
-          <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-xl p-6">
-            <h2 className="flex items-center gap-2 text-[12px] font-mono text-[#6b7280] mb-6">
-              <Milestone size={14} className="text-[#6b7280]" />
-              Career timeline
-            </h2>
+        <div className="max-w-7xl mx-auto px-4 md:px-8 mt-6">
+          <div className="bg-white border border-[var(--w-border)] rounded-2xl p-6 shadow-sm">
+            <h2 className="section-header mb-6">Career timeline</h2>
 
-            <div className="relative pl-6 border-l-2 space-y-5" style={{ borderColor: `${teamColor}30` }}>
+            <div className="relative pl-6 border-l-2 space-y-5" style={{ borderColor: `${teamColor}50` }}>
               {profile.careerHistory.juniorFormulae.map((achievement) => (
                 <div key={achievement} className="relative">
                   <div
-                    className="absolute -left-[25px] top-1 w-3 h-3 rounded-full border-2"
-                    style={{ borderColor: `${teamColor}60`, backgroundColor: `${teamColor}20` }}
+                    className="absolute -left-[25px] top-1 w-3 h-3 rounded-full border-2 bg-white"
+                    style={{ borderColor: teamColor }}
                   />
-                  <div className="text-[11px] text-[#6b7280]">Junior formula</div>
-                  <div className="text-sm text-white font-medium">{achievement}</div>
+                  <div className="text-[11px] font-mono text-[var(--w-text-muted)]">Junior formula</div>
+                  <div className="text-sm text-[var(--w-text)] font-semibold">{achievement}</div>
                 </div>
               ))}
 
               <div className="relative">
                 <div
                   className="absolute -left-[25px] top-1 w-3 h-3 rounded-full border-2"
-                  style={{ borderColor: teamColor, backgroundColor: `${teamColor}40` }}
+                  style={{ borderColor: teamColor, backgroundColor: teamColor }}
                 />
-                <div className="text-[12px] font-mono font-medium" style={{ color: teamColor }}>F1 debut</div>
-                <div className="text-sm text-white font-medium">{profile.careerHistory.f1Debut}</div>
+                <div className="text-xs font-mono font-bold text-[var(--w-red)]">F1 debut</div>
+                <div className="text-sm text-[var(--w-text)] font-semibold">{profile.careerHistory.f1Debut}</div>
               </div>
 
               {profile.careerHistory.previousTeams.map((teamEntry) => (
                 <div key={teamEntry} className="relative">
                   <div
-                    className="absolute -left-[25px] top-1 w-3 h-3 rounded-full border-2"
-                    style={{ borderColor: `${teamColor}60`, backgroundColor: `${teamColor}20` }}
+                    className="absolute -left-[25px] top-1 w-3 h-3 rounded-full border-2 bg-white"
+                    style={{ borderColor: teamColor }}
                   />
                   <div className="flex items-center gap-2">
-                    <Car size={12} className="text-[#6b7280]" />
-                    <span className="text-sm text-white font-medium">{teamEntry}</span>
+                    <Car size={12} className="text-[var(--w-text-muted)]" />
+                    <span className="text-sm text-[var(--w-text)] font-semibold">{teamEntry}</span>
                   </div>
                 </div>
               ))}
@@ -376,8 +361,8 @@ export default async function DriverProfilePage({ params }: DriverPageProps) {
                   className="absolute -left-[25px] top-1 w-3 h-3 rounded-full border-2"
                   style={{ borderColor: teamColor, backgroundColor: teamColor }}
                 />
-                <div className="text-[12px] font-mono font-medium" style={{ color: teamColor }}>2026 — Present</div>
-                <div className="text-sm text-white font-medium">{team?.name}</div>
+                <div className="text-xs font-mono font-bold text-[var(--w-red)]">2026 — Present</div>
+                <div className="text-sm text-[var(--w-text)] font-semibold">{team?.name}</div>
               </div>
             </div>
           </div>
@@ -386,22 +371,16 @@ export default async function DriverProfilePage({ params }: DriverPageProps) {
 
       {/* Racing Style & Career Highlight */}
       {profile && (
-        <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 mt-6">
           <div className="grid sm:grid-cols-2 gap-4">
-            <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-xl p-6">
-              <h2 className="flex items-center gap-2 text-[12px] font-mono text-[#6b7280] mb-4">
-                <Zap size={14} className="text-[#6b7280]" />
-                Racing style
-              </h2>
-              <p className="text-[15px] leading-relaxed text-[#a3a9b8]">{profile.careerHistory.racingStyle}</p>
+            <div className="bg-white border border-[var(--w-border)] rounded-2xl p-6 shadow-sm">
+              <h2 className="section-header">Racing style</h2>
+              <p className="text-[15px] leading-relaxed text-[var(--w-text-secondary)]">{profile.careerHistory.racingStyle}</p>
             </div>
 
-            <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-xl p-6">
-              <h2 className="flex items-center gap-2 text-[12px] font-mono text-[#6b7280] mb-4">
-                <Trophy size={14} className="text-[#6b7280]" />
-                Career highlight
-              </h2>
-              <p className="text-[15px] leading-relaxed text-white font-medium">
+            <div className="bg-white border border-[var(--w-border)] rounded-2xl p-6 shadow-sm">
+              <h2 className="section-header">Career highlight</h2>
+              <p className="text-[15px] leading-relaxed text-[var(--w-text)] font-semibold">
                 {profile.careerHistory.careerHighlight}
               </p>
             </div>
@@ -410,15 +389,11 @@ export default async function DriverProfilePage({ params }: DriverPageProps) {
       )}
 
       {/* Stats Section */}
-      <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 mt-6">
         <div className="grid sm:grid-cols-2 gap-4">
-          {/* 2026 Season */}
           {standing && (
-            <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-xl p-6">
-              <h2 className="flex items-center gap-2 text-[12px] font-mono text-[#6b7280] mb-4">
-                <Flag size={14} className="text-[#6b7280]" />
-                2026 season
-              </h2>
+            <div className="bg-white border border-[var(--w-border)] rounded-2xl p-6 shadow-sm">
+              <h2 className="section-header">2026 season</h2>
               <div className="grid grid-cols-3 gap-3">
                 {[
                   { label: 'Position', value: `P${standing.position}` },
@@ -428,30 +403,26 @@ export default async function DriverProfilePage({ params }: DriverPageProps) {
                   { label: 'Poles', value: (standing.poles ?? 0).toString() },
                   { label: 'Fastest laps', value: (standing.fastestLaps ?? 0).toString() },
                 ].map(({ label, value }) => (
-                  <div key={label} className="text-center bg-[var(--w-raised)] border border-[var(--w-border)] rounded-lg p-3">
-                    <div className="text-lg font-medium text-white font-mono tabular-nums">{value}</div>
-                    <div className="text-[11px] text-[#6b7280] mt-1">{label}</div>
+                  <div key={label} className="text-center bg-[var(--w-bg)] border border-[var(--w-border)] rounded-xl p-3">
+                    <div className="text-lg font-bold text-[var(--w-text)] font-mono tabular-nums">{value}</div>
+                    <div className="text-[11px] font-mono text-[var(--w-text-muted)] mt-1">{label}</div>
                   </div>
                 ))}
               </div>
 
               <div className="mt-5 pt-4 border-t border-[var(--w-border)]">
-                <div className="flex items-center justify-between text-[11px] text-[#6b7280] font-medium mb-2">
+                <div className="flex items-center justify-between text-xs text-[var(--w-text-secondary)] font-medium mb-2">
                   <span>Points vs leader ({leaderPoints} pts)</span>
-                  <span className="text-white font-mono tabular-nums">{Math.round((standing.points / leaderPoints) * 100)}%</span>
+                  <span className="text-[var(--w-text)] font-bold font-mono tabular-nums">{Math.round((standing.points / leaderPoints) * 100)}%</span>
                 </div>
                 <PointsBar points={standing.points} maxPoints={leaderPoints} color={teamColor} />
               </div>
             </div>
           )}
 
-          {/* Career Stats */}
           {career && (
-            <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-xl p-6">
-              <h2 className="flex items-center gap-2 text-[12px] font-mono text-[#6b7280] mb-4">
-                <Award size={14} className="text-[#6b7280]" />
-                Career statistics
-              </h2>
+            <div className="bg-white border border-[var(--w-border)] rounded-2xl p-6 shadow-sm">
+              <h2 className="section-header">Career statistics</h2>
               <div className="grid grid-cols-3 gap-3">
                 {[
                   { label: 'Starts', value: (career.starts ?? career.raceStarts ?? 0).toString() },
@@ -461,9 +432,9 @@ export default async function DriverProfilePage({ params }: DriverPageProps) {
                   { label: 'Fastest laps', value: career.fastestLaps.toString() },
                   { label: 'Championships', value: (career.championships ?? career.worldChampionships ?? 0).toString() },
                 ].map(({ label, value }) => (
-                  <div key={label} className="text-center bg-[var(--w-raised)] border border-[var(--w-border)] rounded-lg p-3">
-                    <div className="text-lg font-medium text-white font-mono tabular-nums">{value}</div>
-                    <div className="text-[11px] text-[#6b7280] mt-1">{label}</div>
+                  <div key={label} className="text-center bg-[var(--w-bg)] border border-[var(--w-border)] rounded-xl p-3">
+                    <div className="text-lg font-bold text-[var(--w-text)] font-mono tabular-nums">{value}</div>
+                    <div className="text-[11px] font-mono text-[var(--w-text-muted)] mt-1">{label}</div>
                   </div>
                 ))}
               </div>
@@ -472,30 +443,29 @@ export default async function DriverProfilePage({ params }: DriverPageProps) {
         </div>
 
         {!career && !standing && (
-          <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-xl p-8 text-center text-[#6b7280] mt-6">
+          <div className="bg-white border border-[var(--w-border)] rounded-2xl p-8 text-center text-[var(--w-text-muted)] mt-6">
             <p>Full statistics for this driver are not available yet.</p>
           </div>
         )}
 
-        {/* Team Link */}
         {team && (
           <Link
             href={`/teams/${driver.teamId}`}
-            className="group mt-6 flex items-center justify-between p-5 rounded-xl bg-[var(--w-surface)] border border-[var(--w-border)] hover:border-[rgba(238,240,245,0.12)] transition-colors duration-150"
+            className="group mt-6 flex items-center justify-between p-5 rounded-2xl bg-white border border-[var(--w-border)] hover:border-[var(--w-border-strong)] transition-all shadow-sm"
           >
             <div className="flex items-center gap-4">
               <div
-                className="w-10 h-10 rounded-lg flex items-center justify-center font-medium text-sm"
+                className="w-10 h-10 rounded-lg flex items-center justify-center font-bold text-sm"
                 style={{ backgroundColor: teamColor, color: team.textColor }}
               >
                 {team.shortName.slice(0, 2)}
               </div>
               <div>
-                <div className="font-medium text-white">{team.name}</div>
-                <div className="text-[12px] text-[#6b7280]">{team.base} &middot; {team.chassis}</div>
+                <div className="font-bold text-[var(--w-text)] group-hover:text-[var(--w-red)] transition-colors">{team.name}</div>
+                <div className="text-xs font-mono text-[var(--w-text-muted)]">{team.base} &middot; {team.chassis}</div>
               </div>
             </div>
-            <ChevronRight size={16} className="text-[#6b7280]" />
+            <ChevronRight size={16} className="text-[var(--w-text-muted)]" />
           </Link>
         )}
       </div>

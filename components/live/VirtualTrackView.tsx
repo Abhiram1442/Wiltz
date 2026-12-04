@@ -298,7 +298,7 @@ export function VirtualTrackView({
       />
 
       <div
-        className="flex flex-col bg-[var(--w-bg)] rounded-xl overflow-hidden border border-white/[0.06]"
+        className="flex flex-col bg-[#0e1015] rounded-2xl overflow-hidden border border-[var(--w-border-strong)] shadow-lg"
         style={{ minHeight: 700 }}
       >
         {/* ============================================================ */}
@@ -308,9 +308,9 @@ export function VirtualTrackView({
           {/* ---------------------------------------------------------- */}
           {/* RIGHT SIDEBAR — Live Positions & Telemetry                  */}
           {/* ---------------------------------------------------------- */}
-          <div className="w-full md:w-[320px] flex-shrink-0 bg-[var(--w-surface)] border-l border-white/[0.06] flex flex-col overflow-hidden md:order-2">
+          <div className="w-full md:w-[320px] flex-shrink-0 bg-[#13161e] border-l border-white/[0.08] flex flex-col overflow-hidden md:order-2">
             {/* Sidebar header */}
-            <div className="px-4 py-3 border-b border-white/[0.06] bg-[var(--w-bg)]">
+            <div className="px-4 py-3 border-b border-white/[0.08] bg-[#0e1015]">
               <div className="flex items-center gap-2">
                 <span
                   className="w-2 h-2 rounded-full bg-emerald-500"
@@ -445,7 +445,7 @@ export function VirtualTrackView({
             {/* TELEMETRY PANEL                                           */}
             {/* -------------------------------------------------------- */}
             {activeSelectedId && selectedPosition && selectedDriver && (
-              <div className="flex-shrink-0 border-t border-white/[0.08] bg-[var(--w-bg)] overflow-y-auto max-h-[55%] vtv-scrollbar">
+              <div className="flex-shrink-0 border-t border-white/[0.08] bg-[#0e1015] overflow-y-auto max-h-[55%] vtv-scrollbar">
                 {/* Header */}
                 <div className="px-4 py-2 border-b border-white/[0.04]">
                   <span
@@ -1001,7 +1001,7 @@ export function VirtualTrackView({
         {/* ============================================================ */}
         {/* BOTTOM INFO BAR                                               */}
         {/* ============================================================ */}
-        <div className="flex items-center justify-between px-5 py-3 bg-[var(--w-surface)] border-t border-white/[0.06] flex-wrap gap-3">
+        <div className="flex items-center justify-between px-5 py-3 bg-[#13161e] border-t border-white/[0.08] flex-wrap gap-3">
           {/* Left — session & lap */}
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
