@@ -9,7 +9,7 @@ interface CircuitInfoCardProps {
 export function CircuitInfoCard({ circuit, weather }: CircuitInfoCardProps) {
   return (
     <div className="f1-card overflow-hidden">
-      <div className="px-4 py-3 border-b border-[var(--w-border)] bg-[var(--w-bg)]/50 flex items-center gap-2">
+      <div className="px-4 py-3 border-b border-[var(--w-border)] bg-[#1d070b] flex items-center gap-2">
         <MapPin size={14} className="text-[var(--w-red)]" aria-hidden="true" />
         <h2 className="section-header mb-0">CIRCUIT</h2>
       </div>
@@ -18,7 +18,7 @@ export function CircuitInfoCard({ circuit, weather }: CircuitInfoCardProps) {
         <div className="flex items-center gap-2.5">
           <span className="text-xl">{circuit.flagEmoji}</span>
           <div>
-            <h3 className="font-bold text-sm text-[var(--w-text)]">{circuit.name}</h3>
+            <h3 className="font-bold text-sm text-white">{circuit.name}</h3>
             <p className="text-xs text-[var(--w-text-secondary)]">
               {circuit.city}, {circuit.country}
             </p>
@@ -41,11 +41,11 @@ export function CircuitInfoCard({ circuit, weather }: CircuitInfoCardProps) {
             <div className="section-header mb-2">WEATHER</div>
             <div className="grid grid-cols-2 gap-2.5">
               <WeatherStat icon={<Thermometer size={12} />} label="Air Temp" value={`${weather.airTemp}°C`} />
-              <WeatherStat icon={<Thermometer size={12} className="text-orange-600" />} label="Track Temp" value={`${weather.trackTemp}°C`} />
+              <WeatherStat icon={<Thermometer size={12} className="text-orange-400" />} label="Track Temp" value={`${weather.trackTemp}°C`} />
               <WeatherStat icon={<Wind size={12} />} label="Wind" value={`${weather.windSpeed} km/h ${weather.windDirection ?? 'NE'}`} />
               <WeatherStat icon={<Droplets size={12} />} label="Humidity" value={`${weather.humidity}%`} />
               <WeatherStat icon={<Cloud size={12} />} label="Condition" value={weather.condition ?? 'Clear'} />
-              <WeatherStat icon={<Droplets size={12} className="text-blue-600" />} label="Rain chance" value={`${weather.rainProbability ?? 0}%`} />
+              <WeatherStat icon={<Droplets size={12} className="text-blue-400" />} label="Rain chance" value={`${weather.rainProbability ?? 0}%`} />
             </div>
           </div>
         ) : (
@@ -60,9 +60,9 @@ export function CircuitInfoCard({ circuit, weather }: CircuitInfoCardProps) {
 
 function CircuitStat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="bg-[var(--w-bg)] border border-[var(--w-border)] rounded-lg p-2.5">
+    <div className="bg-[var(--w-raised)] border border-[var(--w-border)] rounded-lg p-2.5">
       <div className="text-[10px] font-mono uppercase text-[var(--w-text-muted)] mb-0.5">{label}</div>
-      <div className="text-sm font-bold font-mono text-[var(--w-text)]">{value}</div>
+      <div className="text-sm font-bold font-mono text-white">{value}</div>
       {sub && <div className="text-[10px] text-[var(--w-text-secondary)] mt-0.5 truncate">{sub}</div>}
     </div>
   );
@@ -74,7 +74,7 @@ function WeatherStat({ icon, label, value }: { icon: React.ReactNode; label: str
       <span className="text-[var(--w-text-muted)] shrink-0">{icon}</span>
       <div>
         <div className="text-[10px] text-[var(--w-text-muted)]">{label}</div>
-        <div className="text-xs font-semibold text-[var(--w-text)]">{value}</div>
+        <div className="text-xs font-semibold text-white">{value}</div>
       </div>
     </div>
   );

@@ -9,7 +9,7 @@ interface TyreStrategyProps {
 export function TyreStrategy({ positions }: TyreStrategyProps) {
   return (
     <div className="f1-card overflow-hidden">
-      <div className="px-4 py-3 border-b border-[var(--w-border)] bg-[var(--w-bg)]/50">
+      <div className="px-4 py-3 border-b border-[var(--w-border)] bg-[#1d070b]">
         <h2 className="section-header mb-0">TYRE STRATEGY</h2>
       </div>
       <div className="p-4 space-y-2 max-h-72 overflow-y-auto">
@@ -30,13 +30,13 @@ export function TyreStrategy({ positions }: TyreStrategyProps) {
                   style={{ backgroundColor: team?.color ?? '#444' }}
                   aria-hidden="true"
                 />
-                <span className="w-8 font-bold text-xs text-[var(--w-text)] shrink-0">
+                <span className="w-8 font-bold text-xs text-white shrink-0">
                   {driver.abbreviation}
                 </span>
                 <TyreBadge compound={pos.tyre} size="sm" />
-                <div className="flex-1 h-1.5 bg-[var(--w-raised)] rounded-full overflow-hidden">
+                <div className="flex-1 h-1.5 bg-white/10 rounded-full overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[var(--w-text-secondary)]"
+                    className="h-full rounded-full bg-white/40"
                     style={{ width: `${Math.min((pos.tyreAge / 50) * 100, 100)}%` }}
                     aria-label={`${pos.tyreAge} laps on tyre`}
                   />

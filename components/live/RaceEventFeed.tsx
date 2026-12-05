@@ -15,7 +15,7 @@ export function RaceEventFeed({ events, maxEvents }: RaceEventFeedProps) {
 
   return (
     <div className="f1-card overflow-hidden">
-      <div className="px-4 py-3 border-b border-[var(--w-border)] bg-[var(--w-bg)]/50 flex items-center justify-between">
+      <div className="px-4 py-3 border-b border-[var(--w-border)] bg-[#1d070b] flex items-center justify-between">
         <h2 className="section-header mb-0">RACE CONTROL</h2>
         <span className="text-[11px] font-mono text-[var(--w-text-muted)]">{events.length} events</span>
       </div>
@@ -34,7 +34,7 @@ function RaceEventItem({ event }: { event: RaceEvent }) {
   const badgeClass = getEventTypeBadge(event.type);
 
   return (
-    <div className="flex gap-3 px-4 py-3 hover:bg-[var(--w-bg)]/50 transition-colors">
+    <div className="flex gap-3 px-4 py-3 hover:bg-white/[0.03] transition-colors">
       <div className="shrink-0 flex flex-col items-center gap-1 pt-0.5">
         <span className="font-mono text-xs text-[var(--w-text-secondary)]">{event.timestamp}</span>
         <span className="text-[10px] font-mono text-[var(--w-text-muted)] font-semibold">L{event.lap}</span>
@@ -46,14 +46,14 @@ function RaceEventItem({ event }: { event: RaceEvent }) {
             {getEventTypeLabel(event.type)}
           </span>
           {driver && (
-            <span className="text-xs font-semibold text-[var(--w-text)]">
+            <span className="text-xs font-semibold text-white">
               {driver.flagEmoji} {driver.abbreviation}
             </span>
           )}
           {secondaryDriver && (
             <>
               <span className="text-xs text-[var(--w-text-muted)]">vs</span>
-              <span className="text-xs font-semibold text-[var(--w-text)]">
+              <span className="text-xs font-semibold text-white">
                 {secondaryDriver.flagEmoji} {secondaryDriver.abbreviation}
               </span>
             </>

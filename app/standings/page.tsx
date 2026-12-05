@@ -14,7 +14,7 @@ export default function StandingsPage() {
   const constructorLeaderPoints = CONSTRUCTOR_STANDINGS_2026[0]?.points ?? 1;
 
   return (
-    <div className="min-h-screen bg-[var(--w-bg)] text-[var(--w-text)] pb-20">
+    <div className="min-h-screen text-[var(--w-text)] pb-20">
       <PageHeader
         label="World Championship Table"
         title="2026 FIA Standings"
@@ -27,7 +27,7 @@ export default function StandingsPage() {
             className={`px-5 py-2.5 rounded-lg text-xs font-mono font-semibold transition-all border ${
               tab === 'DRIVERS'
                 ? 'bg-[var(--w-red)] text-white border-[var(--w-red)]'
-                : 'bg-[var(--w-bg)] text-[var(--w-text-secondary)] border-[var(--w-border)] hover:text-[var(--w-text)] hover:border-[var(--w-border-strong)]'
+                : 'bg-[var(--w-raised)] text-[var(--w-text-secondary)] border-[var(--w-border)] hover:text-white hover:border-[var(--w-border-strong)]'
             }`}
           >
             Drivers Championship
@@ -37,7 +37,7 @@ export default function StandingsPage() {
             className={`px-5 py-2.5 rounded-lg text-xs font-mono font-semibold transition-all border ${
               tab === 'CONSTRUCTORS'
                 ? 'bg-[var(--w-red)] text-white border-[var(--w-red)]'
-                : 'bg-[var(--w-bg)] text-[var(--w-text-secondary)] border-[var(--w-border)] hover:text-[var(--w-text)] hover:border-[var(--w-border-strong)]'
+                : 'bg-[var(--w-raised)] text-[var(--w-text-secondary)] border-[var(--w-border)] hover:text-white hover:border-[var(--w-border-strong)]'
             }`}
           >
             Constructors Championship
@@ -47,17 +47,17 @@ export default function StandingsPage() {
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-10">
         {/* Championship Progress */}
-        <div className="mb-8 bg-white border border-[var(--w-border)] rounded-2xl p-5 shadow-sm">
+        <div className="mb-8 bg-[var(--w-surface)] border border-[var(--w-border)] rounded-2xl p-5">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--w-text-secondary)]">
               <TrendingUp size={14} className="text-[var(--w-red)]" />
               Season Progress
             </div>
-            <span className="text-xs font-mono font-bold text-[var(--w-text)]">
+            <span className="text-xs font-mono font-bold text-white">
               {DATA_META.roundsCompleted} / {DATA_META.totalRounds} Rounds
             </span>
           </div>
-          <div className="w-full h-2 bg-[var(--w-raised)] rounded-full overflow-hidden">
+          <div className="w-full h-2 bg-white/[0.08] rounded-full overflow-hidden">
             <div
               className="h-full rounded-full bg-[var(--w-red)] transition-all duration-1000"
               style={{ width: `${(DATA_META.roundsCompleted / DATA_META.totalRounds) * 100}%` }}
@@ -67,10 +67,10 @@ export default function StandingsPage() {
             <div className="flex items-center justify-between mt-3 pt-3 border-t border-[var(--w-border)]">
               <span className="text-xs font-mono uppercase text-[var(--w-text-muted)]">Title Gap</span>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-[var(--w-text)]">
+                <span className="text-xs font-bold text-white">
                   {DRIVERS_2026[DRIVER_STANDINGS_2026[0].driverId]?.abbreviation}
                 </span>
-                <span className="font-mono font-bold text-sm text-[var(--w-red)]">
+                <span className="font-mono font-bold text-sm text-[#ff3b35]">
                   +{DRIVER_STANDINGS_2026[0].points - DRIVER_STANDINGS_2026[1].points} PTS
                 </span>
                 <span className="text-xs text-[var(--w-text-secondary)]">
@@ -83,10 +83,10 @@ export default function StandingsPage() {
             <div className="flex items-center justify-between mt-3 pt-3 border-t border-[var(--w-border)]">
               <span className="text-xs font-mono uppercase text-[var(--w-text-muted)]">Title Gap</span>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-[var(--w-text)]">
+                <span className="text-xs font-bold text-white">
                   {TEAMS_2026[CONSTRUCTOR_STANDINGS_2026[0].teamId]?.shortName}
                 </span>
-                <span className="font-mono font-bold text-sm text-[var(--w-red)]">
+                <span className="font-mono font-bold text-sm text-[#ff3b35]">
                   +{CONSTRUCTOR_STANDINGS_2026[0].points - CONSTRUCTOR_STANDINGS_2026[1].points} PTS
                 </span>
                 <span className="text-xs text-[var(--w-text-secondary)]">
@@ -113,12 +113,12 @@ export default function StandingsPage() {
                   <Link
                     key={s.driverId}
                     href={`/drivers/${driver.id}`}
-                    className={`group relative bg-white border rounded-2xl overflow-hidden transition-all ${
+                    className={`group relative bg-[var(--w-surface)] border rounded-2xl overflow-hidden transition-all ${
                       isLeader
-                        ? 'border-[var(--w-border-strong)] shadow-[0_14px_34px_-16px_rgba(17,18,22,0.18)] md:order-2 md:-mt-4 md:pb-1'
+                        ? 'border-[var(--w-red)]/50 shadow-[0_18px_42px_-16px_rgba(225,6,0,0.35)] md:order-2 md:-mt-4 md:pb-1'
                         : idx === 1
-                        ? 'border-[var(--w-border)] shadow-sm md:order-1 hover:border-[var(--w-border-strong)]'
-                        : 'border-[var(--w-border)] shadow-sm md:order-3 hover:border-[var(--w-border-strong)]'
+                        ? 'border-[var(--w-border)] md:order-1 hover:border-[var(--w-border-strong)]'
+                        : 'border-[var(--w-border)] md:order-3 hover:border-[var(--w-border-strong)]'
                     }`}
                   >
                     <div className="h-[3px] w-full" style={{ backgroundColor: team?.color }} />
@@ -127,12 +127,12 @@ export default function StandingsPage() {
                       <div className="flex items-start justify-between">
                         <span
                           className={`font-mono text-2xl font-bold ${
-                            isLeader ? 'text-[var(--w-red)]' : 'text-[var(--w-text)]'
+                            isLeader ? 'text-[var(--w-red)]' : 'text-white'
                           }`}
                         >
                           P{s.position}
                         </span>
-                        <span className="text-sm font-bold font-mono text-[var(--w-text)]">{s.points} PTS</span>
+                        <span className="text-sm font-bold font-mono text-white">{s.points} PTS</span>
                       </div>
 
                       <div className="flex items-center gap-4 my-4">
@@ -141,7 +141,7 @@ export default function StandingsPage() {
                           <img
                             src={driver.imageUrl}
                             alt={driver.name}
-                            className={`rounded-full object-cover object-top bg-[var(--w-bg)] border-2 border-[var(--w-border)] shrink-0 ${
+                            className={`rounded-full object-cover object-top bg-[#0b0405] border-2 border-[var(--w-border)] shrink-0 ${
                               isLeader ? 'w-20 h-20' : 'w-16 h-16'
                             }`}
                           />
@@ -152,7 +152,7 @@ export default function StandingsPage() {
                             <span>{driver.nationality}</span>
                           </div>
                           <h3
-                            className={`font-display font-extrabold uppercase tracking-tight text-[var(--w-text)] leading-tight group-hover:text-[var(--w-red)] transition-colors ${
+                            className={`font-display font-extrabold uppercase tracking-tight text-white leading-tight group-hover:text-[#ff3b35] transition-colors ${
                               isLeader ? 'text-2xl' : 'text-xl'
                             }`}
                           >
@@ -160,7 +160,7 @@ export default function StandingsPage() {
                           </h3>
                           <div className="flex items-center gap-1.5 mt-1">
                             <span className="w-2 h-2 rounded-full" style={{ backgroundColor: team?.color }} />
-                            <span className="text-xs font-medium text-[var(--w-text-secondary)] truncate">{team?.shortName}</span>
+                            <span className="text-xs font-medium truncate" style={{ color: team?.color }}>{team?.shortName}</span>
                           </div>
                         </div>
                       </div>
@@ -178,8 +178,8 @@ export default function StandingsPage() {
             </div>
 
             {/* Complete Driver Table */}
-            <div className="bg-white border border-[var(--w-border)] rounded-2xl overflow-hidden shadow-sm">
-              <div className="hidden sm:grid grid-cols-[3rem_1fr_10rem_1fr_5rem_4rem_4rem] gap-2 px-6 py-3 bg-[var(--w-bg)] border-b border-[var(--w-border)] text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--w-text-muted)]">
+            <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-2xl overflow-hidden">
+              <div className="hidden sm:grid grid-cols-[3rem_1fr_10rem_1fr_5rem_4rem_4rem] gap-2 px-6 py-3 bg-[#1d070b] border-b border-[var(--w-border)] text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--w-text-muted)]">
                 <span>Pos</span>
                 <span>Driver</span>
                 <span>Team</span>
@@ -200,8 +200,8 @@ export default function StandingsPage() {
                     <Link
                       key={s.driverId}
                       href={`/drivers/${s.driverId}`}
-                      className={`flex sm:grid grid-cols-[3rem_1fr_10rem_1fr_5rem_4rem_4rem] gap-2 items-center px-6 py-3.5 hover:bg-[var(--w-bg)] transition-colors ${
-                        isLeader ? 'bg-red-50/40' : ''
+                      className={`flex sm:grid grid-cols-[3rem_1fr_10rem_1fr_5rem_4rem_4rem] gap-2 items-center px-6 py-3.5 hover:bg-white/[0.04] transition-colors ${
+                        isLeader ? 'bg-[var(--w-red)]/10' : ''
                       }`}
                     >
                       <div>
@@ -220,23 +220,23 @@ export default function StandingsPage() {
                           <img
                             src={driver.imageUrl}
                             alt={driver.name}
-                            className="w-8 h-8 rounded-full object-cover object-top border border-[var(--w-border)] bg-[var(--w-bg)] shrink-0"
+                            className="w-8 h-8 rounded-full object-cover object-top border border-[var(--w-border)] bg-[#0b0405] shrink-0"
                           />
                         )}
-                        <span className="font-semibold text-sm text-[var(--w-text)] truncate">{driver.name}</span>
+                        <span className="font-semibold text-sm text-white truncate">{driver.name}</span>
                         {isLeader && <Trophy size={13} className="text-[var(--w-red)] shrink-0" />}
                       </div>
 
-                      <div className="text-xs font-medium truncate hidden sm:flex items-center gap-2 text-[var(--w-text-secondary)]">
+                      <div className="text-xs font-medium truncate hidden sm:flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: team?.color }} />
-                        <span className="truncate">{team?.shortName}</span>
+                        <span className="truncate" style={{ color: team?.color }}>{team?.shortName}</span>
                       </div>
 
                       <div className="hidden sm:block">
                         <PointsBar points={s.points} maxPoints={leaderPoints} color={team?.color} height="h-1.5" />
                       </div>
 
-                      <div className="text-right font-mono font-bold text-sm text-[var(--w-text)] ml-auto sm:ml-0">
+                      <div className="text-right font-mono font-bold text-sm text-white ml-auto sm:ml-0">
                         {s.points}
                       </div>
                       <div className="text-right font-mono text-xs text-[var(--w-text-secondary)] hidden sm:block">{s.wins}</div>
@@ -262,12 +262,12 @@ export default function StandingsPage() {
                   <Link
                     key={s.teamId}
                     href={`/teams/${s.teamId}`}
-                    className={`relative bg-white border rounded-2xl overflow-hidden transition-all group ${
+                    className={`relative bg-[var(--w-surface)] border rounded-2xl overflow-hidden transition-all group ${
                       isLeader
-                        ? 'border-[var(--w-border-strong)] shadow-[0_14px_34px_-16px_rgba(17,18,22,0.18)] md:order-2 md:-mt-4 md:pb-1'
+                        ? 'border-[var(--w-red)]/50 shadow-[0_18px_42px_-16px_rgba(225,6,0,0.35)] md:order-2 md:-mt-4 md:pb-1'
                         : idx === 1
-                        ? 'border-[var(--w-border)] shadow-sm md:order-1 hover:border-[var(--w-border-strong)]'
-                        : 'border-[var(--w-border)] shadow-sm md:order-3 hover:border-[var(--w-border-strong)]'
+                        ? 'border-[var(--w-border)] md:order-1 hover:border-[var(--w-border-strong)]'
+                        : 'border-[var(--w-border)] md:order-3 hover:border-[var(--w-border-strong)]'
                     }`}
                   >
                     <div className="h-[3px] w-full" style={{ backgroundColor: team.color }} />
@@ -276,17 +276,17 @@ export default function StandingsPage() {
                       <div className="flex items-start justify-between">
                         <span
                           className={`font-mono text-2xl font-bold ${
-                            isLeader ? 'text-[var(--w-red)]' : 'text-[var(--w-text)]'
+                            isLeader ? 'text-[var(--w-red)]' : 'text-white'
                           }`}
                         >
                           P{s.position}
                         </span>
-                        <span className="text-sm font-bold font-mono text-[var(--w-text)]">{s.points} PTS</span>
+                        <span className="text-sm font-bold font-mono text-white">{s.points} PTS</span>
                       </div>
 
                       <div className="my-4">
                         <h3
-                          className={`font-display font-extrabold uppercase tracking-tight text-[var(--w-text)] leading-tight group-hover:text-[var(--w-red)] transition-colors ${
+                          className={`font-display font-extrabold uppercase tracking-tight text-white leading-tight group-hover:text-[#ff3b35] transition-colors ${
                             isLeader ? 'text-2xl' : 'text-xl'
                           }`}
                         >
@@ -299,7 +299,7 @@ export default function StandingsPage() {
                             return d ? (
                               <span
                                 key={dId}
-                                className="text-xs font-mono font-semibold text-[var(--w-text)] bg-[var(--w-bg)] border border-[var(--w-border)] px-2 py-0.5 rounded"
+                                className="text-xs font-mono font-semibold text-white bg-[var(--w-raised)] border border-[var(--w-border)] px-2 py-0.5 rounded"
                               >
                                 {d.abbreviation}
                               </span>
@@ -322,8 +322,8 @@ export default function StandingsPage() {
             </div>
 
             {/* Full Constructor Table */}
-            <div className="bg-white border border-[var(--w-border)] rounded-2xl overflow-hidden shadow-sm">
-              <div className="hidden sm:grid grid-cols-[3rem_1fr_8rem_1fr_5rem_4rem_4rem] gap-2 px-6 py-3 bg-[var(--w-bg)] border-b border-[var(--w-border)] text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--w-text-muted)]">
+            <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-2xl overflow-hidden">
+              <div className="hidden sm:grid grid-cols-[3rem_1fr_8rem_1fr_5rem_4rem_4rem] gap-2 px-6 py-3 bg-[#1d070b] border-b border-[var(--w-border)] text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--w-text-muted)]">
                 <span>Pos</span>
                 <span>Constructor</span>
                 <span>Drivers</span>
@@ -343,8 +343,8 @@ export default function StandingsPage() {
                     <Link
                       key={s.teamId}
                       href={`/teams/${s.teamId}`}
-                      className={`flex sm:grid grid-cols-[3rem_1fr_8rem_1fr_5rem_4rem_4rem] gap-2 items-center px-6 py-4 hover:bg-[var(--w-bg)] transition-colors ${
-                        isLeader ? 'bg-red-50/40' : ''
+                      className={`flex sm:grid grid-cols-[3rem_1fr_8rem_1fr_5rem_4rem_4rem] gap-2 items-center px-6 py-4 hover:bg-white/[0.04] transition-colors ${
+                        isLeader ? 'bg-[var(--w-red)]/10' : ''
                       }`}
                     >
                       <div>
@@ -359,7 +359,7 @@ export default function StandingsPage() {
 
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="w-1.5 h-6 rounded-full shrink-0" style={{ backgroundColor: team.color }} />
-                        <span className="font-semibold text-sm sm:text-base text-[var(--w-text)] truncate">{team.name}</span>
+                        <span className="font-semibold text-sm sm:text-base text-white truncate">{team.name}</span>
                       </div>
 
                       <div className="text-xs text-[var(--w-text-secondary)] font-mono hidden sm:block">
@@ -370,7 +370,7 @@ export default function StandingsPage() {
                         <PointsBar points={s.points} maxPoints={constructorLeaderPoints} color={team.color} height="h-1.5" />
                       </div>
 
-                      <div className="text-right font-mono font-bold text-sm sm:text-base text-[var(--w-text)] ml-auto sm:ml-0">
+                      <div className="text-right font-mono font-bold text-sm sm:text-base text-white ml-auto sm:ml-0">
                         {s.points}
                       </div>
                       <div className="text-right font-mono text-xs text-[var(--w-text-secondary)] hidden sm:block">{s.wins}</div>

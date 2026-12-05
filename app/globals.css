@@ -1,61 +1,62 @@
 @import "tailwindcss";
 
 :root {
-  /* Light Editorial Paper & Ink Ramp */
-  --w-bg: #f6f4ef;
-  --w-surface: #ffffff;
-  --w-raised: #ece9e2;
-  --w-border: rgba(17, 18, 22, 0.10);
-  --w-border-strong: rgba(17, 18, 22, 0.20);
+  /* Mixed Red & Black Editorial Palette */
+  --w-bg: #0b0405;
+  --w-surface: rgba(24, 9, 12, 0.88);
+  --w-surface-solid: #18090c;
+  --w-raised: rgba(38, 13, 17, 0.90);
+  --w-border: rgba(235, 58, 58, 0.18);
+  --w-border-strong: rgba(235, 58, 58, 0.36);
 
-  /* Editorial Ink Text Roles */
-  --w-text: #111216;
-  --w-text-secondary: #474d59;
-  --w-text-muted: #717885;
+  /* High-Contrast Text Roles */
+  --w-text: #f7f4f4;
+  --w-text-secondary: #cbb9bb;
+  --w-text-muted: #937b7e;
 
-  /* Brand & Accent */
+  /* Racing Red Brand Accent */
   --w-red: #e10600;
-  --w-red-hover: #c20500;
+  --w-red-hover: #ff1e17;
 
   /* Semantic */
-  --w-positive: #0d8a55;
-  --w-negative: #cf2e2e;
+  --w-positive: #34d399;
+  --w-negative: #f87171;
 
-  /* Dark Broadcast Block Tokens (for photo/telemetry contrast insets) */
-  --w-ink-panel: #12141a;
-  --w-ink-surface: #1a1d26;
+  /* Dark Broadcast Block Tokens */
+  --w-ink-panel: #0d0506;
+  --w-ink-surface: #17080b;
 
-  /* Legacy aliases — mapped cleanly to light editorial palette */
+  /* Legacy aliases */
   --wiltz-bg: var(--w-bg);
-  --wiltz-surface-1: var(--w-surface);
-  --wiltz-surface-2: var(--w-raised);
-  --wiltz-surface-3: #e3dfd6;
+  --wiltz-surface-1: var(--w-surface-solid);
+  --wiltz-surface-2: #260d11;
+  --wiltz-surface-3: #341116;
   --wiltz-red: var(--w-red);
   --wiltz-red-hover: var(--w-red-hover);
-  --wiltz-cyan: #0098b3;
-  --wiltz-yellow: #c78d00;
+  --wiltz-cyan: #00d2be;
+  --wiltz-yellow: #ffd700;
   --wiltz-green: var(--w-positive);
-  --wiltz-purple: #7c3aed;
+  --wiltz-purple: #c084fc;
   --wiltz-text: var(--w-text);
   --wiltz-text-muted: var(--w-text-secondary);
   --wiltz-text-dim: var(--w-text-muted);
   --wiltz-border: var(--w-border);
-  --wiltz-border-glow: rgba(225, 6, 0, 0.25);
-  --wiltz-card: var(--w-surface);
+  --wiltz-border-glow: rgba(225, 6, 0, 0.42);
+  --wiltz-card: var(--w-surface-solid);
 
   --f1-red: var(--w-red);
   --f1-red-hover: var(--w-red-hover);
   --f1-dark: var(--w-bg);
-  --f1-surface-1: var(--w-surface);
-  --f1-surface-2: var(--w-raised);
-  --f1-surface-3: #e3dfd6;
-  --f1-card: var(--w-surface);
+  --f1-surface-1: var(--w-surface-solid);
+  --f1-surface-2: #260d11;
+  --f1-surface-3: #341116;
+  --f1-card: var(--w-surface-solid);
   --f1-border: var(--w-border);
   --f1-border-glow: var(--wiltz-border-glow);
-  --f1-cyan: #0098b3;
-  --f1-yellow: #c78d00;
+  --f1-cyan: #00d2be;
+  --f1-yellow: #ffd700;
   --f1-green: var(--w-positive);
-  --f1-purple: #7c3aed;
+  --f1-purple: #c084fc;
   --f1-text-muted: var(--w-text-secondary);
 }
 
@@ -65,11 +66,17 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
-  background-color: var(--w-bg);
+  background-color: #0b0405;
+  background-image:
+    radial-gradient(ellipse 85% 55% at 12% 0%, rgba(196, 8, 12, 0.34) 0%, transparent 62%),
+    radial-gradient(ellipse 70% 48% at 88% 16%, rgba(145, 5, 10, 0.26) 0%, transparent 58%),
+    radial-gradient(ellipse 90% 60% at 50% 100%, rgba(165, 6, 12, 0.24) 0%, transparent 65%),
+    linear-gradient(160deg, #1b0508 0%, #0b0405 42%, #150407 74%, #090304 100%);
+  background-attachment: fixed;
   color: var(--w-text);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
@@ -86,20 +93,20 @@ body {
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--w-bg);
+  background: #0b0405;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d1cdc3;
+  background: #401318;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #aba69b;
+  background: #611a22;
 }
 
 /* Selection */
 ::selection {
-  background: rgba(225, 6, 0, 0.14);
-  color: #111216;
+  background: rgba(225, 6, 0, 0.35);
+  color: #ffffff;
 }
 
 /* Focus */
@@ -111,31 +118,34 @@ input:focus-visible {
   border-radius: 4px;
 }
 
-/* Editorial Cards & Panels */
+/* Crimson-Black Cards & Panels */
 .f1-glass-panel {
   background: var(--w-surface);
+  backdrop-filter: blur(16px);
   border: 1px solid var(--w-border);
-  box-shadow: 0 1px 2px rgba(17, 18, 22, 0.04);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
 }
 
 .f1-card-interactive {
   background: var(--w-surface);
+  backdrop-filter: blur(14px);
   border: 1px solid var(--w-border);
-  box-shadow: 0 1px 3px rgba(17, 18, 22, 0.04);
+  box-shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.7);
   transition: background 160ms ease, border-color 160ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 .f1-card-interactive:hover {
-  background: #ffffff;
+  background: rgba(34, 11, 15, 0.94);
   border-color: var(--w-border-strong);
-  box-shadow: 0 10px 28px -10px rgba(17, 18, 22, 0.12);
+  box-shadow: 0 16px 36px -14px rgba(225, 6, 0, 0.18);
 }
 
 .f1-panel,
 .f1-card {
   background-color: var(--w-surface);
+  backdrop-filter: blur(14px);
   border: 1px solid var(--w-border);
   border-radius: 0.75rem;
-  box-shadow: 0 1px 3px rgba(17, 18, 22, 0.04);
+  box-shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.65);
 }
 
 /* Keyframes */
@@ -197,7 +207,7 @@ input:focus-visible {
 .text-f1-red { color: var(--w-red); }
 .bg-f1-red { background-color: var(--w-red); }
 .border-f1-red { border-color: var(--w-red); }
-.bg-f1-card { background-color: var(--w-surface); }
+.bg-f1-card { background-color: var(--w-surface-solid); }
 .border-f1 { border-color: var(--w-border); }
 
 .tyre-dot {
@@ -260,24 +270,23 @@ input:focus-visible {
   animation: fadeIn 1.5s ease-in-out infinite alternate;
 }
 
-/* Editorial Subpage Theme (unified Light Editorial Paper) */
+/* Red & Black Subpage Theme */
 .theme-red {
-  --w-bg: #f6f4ef;
-  --w-surface: #ffffff;
-  --w-raised: #ece9e2;
-  --w-border: rgba(17, 18, 22, 0.10);
-  background-color: var(--w-bg);
+  --w-bg: #0b0405;
+  --w-surface: rgba(24, 9, 12, 0.88);
+  --w-raised: rgba(38, 13, 17, 0.90);
+  --w-border: rgba(235, 58, 58, 0.18);
   color: var(--w-text);
 }
 
-/* Studio pedestal subtle radial for driver cut-out PNGs on light backgrounds */
+/* Studio pedestal radial crimson-black stage behind driver PNG cutouts */
 .editorial-portrait-stage {
-  background: radial-gradient(circle at 50% 62%, rgba(17, 18, 22, 0.06) 0%, rgba(17, 18, 22, 0.02) 52%, transparent 72%);
+  background: radial-gradient(circle at 50% 60%, rgba(225, 6, 0, 0.22) 0%, rgba(26, 8, 11, 0.72) 56%, rgba(11, 4, 5, 0.92) 100%);
 }
 
 footer a {
   transition: color 160ms ease;
 }
 footer a:hover {
-  color: var(--w-red);
+  color: #ffffff;
 }

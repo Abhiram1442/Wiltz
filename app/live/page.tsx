@@ -30,23 +30,23 @@ export default function LivePage() {
     race.currentLap && race.totalLaps ? (race.currentLap / race.totalLaps) * 100 : 0;
 
   return (
-    <div className="min-h-screen bg-[var(--w-bg)] text-[var(--w-text)] pb-20">
+    <div className="min-h-screen text-[var(--w-text)] pb-20">
       {/* Demo Mode Notice */}
-      <div className="bg-amber-50 border-b border-amber-200">
+      <div className="bg-amber-500/15 border-b border-amber-500/30">
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-2.5 flex items-center justify-center gap-2.5">
-          <AlertTriangle size={15} className="text-amber-600 shrink-0" />
-          <span className="text-xs font-mono text-amber-900">
+          <AlertTriangle size={15} className="text-amber-400 shrink-0" />
+          <span className="text-xs font-mono text-amber-200">
             <strong>SIMULATED RACE CONTROL</strong> &mdash; Demonstration timing feed. Not connected to live FIA telemetry.
           </span>
         </div>
       </div>
 
       {/* Sticky Race Progress Strip */}
-      <div className="sticky top-[59px] z-40 bg-white/95 backdrop-blur-xl border-b border-[var(--w-border)] shadow-xs">
+      <div className="sticky top-[59px] z-40 bg-[#120508]/95 backdrop-blur-xl border-b border-[var(--w-border)]">
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-2.5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="inline-flex rounded-full h-2 w-2 bg-[var(--w-red)]" />
-            <span className="font-display text-base font-bold uppercase tracking-tight text-[var(--w-text)]">
+            <span className="font-display text-base font-bold uppercase tracking-tight text-white">
               {race.name}
             </span>
             <span className="text-xs text-[var(--w-text-secondary)] font-mono">
@@ -54,20 +54,20 @@ export default function LivePage() {
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <div className="w-28 sm:w-36 h-1.5 rounded-full bg-[var(--w-raised)] overflow-hidden">
+            <div className="w-28 sm:w-36 h-1.5 rounded-full bg-white/10 overflow-hidden">
               <div
                 className="h-full rounded-full bg-[var(--w-red)] transition-all duration-500"
                 style={{ width: `${lapProgress}%` }}
               />
             </div>
-            <span className="text-xs font-mono text-[var(--w-text)] font-bold">
+            <span className="text-xs font-mono text-white font-bold">
               {data.positions[0] ? DRIVERS_2026[data.positions[0].driverId]?.abbreviation : ''} P1
             </span>
           </div>
         </div>
       </div>
 
-      {/* Photographic Broadcast Race Header */}
+      {/* Race Header */}
       <RaceHeader
         raceName={race.name}
         circuitName={circuit.name}
@@ -99,7 +99,7 @@ export default function LivePage() {
 
         {/* Selected Driver Focus Card */}
         {selectedDriver && (
-          <div className="bg-white border border-[var(--w-border-strong)] rounded-2xl p-4 sm:p-5 flex items-center justify-between shadow-sm">
+          <div className="bg-[var(--w-surface)] border border-[var(--w-border-strong)] rounded-2xl p-4 sm:p-5 flex items-center justify-between">
             <div className="flex items-center gap-4">
               <div
                 className="w-12 h-12 rounded-xl flex items-center justify-center font-bold text-xl font-mono text-white shadow-sm"
@@ -109,10 +109,10 @@ export default function LivePage() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="font-display text-2xl font-bold uppercase text-[var(--w-text)]">
+                  <h3 className="font-display text-2xl font-bold uppercase text-white">
                     {selectedDriver.name}
                   </h3>
-                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[var(--w-bg)] border border-[var(--w-border)] text-[var(--w-text-secondary)]">
+                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[var(--w-raised)] border border-[var(--w-border)] text-[var(--w-text-secondary)]">
                     {selectedDriver.abbreviation}
                   </span>
                 </div>
@@ -123,7 +123,7 @@ export default function LivePage() {
             </div>
             <button
               onClick={() => setSelectedDriver(null)}
-              className="px-3.5 py-2 text-xs bg-[var(--w-bg)] hover:bg-[var(--w-raised)] text-[var(--w-text)] border border-[var(--w-border)] rounded-lg transition font-mono font-semibold"
+              className="px-3.5 py-2 text-xs bg-[var(--w-raised)] hover:bg-white/10 text-white border border-[var(--w-border)] rounded-lg transition font-mono font-semibold"
             >
               Clear Focus
             </button>
@@ -159,8 +159,8 @@ export default function LivePage() {
         </div>
 
         {/* Circuit Dossier Strip */}
-        <section className="relative rounded-2xl overflow-hidden bg-white border border-[var(--w-border)] shadow-sm">
-          <div className="absolute inset-0 z-0 opacity-10 pointer-events-none">
+        <section className="relative rounded-2xl overflow-hidden bg-[var(--w-surface)] border border-[var(--w-border)]">
+          <div className="absolute inset-0 z-0 opacity-15 pointer-events-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={CIRCUIT_TRACK_IMAGES[circuit.id] || CIRCUIT_TRACK_IMAGES['albert_park'] || ''}
@@ -174,20 +174,20 @@ export default function LivePage() {
               Venue Profile &mdash; {circuit.name}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="bg-[var(--w-bg)] rounded-xl p-4 border border-[var(--w-border)]">
+              <div className="bg-[var(--w-raised)] rounded-xl p-4 border border-[var(--w-border)]">
                 <div className="text-[11px] font-mono uppercase text-[var(--w-text-muted)] mb-1">Total laps</div>
-                <div className="text-2xl font-bold font-mono text-[var(--w-text)]">{circuit.laps}</div>
+                <div className="text-2xl font-bold font-mono text-white">{circuit.laps}</div>
               </div>
-              <div className="bg-[var(--w-bg)] rounded-xl p-4 border border-[var(--w-border)]">
+              <div className="bg-[var(--w-raised)] rounded-xl p-4 border border-[var(--w-border)]">
                 <div className="text-[11px] font-mono uppercase text-[var(--w-text-muted)] mb-1">Lap record</div>
-                <div className="text-2xl font-bold font-mono text-[var(--w-red)]">{circuit.lapRecord ?? 'N/A'}</div>
+                <div className="text-2xl font-bold font-mono text-[#ff3b35]">{circuit.lapRecord ?? 'N/A'}</div>
                 <div className="text-xs text-[var(--w-text-secondary)] mt-0.5">
                   {circuit.lapRecordHolder} ({circuit.lapRecordYear})
                 </div>
               </div>
-              <div className="bg-[var(--w-bg)] rounded-xl p-4 border border-[var(--w-border)]">
+              <div className="bg-[var(--w-raised)] rounded-xl p-4 border border-[var(--w-border)]">
                 <div className="text-[11px] font-mono uppercase text-[var(--w-text-muted)] mb-1">Circuit length</div>
-                <div className="text-2xl font-bold font-mono text-[var(--w-text)]">{circuit.trackLength} km</div>
+                <div className="text-2xl font-bold font-mono text-white">{circuit.trackLength} km</div>
               </div>
             </div>
           </div>

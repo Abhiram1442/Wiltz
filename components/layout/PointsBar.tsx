@@ -11,7 +11,7 @@ export function PointsBar({ points, maxPoints, color = '#e10600', height = 'h-1.
   const pct = maxPoints > 0 ? Math.min((points / maxPoints) * 100, 100) : 0;
 
   return (
-    <div className={`w-full ${height} rounded-full bg-[var(--w-raised)] overflow-hidden`}>
+    <div className={`w-full ${height} rounded-full bg-white/[0.08] overflow-hidden`}>
       <div
         className={`${height} rounded-full`}
         style={{

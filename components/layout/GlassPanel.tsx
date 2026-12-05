@@ -7,7 +7,7 @@ interface GlassPanelProps {
 
 export function GlassPanel({ children, className = '' }: GlassPanelProps) {
   return (
-    <div className={`bg-white border border-[var(--w-border)] rounded-2xl shadow-[0_8px_24px_-12px_rgba(17,18,22,0.10)] ${className}`}>
+    <div className={`bg-[var(--w-surface)] backdrop-blur-xl border border-[var(--w-border)] rounded-2xl shadow-[0_14px_34px_-14px_rgba(0,0,0,0.75)] ${className}`}>
       {children}
     </div>
   );

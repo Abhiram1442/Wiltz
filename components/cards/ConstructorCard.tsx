@@ -20,7 +20,7 @@ export function ConstructorCard({ team, rank, points, wins, podiums, drivers, is
   return (
     <Link
       href={`/teams/${team.id}`}
-      className="group relative rounded-2xl bg-white border border-[var(--w-border)] flex flex-col justify-between overflow-hidden transition-all duration-150 shadow-sm hover:shadow-md hover:border-[var(--w-border-strong)]"
+      className="group relative rounded-2xl bg-[var(--w-surface)] border border-[var(--w-border)] flex flex-col justify-between overflow-hidden transition-all duration-150 hover:bg-[var(--w-raised)] hover:border-[var(--w-border-strong)]"
     >
       <div className="h-[3px] w-full" style={{ backgroundColor: teamColor }} />
 
@@ -28,7 +28,7 @@ export function ConstructorCard({ team, rank, points, wins, podiums, drivers, is
         {/* Header: Position + Points */}
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--w-bg)] border border-[var(--w-border)] font-bold font-mono text-sm text-[var(--w-text)]">
+            <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#0b0405] border border-[var(--w-border)] font-bold font-mono text-sm text-white">
               P{rank}
             </span>
             <span className="text-xs font-mono text-[var(--w-text-muted)]">
@@ -37,7 +37,7 @@ export function ConstructorCard({ team, rank, points, wins, podiums, drivers, is
           </div>
 
           <div className="text-right">
-            <div className="text-xl font-bold font-mono tabular-nums text-[var(--w-text)]">
+            <div className="text-xl font-bold font-mono tabular-nums" style={{ color: teamColor }}>
               {points}
             </div>
             <div className="text-[10px] font-mono uppercase text-[var(--w-text-muted)]">pts</div>
@@ -45,11 +45,11 @@ export function ConstructorCard({ team, rank, points, wins, podiums, drivers, is
         </div>
 
         {/* Car showcase */}
-        <div className={`relative my-2 rounded-xl overflow-hidden border border-[var(--w-border)] bg-[var(--w-bg)] ${isTopThree ? 'h-32' : 'h-28'}`}>
+        <div className={`relative my-2 rounded-xl overflow-hidden border border-[var(--w-border)] bg-[#0e0406] ${isTopThree ? 'h-32' : 'h-28'}`}>
           <div
-            className="absolute inset-0 opacity-20"
+            className="absolute inset-0 opacity-25"
             style={{
-              background: `linear-gradient(135deg, ${teamColor}25 0%, transparent 65%)`,
+              background: `linear-gradient(135deg, ${teamColor}35 0%, transparent 65%)`,
             }}
           />
 
@@ -59,7 +59,7 @@ export function ConstructorCard({ team, rank, points, wins, podiums, drivers, is
               <img
                 src={team.carImageUrl}
                 alt={`${team.shortName} 2026 car`}
-                className="w-52 h-auto object-contain drop-shadow-[0_6px_12px_rgba(17,18,22,0.16)] group-hover:scale-105 transition-transform duration-300"
+                className="w-52 h-auto object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.6)] group-hover:scale-105 transition-transform duration-300"
                 loading="lazy"
                 draggable={false}
               />
@@ -89,7 +89,7 @@ export function ConstructorCard({ team, rank, points, wins, podiums, drivers, is
 
         {/* Team name */}
         <div className="mt-3">
-          <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-[var(--w-text)] leading-tight group-hover:text-[var(--w-red)] transition-colors">
+          <h3 className="font-display text-2xl font-extrabold uppercase tracking-tight text-white leading-tight group-hover:text-[#ff3b35] transition-colors">
             {team.shortName}
           </h3>
           <p className="text-xs text-[var(--w-text-secondary)] mt-0.5 truncate">{team.name}</p>
@@ -99,15 +99,15 @@ export function ConstructorCard({ team, rank, points, wins, podiums, drivers, is
         <div className="flex items-center gap-4 mt-3 text-xs">
           <div className="flex items-center gap-1.5">
             <span className="text-[var(--w-text-muted)] font-mono">W</span>
-            <span className="font-mono font-bold text-[var(--w-text)]">{wins}</span>
+            <span className="font-mono font-bold text-white">{wins}</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="text-[var(--w-text-muted)] font-mono">POD</span>
-            <span className="font-mono font-bold text-[var(--w-text)]">{podiums}</span>
+            <span className="font-mono font-bold text-white">{podiums}</span>
           </div>
           {team.championships !== undefined && team.championships > 0 && (
             <div className="flex items-center gap-1 text-[var(--w-text-secondary)] font-mono font-bold ml-auto">
-              <Trophy size={12} className="text-amber-500" />
+              <Trophy size={12} className="text-amber-400" />
               <span>{team.championships}</span>
             </div>
           )}
@@ -123,14 +123,14 @@ export function ConstructorCard({ team, rank, points, wins, podiums, drivers, is
             {drivers.map((driver) => (
               <div
                 key={driver.id}
-                className="flex items-center gap-2 p-2 rounded-lg bg-[var(--w-bg)] border border-[var(--w-border)]"
+                className="flex items-center gap-2 p-2 rounded-lg bg-[#0b0405]/70 border border-[var(--w-border)]"
               >
                 {driver.imageUrl ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
                     src={driver.imageUrl}
                     alt={driver.name}
-                    className="w-7 h-7 rounded-full object-cover object-top bg-white border border-[var(--w-border)]"
+                    className="w-7 h-7 rounded-full object-cover object-top bg-[#140507] border border-[var(--w-border)]"
                     loading="lazy"
                   />
                 ) : (
@@ -139,7 +139,7 @@ export function ConstructorCard({ team, rank, points, wins, podiums, drivers, is
                   </div>
                 )}
                 <div className="min-w-0">
-                  <div className="text-xs font-semibold text-[var(--w-text)] truncate">
+                  <div className="text-xs font-semibold text-white truncate">
                     {driver.name.split(' ').pop()}
                   </div>
                   <div className="text-[10px] font-mono text-[var(--w-text-muted)]">
@@ -153,7 +153,7 @@ export function ConstructorCard({ team, rank, points, wins, podiums, drivers, is
       </div>
 
       {/* Footer */}
-      <div className="px-5 py-2.5 bg-[var(--w-bg)]/60 border-t border-[var(--w-border)] flex items-center justify-between text-xs font-mono font-semibold text-[var(--w-text-secondary)] group-hover:text-[var(--w-red)] transition-colors">
+      <div className="px-5 py-2.5 bg-[#120507] border-t border-[var(--w-border)] flex items-center justify-between text-xs font-mono font-semibold text-[var(--w-text-secondary)] group-hover:text-[#ff3b35] transition-colors">
         <span>Constructor dossier</span>
         <ChevronRight size={14} />
       </div>

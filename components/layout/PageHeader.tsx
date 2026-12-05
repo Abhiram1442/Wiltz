@@ -12,10 +12,10 @@ interface PageHeaderProps {
 
 export function PageHeader({ label, title, description, icon: Icon, accentColor = '#e10600', children }: PageHeaderProps) {
   return (
-    <div className="relative border-b border-[var(--w-border)] py-10 md:py-12 overflow-hidden bg-white">
+    <div className="relative border-b border-[var(--w-border)] py-10 md:py-12 overflow-hidden bg-gradient-to-b from-[#23070b]/90 via-[#130507]/85 to-transparent">
       <div
-        className="absolute top-0 right-0 w-96 h-48 rounded-full blur-3xl pointer-events-none opacity-40"
-        style={{ backgroundColor: `${accentColor}12` }}
+        className="absolute -top-10 right-1/4 w-[28rem] h-56 rounded-full blur-3xl pointer-events-none opacity-45"
+        style={{ backgroundColor: `${accentColor}26` }}
       />
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10">
@@ -30,7 +30,7 @@ export function PageHeader({ label, title, description, icon: Icon, accentColor 
           </span>
         </div>
 
-        <h1 className="font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tight text-[var(--w-text)] leading-[0.96]">
+        <h1 className="font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tight text-white leading-[0.96]">
           {title}
         </h1>
 

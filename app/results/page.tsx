@@ -13,7 +13,7 @@ export default function ResultsPage() {
   const completed = CALENDAR_2026.filter((r) => r.status === 'COMPLETED').reverse();
 
   return (
-    <div className="min-h-screen bg-[var(--w-bg)] text-[var(--w-text)] pb-20">
+    <div className="min-h-screen text-[var(--w-text)] pb-20">
       <PageHeader
         label="2026 Season Archive"
         title="2026 Race Results"
@@ -22,7 +22,7 @@ export default function ResultsPage() {
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-10">
         <div className="flex items-center gap-2 text-xs font-mono font-bold text-[var(--w-text-secondary)] mb-8">
-          <Trophy size={14} className="text-amber-500" />
+          <Trophy size={14} className="text-amber-400" />
           <span>{completed.length} Races Completed</span>
         </div>
 
@@ -40,7 +40,7 @@ export default function ResultsPage() {
               <Link
                 key={race.id}
                 href={`/races/${race.id}`}
-                className="group relative block rounded-2xl overflow-hidden border border-[var(--w-border-strong)] bg-[#111216] transition-all duration-300 shadow-sm hover:shadow-xl"
+                className="group relative block rounded-2xl overflow-hidden border border-[var(--w-border)] bg-[#140507] transition-all duration-300 hover:border-[var(--w-border-strong)]"
               >
                 {circuitImage && (
                   <div
@@ -49,7 +49,7 @@ export default function ResultsPage() {
                   />
                 )}
 
-                <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/75 to-black/55" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0e0305]/95 via-black/80 to-black/60" />
 
                 <div
                   className="absolute top-0 left-0 right-0 h-[3px]"
@@ -60,13 +60,13 @@ export default function ResultsPage() {
                   <div className="flex-1 p-5 sm:p-6 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center gap-3 mb-3">
-                        <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-white/15 backdrop-blur-sm border border-white/15">
+                        <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-white/10 backdrop-blur-sm border border-white/15">
                           <div className="text-center leading-none">
                             <div className="text-[8px] font-mono text-white/70">RND</div>
                             <div className="font-mono font-bold text-base text-white">{race.round}</div>
                           </div>
                         </div>
-                        <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30">
+                        <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35">
                           <Flag size={9} className="text-emerald-300" />
                           <span className="text-[10px] font-bold text-emerald-300 font-mono">FINAL</span>
                         </div>
@@ -74,7 +74,7 @@ export default function ResultsPage() {
 
                       <div className="flex items-center gap-2 mb-1">
                         <span className="text-2xl">{race.flagEmoji}</span>
-                        <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-white leading-none group-hover:text-red-300 transition-colors line-clamp-1">
+                        <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-white leading-none group-hover:text-[#ff3b35] transition-colors line-clamp-1">
                           {race.name}
                         </h3>
                       </div>
@@ -100,7 +100,7 @@ export default function ResultsPage() {
                           <span className="text-[10px] font-bold text-amber-300 font-mono uppercase">Winner</span>
                         </div>
                         <div className="font-bold text-base text-white leading-tight">{winnerEntry.name}</div>
-                        <div className="text-xs font-semibold text-white/80 mt-0.5">
+                        <div className="text-xs font-semibold mt-0.5" style={{ color: teamColor }}>
                           {winnerTeam?.shortName} &middot; #{winnerEntry.number}
                         </div>
                       </div>

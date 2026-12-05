@@ -30,21 +30,21 @@ export function DriverDetailPanel({ driver, position, fastestLap, onClose }: Dri
       >
         <button
           onClick={onClose}
-          className="absolute top-3 right-3 text-[var(--w-text-muted)] hover:text-[var(--w-text)] transition-colors p-1"
+          className="absolute top-3 right-3 text-[var(--w-text-muted)] hover:text-white transition-colors p-1"
           aria-label="Close driver panel"
         >
           <X size={16} />
         </button>
         <div className="flex items-start gap-3">
-          <div className="text-3xl font-bold text-[var(--w-text-muted)]/40 leading-none font-mono">
+          <div className="text-3xl font-bold text-white/25 leading-none font-mono">
             {driver.number}
           </div>
           <div>
             <div className="text-xs text-[var(--w-text-secondary)] mb-0.5">
               {driver.flagEmoji} {driver.nationality}
             </div>
-            <h2 className="text-lg font-bold text-[var(--w-text)] leading-tight">{driver.name}</h2>
-            <p className="text-xs font-semibold text-[var(--w-text-secondary)]">{team?.name}</p>
+            <h2 className="text-lg font-bold text-white leading-tight">{driver.name}</h2>
+            <p className="text-xs font-semibold" style={{ color: team?.color }}>{team?.name}</p>
           </div>
         </div>
       </div>
@@ -54,7 +54,7 @@ export function DriverDetailPanel({ driver, position, fastestLap, onClose }: Dri
         <div className="grid grid-cols-3 gap-2.5">
           <StatBox label="POSITION" value={`P${position.position}`} accent />
           <StatBox label="START" value={`P${position.previousPosition}`} />
-          <div className="bg-[var(--w-bg)] border border-[var(--w-border)] rounded-lg p-2 text-center">
+          <div className="bg-[var(--w-raised)] border border-[var(--w-border)] rounded-lg p-2 text-center">
             <div className={`text-xl font-bold font-mono ${posChange.color}`} aria-label={`Position change ${posChange.label}`}>
               {posChange.symbol}
               {posChange.gained !== 0 ? ` ${Math.abs(posChange.gained)}` : ''}
@@ -63,10 +63,10 @@ export function DriverDetailPanel({ driver, position, fastestLap, onClose }: Dri
           </div>
         </div>
 
-        <div className="bg-[var(--w-bg)] border border-[var(--w-border)] rounded-lg p-3 space-y-1.5">
+        <div className="bg-[var(--w-raised)] border border-[var(--w-border)] rounded-lg p-3 space-y-1.5">
           <div className="flex justify-between items-center">
             <span className="text-[10px] font-mono font-bold text-[var(--w-text-muted)]">GAP TO LEADER</span>
-            <span className="font-mono text-sm font-bold text-[var(--w-text)]">{position.gapToLeader}</span>
+            <span className="font-mono text-sm font-bold text-white">{position.gapToLeader}</span>
           </div>
           <div className="flex justify-between items-center">
             <span className="text-[10px] font-mono font-bold text-[var(--w-text-muted)]">GAP AHEAD</span>
@@ -75,39 +75,39 @@ export function DriverDetailPanel({ driver, position, fastestLap, onClose }: Dri
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
-          <div className="bg-[var(--w-bg)] border border-[var(--w-border)] rounded-lg p-3">
+          <div className="bg-[var(--w-raised)] border border-[var(--w-border)] rounded-lg p-3">
             <div className="text-[10px] font-mono font-bold text-[var(--w-text-muted)] mb-2">CURRENT TYRE</div>
             <div className="flex items-center gap-2">
               <TyreBadge compound={position.tyre} size="lg" />
               <div>
-                <div className="text-xs font-bold text-[var(--w-text)]">{position.tyre}</div>
+                <div className="text-xs font-bold text-white">{position.tyre}</div>
                 <div className="text-[11px] text-[var(--w-text-secondary)]">{position.tyreAge} laps</div>
               </div>
             </div>
           </div>
-          <div className="bg-[var(--w-bg)] border border-[var(--w-border)] rounded-lg p-3">
+          <div className="bg-[var(--w-raised)] border border-[var(--w-border)] rounded-lg p-3">
             <div className="text-[10px] font-mono font-bold text-[var(--w-text-muted)] mb-1">STATUS</div>
             <div className={`text-sm font-bold ${statusColor}`}>{position.status}</div>
             <div className="text-[10px] font-mono font-bold text-[var(--w-text-muted)] mt-2 mb-0.5">PIT STOPS</div>
-            <div className="text-sm font-bold font-mono text-[var(--w-text)]">{position.pitStops}</div>
+            <div className="text-sm font-bold font-mono text-white">{position.pitStops}</div>
           </div>
         </div>
 
-        <div className="bg-[var(--w-bg)] border border-[var(--w-border)] rounded-lg p-3 space-y-2">
+        <div className="bg-[var(--w-raised)] border border-[var(--w-border)] rounded-lg p-3 space-y-2">
           <div className="text-[10px] font-mono font-bold text-[var(--w-text-muted)]">LAP TIMES</div>
           <div className="flex justify-between">
             <span className="text-xs text-[var(--w-text-secondary)]">Current</span>
-            <span className="font-mono text-xs font-semibold text-[var(--w-text)]">{position.currentLapTime ?? '—'}</span>
+            <span className="font-mono text-xs font-semibold text-white">{position.currentLapTime ?? '—'}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-xs text-[var(--w-text-secondary)]">Best</span>
-            <span className="font-mono text-xs font-semibold text-[var(--w-text)]">{position.bestLapTime ?? '—'}</span>
+            <span className="font-mono text-xs font-semibold text-white">{position.bestLapTime ?? '—'}</span>
           </div>
           {position.driverId === fastestLap?.driverId && (
             <div className="flex items-center gap-1.5 pt-1 border-t border-[var(--w-border)]">
-              <Zap size={12} className="text-purple-700" />
-              <span className="text-xs text-purple-700 font-semibold">Fastest lap holder</span>
-              <span className="font-mono text-xs text-purple-700 ml-auto">{fastestLap.time}</span>
+              <Zap size={12} className="text-purple-400" />
+              <span className="text-xs text-purple-300 font-semibold">Fastest lap holder</span>
+              <span className="font-mono text-xs text-purple-300 ml-auto">{fastestLap.time}</span>
             </div>
           )}
         </div>
@@ -146,8 +146,8 @@ export function DriverDetailPanel({ driver, position, fastestLap, onClose }: Dri
 
 function StatBox({ label, value, accent = false }: { label: string; value: string; accent?: boolean }) {
   return (
-    <div className="bg-[var(--w-bg)] border border-[var(--w-border)] rounded-lg p-2 text-center">
-      <div className={`text-xl font-bold font-mono ${accent ? 'text-[var(--w-red)]' : 'text-[var(--w-text)]'}`}>{value}</div>
+    <div className="bg-[var(--w-raised)] border border-[var(--w-border)] rounded-lg p-2 text-center">
+      <div className={`text-xl font-bold font-mono ${accent ? 'text-[var(--w-red)]' : 'text-white'}`}>{value}</div>
       <div className="text-[10px] font-mono text-[var(--w-text-muted)] mt-1">{label}</div>
     </div>
   );
@@ -155,8 +155,8 @@ function StatBox({ label, value, accent = false }: { label: string; value: strin
 
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="bg-[var(--w-bg)] border border-[var(--w-border)] rounded-lg px-2 py-1.5 text-center">
-      <div className="text-sm font-bold font-mono text-[var(--w-text)]">{value}</div>
+    <div className="bg-[var(--w-raised)] border border-[var(--w-border)] rounded-lg px-2 py-1.5 text-center">
+      <div className="text-sm font-bold font-mono text-white">{value}</div>
       <div className="text-[9px] font-mono text-[var(--w-text-muted)] mt-0.5">{label}</div>
     </div>
   );

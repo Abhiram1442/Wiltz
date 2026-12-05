@@ -108,14 +108,14 @@ export function Navigation() {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 transition-shadow duration-150 ${
+        className={`sticky top-0 z-50 transition-all duration-150 ${
           scrolled
-            ? 'bg-white/95 backdrop-blur-xl shadow-[0_6px_24px_-12px_rgba(17,18,22,0.16)]'
-            : 'bg-white/90 backdrop-blur-md'
+            ? 'bg-[#0f0406]/95 backdrop-blur-xl shadow-[0_8px_28px_-10px_rgba(0,0,0,0.85)]'
+            : 'bg-[#120507]/85 backdrop-blur-md'
         } border-b border-[var(--w-border)]`}
       >
-        {/* Top FIA Racing Red Editorial Rule */}
-        <div className="h-[3px] w-full bg-[var(--w-red)]" />
+        {/* Top Crimson-Black Gradient Accent Bar */}
+        <div className="h-[3px] w-full bg-gradient-to-r from-[#e10600] via-[#a30508] to-[#1a0507]" />
 
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="flex items-center justify-between h-14 gap-3">
@@ -127,10 +127,10 @@ export function Navigation() {
                 alt="WILTZ"
                 width={32}
                 height={32}
-                className="rounded-lg bg-[#111216] p-0.5 border border-[var(--w-border)]"
+                className="rounded-lg bg-[#1d070a] p-0.5 border border-[var(--w-border)]"
               />
               <div className="flex items-baseline gap-2">
-                <span className="font-display text-2xl font-extrabold uppercase tracking-tight text-[var(--w-text)] leading-none">
+                <span className="font-display text-2xl font-extrabold uppercase tracking-tight text-white leading-none">
                   WILTZ
                 </span>
                 <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[var(--w-text-muted)] hidden sm:inline border-l border-[var(--w-border)] pl-2">
@@ -150,10 +150,10 @@ export function Navigation() {
                     className={`
                       relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[13px] font-medium transition-colors duration-150
                       ${active
-                        ? 'text-[var(--w-text)] font-semibold'
-                        : 'text-[var(--w-text-secondary)] hover:text-[var(--w-text)] hover:bg-[var(--w-raised)]/60'
+                        ? 'text-white font-semibold bg-white/[0.06]'
+                        : 'text-[var(--w-text-secondary)] hover:text-white hover:bg-white/[0.04]'
                       }
-                      ${isLive && !active ? 'text-[var(--w-red)]' : ''}
+                      ${isLive && !active ? 'text-[#ff3b35]' : ''}
                     `}
                   >
                     {isLive && (
@@ -175,7 +175,7 @@ export function Navigation() {
               {nextRace && (
                 <Link
                   href="/live"
-                  className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#111216] text-white hover:bg-[#1f222a] transition-colors text-[11px] font-mono"
+                  className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#2e070b] to-[#160507] text-white border border-[var(--w-border-strong)] hover:border-[var(--w-red)] transition-colors text-[11px] font-mono"
                   title="Open Live Race Control"
                 >
                   <span className="relative flex h-2 w-2">
@@ -191,12 +191,12 @@ export function Navigation() {
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[var(--w-bg)] hover:bg-[var(--w-raised)] border border-[var(--w-border)] text-xs text-[var(--w-text-secondary)] hover:text-[var(--w-text)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#1c080b] hover:bg-[#2a0c11] border border-[var(--w-border)] text-xs text-[var(--w-text-secondary)] hover:text-white transition-colors cursor-pointer"
                 aria-label="Quick search"
               >
                 <Search size={14} />
                 <span className="hidden sm:inline text-[12px]">Jump to...</span>
-                <kbd className="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-white border border-[var(--w-border)] rounded text-[var(--w-text-muted)]">
+                <kbd className="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-[#0b0405] border border-[var(--w-border)] rounded text-[var(--w-text-muted)]">
                   ⌘K
                 </kbd>
               </button>
@@ -204,7 +204,7 @@ export function Navigation() {
               {/* Mobile toggle */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="xl:hidden p-2 text-[var(--w-text-secondary)] hover:text-[var(--w-text)] hover:bg-[var(--w-raised)] rounded-lg transition-colors duration-150"
+                className="xl:hidden p-2 text-[var(--w-text-secondary)] hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors duration-150"
                 aria-label="Toggle mobile menu"
               >
                 {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -215,7 +215,7 @@ export function Navigation() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="xl:hidden bg-white border-t border-[var(--w-border)] px-4 py-4 animate-slide-down shadow-lg">
+          <div className="xl:hidden bg-[#120507] border-t border-[var(--w-border)] px-4 py-4 animate-slide-down shadow-2xl">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {NAV_LINKS.map(({ href, label, isLive, icon: Icon }) => {
                 const active = isActive(href);
@@ -226,12 +226,12 @@ export function Navigation() {
                     className={`
                       relative flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium border transition-colors duration-150
                       ${active
-                        ? 'bg-[var(--w-text)] text-white border-[var(--w-text)]'
-                        : 'bg-[var(--w-bg)] text-[var(--w-text-secondary)] border-[var(--w-border)] hover:text-[var(--w-text)]'
+                        ? 'bg-[var(--w-red)] text-white border-[var(--w-red)]'
+                        : 'bg-[#1c080b] text-[var(--w-text-secondary)] border-[var(--w-border)] hover:text-white'
                       }
                     `}
                   >
-                    <Icon size={15} className={isLive && !active ? 'text-[var(--w-red)]' : ''} />
+                    <Icon size={15} className={isLive && !active ? 'text-[#ff3b35]' : ''} />
                     <span>{label}</span>
                   </Link>
                 );
@@ -244,26 +244,26 @@ export function Navigation() {
       {/* Quick-Jump Spotlight Search Modal */}
       {searchOpen && (
         <div
-          className="fixed inset-0 z-[100] bg-black/40 backdrop-blur-sm flex items-start justify-center pt-16 sm:pt-24 px-4 animate-fade-in"
+          className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-md flex items-start justify-center pt-16 sm:pt-24 px-4 animate-fade-in"
           onClick={() => setSearchOpen(false)}
         >
           <div
-            className="w-full max-w-xl bg-white border border-[var(--w-border-strong)] rounded-2xl shadow-2xl overflow-hidden"
+            className="w-full max-w-xl bg-[#16080b] border border-[var(--w-border-strong)] rounded-2xl shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--w-border)]">
-              <Search size={16} className="text-[var(--w-text-muted)] shrink-0" />
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--w-border)] bg-[#0f0406]">
+              <Search size={16} className="text-[var(--w-red)] shrink-0" />
               <input
                 type="text"
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search drivers, teams, circuits, or Grand Prix..."
-                className="flex-1 bg-transparent text-sm text-[var(--w-text)] placeholder:text-[var(--w-text-muted)] focus:outline-none"
+                className="flex-1 bg-transparent text-sm text-white placeholder:text-[var(--w-text-muted)] focus:outline-none"
               />
               <button
                 onClick={() => setSearchOpen(false)}
-                className="px-2 py-1 text-[11px] font-mono text-[var(--w-text-muted)] bg-[var(--w-bg)] border border-[var(--w-border)] rounded hover:text-[var(--w-text)]"
+                className="px-2 py-1 text-[11px] font-mono text-[var(--w-text-muted)] bg-[#1f0a0e] border border-[var(--w-border)] rounded hover:text-white"
               >
                 ESC
               </button>
@@ -280,11 +280,11 @@ export function Navigation() {
                       <button
                         key={d.id}
                         onClick={() => navigateTo(`/drivers/${d.id}`)}
-                        className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-[var(--w-bg)] text-left transition-colors"
+                        className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-white/[0.06] text-left transition-colors"
                       >
                         <div className="flex items-center gap-2.5">
                           <span>{d.flagEmoji}</span>
-                          <span className="text-sm font-medium text-[var(--w-text)]">{d.name}</span>
+                          <span className="text-sm font-medium text-white">{d.name}</span>
                           <span className="text-xs font-mono text-[var(--w-text-muted)]">#{d.number}</span>
                         </div>
                         <span className="text-xs text-[var(--w-text-secondary)] flex items-center gap-1">
@@ -306,11 +306,11 @@ export function Navigation() {
                       <button
                         key={t.id}
                         onClick={() => navigateTo(`/teams/${t.id}`)}
-                        className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-[var(--w-bg)] text-left transition-colors"
+                        className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-white/[0.06] text-left transition-colors"
                       >
                         <div className="flex items-center gap-2.5">
                           <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: t.color }} />
-                          <span className="text-sm font-medium text-[var(--w-text)]">{t.name}</span>
+                          <span className="text-sm font-medium text-white">{t.name}</span>
                         </div>
                         <span className="text-xs font-mono text-[var(--w-text-muted)] flex items-center gap-1">
                           {t.chassis} <ArrowRight size={12} />
@@ -331,11 +331,11 @@ export function Navigation() {
                       <button
                         key={c.id}
                         onClick={() => navigateTo(`/circuits/${c.id}`)}
-                        className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-[var(--w-bg)] text-left transition-colors"
+                        className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-white/[0.06] text-left transition-colors"
                       >
                         <div className="flex items-center gap-2.5">
                           <span>{c.flagEmoji}</span>
-                          <span className="text-sm font-medium text-[var(--w-text)]">{c.name}</span>
+                          <span className="text-sm font-medium text-white">{c.name}</span>
                         </div>
                         <span className="text-xs text-[var(--w-text-muted)] flex items-center gap-1">
                           {c.city} <ArrowRight size={12} />
@@ -356,11 +356,11 @@ export function Navigation() {
                       <button
                         key={r.id}
                         onClick={() => navigateTo(`/races/${r.id}`)}
-                        className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-[var(--w-bg)] text-left transition-colors"
+                        className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg hover:bg-white/[0.06] text-left transition-colors"
                       >
                         <div className="flex items-center gap-2.5">
                           <span>{r.flagEmoji}</span>
-                          <span className="text-sm font-medium text-[var(--w-text)]">{r.name}</span>
+                          <span className="text-sm font-medium text-white">{r.name}</span>
                         </div>
                         <span className="text-xs font-mono text-[var(--w-text-muted)] flex items-center gap-1">
                           R{r.round} <ArrowRight size={12} />

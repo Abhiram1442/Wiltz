@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { LEGENDS, getLegend } from '@/lib/legends-data';
 import Link from 'next/link';
-import { ArrowLeft, Trophy, Award, Flag, Quote, Star, Zap, Users, BookOpen } from 'lucide-react';
+import { ArrowLeft, Trophy, Quote, Star, Zap, Users, BookOpen } from 'lucide-react';
 
 interface LegendPageProps {
   params: Promise<{ legendId: string }>;
@@ -17,20 +17,12 @@ export async function generateMetadata({ params }: LegendPageProps) {
   return { title: legend ? `${legend.name} — WILTZ F1 Legends` : 'Legend — WILTZ F1' };
 }
 
-function getInkAccent(hex: string): string {
-  const normalized = hex.toLowerCase();
-  if (normalized === '#eef0f5' || normalized === '#ffffff' || normalized === '#ffd700') {
-    return '#b58500';
-  }
-  return hex;
-}
-
 export default async function LegendProfilePage({ params }: LegendPageProps) {
   const { legendId } = await params;
   const legend = getLegend(legendId);
   if (!legend) notFound();
 
-  const accent = getInkAccent(legend.color);
+  const accent = legend.color;
 
   const lifespan = legend.dateOfDeath
     ? `${legend.dateOfBirth} — ${legend.dateOfDeath}`
@@ -44,10 +36,10 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
     .join('');
 
   return (
-    <div className="min-h-screen bg-[var(--w-bg)] text-[var(--w-text)] pb-20">
+    <div className="min-h-screen text-[var(--w-text)] pb-20">
       {/* Back link */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 pt-6">
-        <Link href="/history" className="inline-flex items-center gap-1.5 text-sm font-mono text-[var(--w-text-secondary)] hover:text-[var(--w-red)] transition-colors">
+        <Link href="/history" className="inline-flex items-center gap-1.5 text-sm font-mono text-[var(--w-text-secondary)] hover:text-[#ff3b35] transition-colors">
           <ArrowLeft size={14} />
           Back to Archive
         </Link>
@@ -56,11 +48,11 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       {/* Editorial Hero Banner */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-6">
         <div
-          className="relative rounded-2xl overflow-hidden border border-[var(--w-border)] bg-white shadow-sm"
+          className="relative rounded-2xl overflow-hidden border border-[var(--w-border)] bg-[var(--w-surface)]"
           style={{ borderLeftColor: accent, borderLeftWidth: 5 }}
         >
           <div
-            className="hidden md:block absolute right-10 top-1/2 -translate-y-1/2 font-display font-extrabold italic text-[14rem] select-none pointer-events-none leading-none opacity-[0.04]"
+            className="hidden md:block absolute right-10 top-1/2 -translate-y-1/2 font-display font-extrabold italic text-[14rem] select-none pointer-events-none leading-none opacity-[0.06]"
             style={{ color: accent }}
           >
             {legend.titles}x
@@ -77,15 +69,15 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
                 <span
                   className="px-2.5 py-1 rounded text-[11px] font-mono font-bold border"
                   style={{
-                    borderColor: `${accent}40`,
-                    backgroundColor: `${accent}12`,
+                    borderColor: `${accent}50`,
+                    backgroundColor: `${accent}18`,
                     color: accent,
                   }}
                 >
                   {legend.titles}x World Champion
                 </span>
               </div>
-              <h1 className="font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tight text-[var(--w-text)] leading-[0.95]">
+              <h1 className="font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tight text-white leading-[0.95]">
                 {legend.name}
               </h1>
               <p className="text-sm text-[var(--w-text-secondary)] mt-2">{legend.birthplace}</p>
@@ -98,15 +90,15 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
                   <div className="text-[10px] font-mono uppercase text-[var(--w-text-muted)] font-semibold">Titles</div>
                 </div>
                 <div>
-                  <div className="text-2xl sm:text-3xl font-bold text-[var(--w-text)] font-mono">{legend.stats.wins}</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-white font-mono">{legend.stats.wins}</div>
                   <div className="text-[10px] font-mono uppercase text-[var(--w-text-muted)] font-semibold">Wins</div>
                 </div>
                 <div>
-                  <div className="text-2xl sm:text-3xl font-bold text-[var(--w-text)] font-mono">{legend.stats.podiums}</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-white font-mono">{legend.stats.podiums}</div>
                   <div className="text-[10px] font-mono uppercase text-[var(--w-text-muted)] font-semibold">Podiums</div>
                 </div>
                 <div>
-                  <div className="text-2xl sm:text-3xl font-bold text-[var(--w-text)] font-mono">{legend.stats.poles}</div>
+                  <div className="text-2xl sm:text-3xl font-bold text-white font-mono">{legend.stats.poles}</div>
                   <div className="text-[10px] font-mono uppercase text-[var(--w-text-muted)] font-semibold">Poles</div>
                 </div>
               </div>
@@ -118,11 +110,11 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
                 <img
                   src={legend.imageUrl}
                   alt={legend.name}
-                  className="h-48 md:h-60 w-auto rounded-xl object-contain bg-[var(--w-bg)] border border-[var(--w-border)] p-1"
+                  className="h-48 md:h-60 w-auto rounded-xl object-contain bg-[var(--w-raised)] border border-[var(--w-border)] p-1"
                 />
               ) : (
                 <div
-                  className="h-48 md:h-60 w-40 md:w-48 rounded-2xl flex items-center justify-center border border-[var(--w-border)] bg-[var(--w-bg)]"
+                  className="h-48 md:h-60 w-40 md:w-48 rounded-2xl flex items-center justify-center border border-[var(--w-border)] bg-[var(--w-raised)]"
                 >
                   <span className="font-display text-6xl font-extrabold opacity-40" style={{ color: accent }}>
                     {initials}
@@ -136,10 +128,10 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
 
       {/* Championship Years */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-6">
-        <div className="bg-amber-50/70 border border-amber-200 rounded-2xl p-6">
+        <div className="bg-amber-500/[0.07] border border-amber-500/25 rounded-2xl p-6">
           <div className="flex items-center gap-2 mb-4">
-            <Trophy size={16} className="text-amber-600" />
-            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-amber-800">
+            <Trophy size={16} className="text-amber-400" />
+            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-amber-300">
               World Championship Titles
             </h2>
           </div>
@@ -147,10 +139,10 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
             {legend.titleYears.map((year) => (
               <div
                 key={year}
-                className="px-4 py-2.5 rounded-xl bg-white border border-amber-200 text-center shadow-xs"
+                className="px-4 py-2.5 rounded-xl bg-[#18090c] border border-amber-400/25 text-center"
               >
-                <div className="text-xl font-bold font-mono text-amber-700">{year}</div>
-                <div className="text-[10px] font-mono uppercase text-amber-600 font-semibold mt-0.5">Champion</div>
+                <div className="text-xl font-bold font-mono text-amber-400">{year}</div>
+                <div className="text-[10px] font-mono uppercase text-amber-300/75 font-semibold mt-0.5">Champion</div>
               </div>
             ))}
           </div>
@@ -159,7 +151,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
 
       {/* Biography */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-6">
-        <div className="bg-white border border-[var(--w-border)] rounded-2xl p-6 md:p-8 shadow-sm">
+        <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-2xl p-6 md:p-8">
           <h2 className="section-header">Biography</h2>
           <p className="text-[15px] leading-relaxed text-[var(--w-text-secondary)]">
             {legend.bio}
@@ -169,7 +161,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
 
       {/* Career Statistics */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-6">
-        <div className="bg-white border border-[var(--w-border)] rounded-2xl p-6 md:p-8 shadow-sm">
+        <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-2xl p-6 md:p-8">
           <h2 className="section-header">Career Statistics</h2>
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
             {[
@@ -180,8 +172,8 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
               { label: 'FASTEST LAPS', value: legend.stats.fastestLaps.toString() },
               { label: 'TITLES', value: legend.stats.championships.toString(), highlight: true },
             ].map(({ label, value, highlight }) => (
-              <div key={label} className="text-center bg-[var(--w-bg)] border border-[var(--w-border)] rounded-xl p-3">
-                <div className={`text-xl font-bold font-mono ${highlight ? 'text-amber-600' : 'text-[var(--w-text)]'}`}>
+              <div key={label} className="text-center bg-[var(--w-raised)] border border-[var(--w-border)] rounded-xl p-3">
+                <div className={`text-xl font-bold font-mono ${highlight ? 'text-amber-400' : 'text-white'}`}>
                   {value}
                 </div>
                 <div className="text-[10px] font-mono text-[var(--w-text-muted)] mt-1 font-semibold">{label}</div>
@@ -192,11 +184,11 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
           <div className="mt-5 pt-4 border-t border-[var(--w-border)]">
             <div className="flex items-center justify-between text-xs font-mono text-[var(--w-text-secondary)] mb-2">
               <span>Win Conversion Rate</span>
-              <span className="text-[var(--w-text)] font-bold">
+              <span className="text-white font-bold">
                 {legend.stats.raceStarts > 0 ? Math.round((legend.stats.wins / legend.stats.raceStarts) * 100) : 0}%
               </span>
             </div>
-            <div className="h-2 w-full bg-[var(--w-raised)] rounded-full overflow-hidden">
+            <div className="h-2 w-full bg-white/[0.08] rounded-full overflow-hidden">
               <div
                 className="h-full rounded-full transition-all"
                 style={{
@@ -211,13 +203,13 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
 
       {/* Teams */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-6">
-        <div className="bg-white border border-[var(--w-border)] rounded-2xl p-6 shadow-sm">
+        <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-2xl p-6">
           <h2 className="section-header">Constructors Driven For</h2>
           <div className="flex flex-wrap gap-2">
             {legend.teams.map((team) => (
               <span
                 key={team}
-                className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--w-border)] bg-[var(--w-bg)] text-[var(--w-text)]"
+                className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--w-border)] bg-[var(--w-raised)] text-white"
               >
                 {team}
               </span>
@@ -229,7 +221,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       {/* Career Highlight */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-6">
         <div
-          className="rounded-2xl border p-6 md:p-8 bg-white shadow-sm"
+          className="rounded-2xl border border-[var(--w-border)] p-6 md:p-8 bg-[var(--w-surface)]"
           style={{ borderLeftColor: accent, borderLeftWidth: 4 }}
         >
           <div className="flex items-center gap-2 mb-3">
@@ -238,7 +230,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
               Defining Moment
             </h2>
           </div>
-          <p className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[var(--w-text)] leading-snug">
+          <p className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white leading-snug">
             {legend.careerHighlight}
           </p>
         </div>
@@ -247,7 +239,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       {/* Racing Style & Legacy */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-6">
         <div className="grid sm:grid-cols-2 gap-6">
-          <div className="bg-white border border-[var(--w-border)] rounded-2xl p-6 shadow-sm">
+          <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-2xl p-6">
             <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--w-text-secondary)] mb-3">
               <Zap size={14} className="text-[var(--w-red)]" />
               Racing Style
@@ -255,9 +247,9 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
             <p className="text-sm leading-relaxed text-[var(--w-text-secondary)]">{legend.racingStyle}</p>
           </div>
 
-          <div className="bg-white border border-[var(--w-border)] rounded-2xl p-6 shadow-sm">
+          <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-2xl p-6">
             <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--w-text-secondary)] mb-3">
-              <Star size={14} className="text-amber-500" />
+              <Star size={14} className="text-amber-400" />
               Legacy
             </h2>
             <p className="text-sm leading-relaxed text-[var(--w-text-secondary)]">{legend.legacy}</p>
@@ -267,7 +259,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
 
       {/* Notable Records */}
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-6">
-        <div className="bg-white border border-[var(--w-border)] rounded-2xl p-6 shadow-sm">
+        <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-2xl p-6">
           <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--w-text-secondary)] mb-4">
             <BookOpen size={14} style={{ color: accent }} />
             Notable Records &amp; Achievements
@@ -285,7 +277,7 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
 
       {legend.family && (
         <div className="max-w-7xl mx-auto px-4 md:px-8 mt-6">
-          <div className="bg-white border border-[var(--w-border)] rounded-2xl p-6 shadow-sm">
+          <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-2xl p-6">
             <h2 className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--w-text-secondary)] mb-3">
               <Users size={14} />
               Family
@@ -299,11 +291,11 @@ export default async function LegendProfilePage({ params }: LegendPageProps) {
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-8">
         <Link
           href="/history"
-          className="group flex items-center justify-between p-5 rounded-2xl bg-white border border-[var(--w-border)] hover:border-[var(--w-border-strong)] transition-all shadow-sm"
+          className="group flex items-center justify-between p-5 rounded-2xl bg-[var(--w-surface)] border border-[var(--w-border)] hover:border-[var(--w-border-strong)] transition-all"
         >
           <div className="flex items-center gap-3">
-            <ArrowLeft size={16} className="text-[var(--w-text-muted)] group-hover:text-[var(--w-red)] transition-colors" />
-            <span className="font-semibold text-[var(--w-text)] group-hover:text-[var(--w-red)] transition-colors">
+            <ArrowLeft size={16} className="text-[var(--w-text-muted)] group-hover:text-[#ff3b35] transition-colors" />
+            <span className="font-semibold text-white group-hover:text-[#ff3b35] transition-colors">
               Back to F1 History Archive
             </span>
           </div>

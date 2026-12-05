@@ -12,7 +12,7 @@ export function PitStopTracker({ pitStops }: PitStopTrackerProps) {
 
   return (
     <div className="f1-card overflow-hidden">
-      <div className="px-4 py-3 border-b border-[var(--w-border)] bg-[var(--w-bg)]/50">
+      <div className="px-4 py-3 border-b border-[var(--w-border)] bg-[#1d070b]">
         <h2 className="section-header mb-0">PIT STOPS</h2>
       </div>
 
@@ -34,14 +34,14 @@ export function PitStopTracker({ pitStops }: PitStopTrackerProps) {
               {/* Mobile */}
               <div className="sm:hidden flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-bold text-[var(--w-text)]">{driver.flagEmoji} {driver.abbreviation}</span>
+                  <span className="text-sm font-bold text-white">{driver.flagEmoji} {driver.abbreviation}</span>
                   <span className="text-xs text-[var(--w-text-muted)] font-mono">L{stop.lap} · #{stop.stopNumber}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <TyreBadge compound={stop.oldTyre} size="sm" />
                   <ArrowRight size={10} className="text-[var(--w-text-muted)]" />
                   <TyreBadge compound={stop.newTyre} size="sm" />
-                  <span className="text-xs font-mono font-semibold text-[var(--w-text)] ml-1">{stop.pitLaneTime}</span>
+                  <span className="text-xs font-mono font-semibold text-white ml-1">{stop.pitLaneTime}</span>
                 </div>
               </div>
 
@@ -49,7 +49,7 @@ export function PitStopTracker({ pitStops }: PitStopTrackerProps) {
               <div className="hidden sm:grid grid-cols-[1fr_2.5rem_2.5rem_auto_4rem] gap-2 items-center">
                 <div className="flex items-center gap-1.5">
                   <span>{driver.flagEmoji}</span>
-                  <span className="font-bold text-xs text-[var(--w-text)]">{driver.abbreviation}</span>
+                  <span className="font-bold text-xs text-white">{driver.abbreviation}</span>
                 </div>
                 <span className="font-mono text-xs text-[var(--w-text-secondary)]">{stop.lap}</span>
                 <span className="font-mono text-xs text-[var(--w-text-secondary)]">{stop.stopNumber}</span>
@@ -58,7 +58,7 @@ export function PitStopTracker({ pitStops }: PitStopTrackerProps) {
                   <ArrowRight size={10} className="text-[var(--w-text-muted)]" aria-hidden="true" />
                   <TyreBadge compound={stop.newTyre} size="sm" />
                 </div>
-                <span className="font-mono text-xs font-semibold text-[var(--w-text)] text-right">{stop.pitLaneTime}</span>
+                <span className="font-mono text-xs font-semibold text-white text-right">{stop.pitLaneTime}</span>
               </div>
             </div>
           );

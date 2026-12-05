@@ -26,7 +26,7 @@ export default function NewsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--w-bg)] text-[var(--w-text)] pb-20">
+    <div className="min-h-screen text-[var(--w-text)] pb-20">
       <PageHeader
         label="2026 Season Editorial & Newsroom"
         title="Headlines & Analysis"
@@ -41,7 +41,7 @@ export default function NewsPage() {
               className={`px-4 py-2 rounded-lg text-xs font-mono font-semibold transition shrink-0 border ${
                 activeCategory === cat
                   ? 'bg-[var(--w-red)] text-white border-[var(--w-red)]'
-                  : 'bg-[var(--w-bg)] text-[var(--w-text-secondary)] border-[var(--w-border)] hover:text-[var(--w-text)] hover:border-[var(--w-border-strong)]'
+                  : 'bg-[var(--w-raised)] text-[var(--w-text-secondary)] border-[var(--w-border)] hover:text-white hover:border-[var(--w-border-strong)]'
               }`}
             >
               {cat}
@@ -55,7 +55,7 @@ export default function NewsPage() {
         {activeCategory === 'ALL' && featured && (
           <article
             onClick={() => setSelectedArticle(featured)}
-            className="relative rounded-2xl overflow-hidden bg-white border border-[var(--w-border)] shadow-sm hover:shadow-md hover:border-[var(--w-border-strong)] transition-all group cursor-pointer"
+            className="relative rounded-2xl overflow-hidden bg-[var(--w-surface)] border border-[var(--w-border)] hover:border-[var(--w-border-strong)] transition-all group cursor-pointer"
           >
             <div className="grid lg:grid-cols-12 min-h-[420px]">
               <div className="lg:col-span-7 relative h-72 lg:h-auto overflow-hidden">
@@ -78,7 +78,7 @@ export default function NewsPage() {
                     </span>
                   </div>
 
-                  <h2 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-[var(--w-text)] leading-[1.04] mb-4 group-hover:text-[var(--w-red)] transition-colors">
+                  <h2 className="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-white leading-[1.04] mb-4 group-hover:text-[#ff3b35] transition-colors">
                     {featured.title}
                   </h2>
                   <p className="text-sm text-[var(--w-text-secondary)] leading-relaxed">
@@ -87,7 +87,7 @@ export default function NewsPage() {
                 </div>
 
                 <div className="flex items-center justify-between pt-6 border-t border-[var(--w-border)] mt-6">
-                  <span className="text-xs font-mono font-semibold text-[var(--w-text)] flex items-center gap-1.5">
+                  <span className="text-xs font-mono font-semibold text-white flex items-center gap-1.5">
                     Read Full Story <ArrowRight size={14} className="text-[var(--w-red)]" />
                   </span>
                   <div className="flex items-center gap-2">
@@ -96,7 +96,7 @@ export default function NewsPage() {
                       className={`p-2 rounded-lg border transition-colors ${
                         savedIds[featured.id]
                           ? 'bg-[var(--w-red)] text-white border-[var(--w-red)]'
-                          : 'bg-[var(--w-bg)] text-[var(--w-text-secondary)] border-[var(--w-border)] hover:text-[var(--w-text)]'
+                          : 'bg-[var(--w-raised)] text-[var(--w-text-secondary)] border-[var(--w-border)] hover:text-white'
                       }`}
                       aria-label="Bookmark article"
                     >
@@ -104,7 +104,7 @@ export default function NewsPage() {
                     </button>
                     <button
                       onClick={(e) => e.stopPropagation()}
-                      className="p-2 text-[var(--w-text-secondary)] hover:text-[var(--w-text)] rounded-lg bg-[var(--w-bg)] border border-[var(--w-border)]"
+                      className="p-2 text-[var(--w-text-secondary)] hover:text-white rounded-lg bg-[var(--w-raised)] border border-[var(--w-border)]"
                       aria-label="Share article"
                     >
                       <Share2 size={14} />
@@ -119,7 +119,7 @@ export default function NewsPage() {
         {/* Supporting News Articles Grid */}
         <section>
           <div className="flex items-center justify-between mb-6">
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[var(--w-text)]">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-white">
               {activeCategory === 'ALL' ? 'More Stories & Paddock Reports' : `${activeCategory} Stories`}
             </h2>
             <span className="text-xs font-mono text-[var(--w-text-muted)]">
@@ -132,17 +132,17 @@ export default function NewsPage() {
               <article
                 key={article.id}
                 onClick={() => setSelectedArticle(article)}
-                className="bg-white border border-[var(--w-border)] rounded-xl overflow-hidden hover:border-[var(--w-border-strong)] hover:shadow-md transition-all duration-200 group flex flex-col justify-between cursor-pointer"
+                className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-xl overflow-hidden hover:border-[var(--w-border-strong)] transition-all duration-200 group flex flex-col justify-between cursor-pointer"
               >
                 <div>
-                  <div className="relative h-48 overflow-hidden bg-[var(--w-raised)]">
+                  <div className="relative h-48 overflow-hidden bg-[#140608]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={article.imageUrl}
                       alt={article.title}
                       className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                     />
-                    <span className="absolute bottom-3 left-3 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-white/95 text-[var(--w-text)] border border-[var(--w-border)] shadow-sm">
+                    <span className="absolute bottom-3 left-3 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-black/85 text-white border border-[var(--w-border)]">
                       {article.category}
                     </span>
                   </div>
@@ -151,7 +151,7 @@ export default function NewsPage() {
                     <div className="text-[11px] text-[var(--w-text-muted)] font-mono flex items-center gap-1 mb-2">
                       <Clock size={12} /> {article.readTime}
                     </div>
-                    <h3 className="font-semibold text-base text-[var(--w-text)] leading-snug group-hover:text-[var(--w-red)] transition-colors mb-2">
+                    <h3 className="font-semibold text-base text-white leading-snug group-hover:text-[#ff3b35] transition-colors mb-2">
                       {article.title}
                     </h3>
                     <p className="text-xs text-[var(--w-text-secondary)] leading-relaxed line-clamp-2">
@@ -160,13 +160,13 @@ export default function NewsPage() {
                   </div>
                 </div>
 
-                <div className="px-5 py-3.5 border-t border-[var(--w-border)] bg-[var(--w-bg)]/50 flex items-center justify-between text-xs font-mono font-semibold text-[var(--w-text)]">
-                  <span className="flex items-center gap-1.5 group-hover:text-[var(--w-red)] transition-colors">
+                <div className="px-5 py-3.5 border-t border-[var(--w-border)] bg-[var(--w-raised)]/40 flex items-center justify-between text-xs font-mono font-semibold text-white">
+                  <span className="flex items-center gap-1.5 group-hover:text-[#ff3b35] transition-colors">
                     Explore Article <ArrowRight size={12} />
                   </span>
                   <button
                     onClick={(e) => toggleSave(e, article.id)}
-                    className={savedIds[article.id] ? 'text-[var(--w-red)]' : 'text-[var(--w-text-muted)] hover:text-[var(--w-text)]'}
+                    className={savedIds[article.id] ? 'text-[var(--w-red)]' : 'text-[var(--w-text-muted)] hover:text-white'}
                     aria-label="Bookmark"
                   >
                     <Bookmark size={13} />
@@ -182,7 +182,7 @@ export default function NewsPage() {
           <div className="flex items-center justify-between mb-6">
             <div>
               <div className="section-header">Broadcast Hub</div>
-              <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-[var(--w-text)]">
+              <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-white">
                 Must-Watch Highlights
               </h2>
             </div>
@@ -192,16 +192,16 @@ export default function NewsPage() {
             {MOCK_VIDEOS.map((video) => (
               <div
                 key={video.id}
-                className="bg-white border border-[var(--w-border)] rounded-xl overflow-hidden group hover:border-[var(--w-border-strong)] hover:shadow-md transition-all cursor-pointer"
+                className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-xl overflow-hidden group hover:border-[var(--w-border-strong)] transition-all cursor-pointer"
               >
-                <div className="relative h-40 overflow-hidden bg-[#111216]">
+                <div className="relative h-40 overflow-hidden bg-[#110406]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={video.thumbnailUrl}
                     alt={video.title}
                     className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/15 transition-colors">
+                  <div className="absolute inset-0 bg-black/35 flex items-center justify-center group-hover:bg-black/15 transition-colors">
                     <div className="w-11 h-11 rounded-full bg-[var(--w-red)] text-white flex items-center justify-center shadow-lg">
                       <Play size={17} className="ml-0.5 fill-white" />
                     </div>
@@ -212,10 +212,10 @@ export default function NewsPage() {
                 </div>
 
                 <div className="p-4">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--w-red)] block mb-1">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#ff3b35] block mb-1">
                     {video.category}
                   </span>
-                  <h4 className="font-semibold text-xs text-[var(--w-text)] leading-snug line-clamp-2 group-hover:text-[var(--w-red)] transition-colors">
+                  <h4 className="font-semibold text-xs text-white leading-snug line-clamp-2 group-hover:text-[#ff3b35] transition-colors">
                     {video.title}
                   </h4>
                 </div>
@@ -228,14 +228,14 @@ export default function NewsPage() {
       {/* Article Reader Drawer */}
       {selectedArticle && (
         <div
-          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in"
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 animate-fade-in"
           onClick={() => setSelectedArticle(null)}
         >
           <div
-            className="max-w-2xl w-full bg-white border border-[var(--w-border-strong)] rounded-2xl overflow-hidden shadow-2xl max-h-[85vh] flex flex-col"
+            className="max-w-2xl w-full bg-[#16080b] border border-[var(--w-border-strong)] rounded-2xl overflow-hidden shadow-2xl max-h-[85vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative h-56 shrink-0 bg-[#111216]">
+            <div className="relative h-56 shrink-0 bg-[#0b0405]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={selectedArticle.imageUrl}
@@ -244,7 +244,7 @@ export default function NewsPage() {
               />
               <button
                 onClick={() => setSelectedArticle(null)}
-                className="absolute top-3 right-3 p-2 rounded-full bg-white/90 text-[var(--w-text)] hover:bg-white shadow"
+                className="absolute top-3 right-3 p-2 rounded-full bg-black/75 text-white hover:bg-[var(--w-red)] transition-colors"
                 aria-label="Close reader"
               >
                 <X size={16} />
@@ -259,13 +259,13 @@ export default function NewsPage() {
                   {selectedArticle.readTime}
                 </span>
               </div>
-              <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-[var(--w-text)] leading-tight">
+              <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-white leading-tight">
                 {selectedArticle.title}
               </h2>
               <p className="text-sm sm:text-base text-[var(--w-text-secondary)] leading-relaxed">
                 {selectedArticle.summary}
               </p>
-              <p className="text-sm text-[var(--w-text-secondary)] leading-relaxed pt-2 border-t border-[var(--w-border)]">
+              <p className="text-sm text-[var(--w-text-secondary)] leading-relaxed pt-3 border-t border-[var(--w-border)]">
                 With active aerodynamic configurations and 50/50 electric-combustion energy deployment defining every braking zone in 2026, teams continue iterating aero efficiency packages ahead of the final rounds of the championship.
               </p>
             </div>

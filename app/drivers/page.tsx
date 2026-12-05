@@ -28,7 +28,7 @@ export default function DriversPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[var(--w-bg)] text-[var(--w-text)] pb-20">
+    <div className="min-h-screen text-[var(--w-text)] pb-20">
       <PageHeader
         label="FIA Formula One World Championship"
         title="2026 Grid Lineup"
@@ -36,8 +36,7 @@ export default function DriversPage() {
         icon={Users}
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          {/* Team Filter Pills */}
-          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-1">
+          <div className="flex flex-wrap items-center gap-1.5">
             {teams.map((tId) => {
               const team = TEAMS_2026[tId];
               const active = selectedTeam === tId;
@@ -48,7 +47,7 @@ export default function DriversPage() {
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all shrink-0 border ${
                     active
                       ? 'bg-[var(--w-red)] text-white border-[var(--w-red)]'
-                      : 'bg-[var(--w-bg)] text-[var(--w-text-secondary)] border-[var(--w-border)] hover:text-[var(--w-text)] hover:border-[var(--w-border-strong)]'
+                      : 'bg-[var(--w-raised)] text-[var(--w-text-secondary)] border-[var(--w-border)] hover:text-white hover:border-[var(--w-border-strong)]'
                   }`}
                 >
                   {tId === 'ALL' ? 'All Constructors' : team?.shortName || tId}
@@ -64,7 +63,7 @@ export default function DriversPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filter driver..."
-              className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-[var(--w-bg)] border border-[var(--w-border)] text-xs text-[var(--w-text)] placeholder:text-[var(--w-text-muted)] focus:border-[var(--w-red)] focus:outline-none"
+              className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-[var(--w-raised)] border border-[var(--w-border)] text-xs text-white placeholder:text-[var(--w-text-muted)] focus:border-[var(--w-red)] focus:outline-none"
             />
           </div>
         </div>

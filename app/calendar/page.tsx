@@ -60,7 +60,7 @@ export default function CalendarPage() {
   const upcomingCount = CALENDAR_2026.filter((r) => r.status === 'UPCOMING').length;
 
   return (
-    <div className="min-h-screen bg-[var(--w-bg)] text-[var(--w-text)] pb-24">
+    <div className="min-h-screen text-[var(--w-text)] pb-24">
       <PageHeader
         label="2026 FIA Formula One Season"
         title="2026 Championship Calendar"
@@ -77,7 +77,7 @@ export default function CalendarPage() {
                 className={`px-4 py-2 rounded-lg text-xs font-mono font-semibold transition-all border ${
                   filter === mode
                     ? 'bg-[var(--w-red)] text-white border-[var(--w-red)]'
-                    : 'bg-[var(--w-bg)] text-[var(--w-text-secondary)] border-[var(--w-border)] hover:text-[var(--w-text)] hover:border-[var(--w-border-strong)]'
+                    : 'bg-[var(--w-raised)] text-[var(--w-text-secondary)] border-[var(--w-border)] hover:text-white hover:border-[var(--w-border-strong)]'
                 }`}
               >
                 {mode === 'ALL' ? `All ${count} races` : mode === 'UPCOMING' ? `Upcoming (${count})` : `Completed (${count})`}
@@ -89,17 +89,17 @@ export default function CalendarPage() {
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-10 space-y-10">
         {/* Season Progress Bar */}
-        <div className="bg-white border border-[var(--w-border)] rounded-2xl p-5 shadow-sm">
+        <div className="bg-[var(--w-surface)] border border-[var(--w-border)] rounded-2xl p-5">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-mono font-semibold text-[var(--w-text-secondary)] flex items-center gap-2">
               <Flag size={13} className="text-[var(--w-red)]" />
               Season progress
             </span>
-            <span className="text-xs font-mono font-bold text-[var(--w-text)]">
+            <span className="text-xs font-mono font-bold text-white">
               {completedCount} / {CALENDAR_2026.length} Races
             </span>
           </div>
-          <div className="relative w-full h-2.5 bg-[var(--w-raised)] rounded-full overflow-hidden">
+          <div className="relative w-full h-2.5 bg-white/[0.08] rounded-full overflow-hidden">
             <div
               className="h-full rounded-full bg-[var(--w-red)] transition-all duration-1000"
               style={{ width: `${(completedCount / CALENDAR_2026.length) * 100}%` }}
@@ -107,7 +107,7 @@ export default function CalendarPage() {
           </div>
           <div className="flex items-center justify-between mt-2.5 text-[11px] font-mono text-[var(--w-text-muted)]">
             <span className="flex items-center gap-1">
-              <CheckCircle2 size={11} className="text-emerald-600" /> {completedCount} Complete
+              <CheckCircle2 size={11} className="text-emerald-400" /> {completedCount} Complete
             </span>
             <span className="flex items-center gap-1">
               <Radio size={11} className="text-[var(--w-red)]" /> {upcomingCount} Remaining
@@ -117,8 +117,8 @@ export default function CalendarPage() {
 
         {Object.entries(grouped).map(([month, races]) => (
           <section key={month}>
-            <div className="sticky top-[59px] z-10 py-3 -mx-4 px-4 md:-mx-8 md:px-8 bg-[var(--w-bg)]/95 backdrop-blur-md border-b border-[var(--w-border)] mb-6">
-              <h2 className="font-display text-xl font-bold uppercase tracking-tight text-[var(--w-text)] flex items-center gap-2">
+            <div className="sticky top-[59px] z-10 py-3 -mx-4 px-4 md:-mx-8 md:px-8 bg-[#120508]/95 backdrop-blur-md border-b border-[var(--w-border)] mb-6">
+              <h2 className="font-display text-xl font-bold uppercase tracking-tight text-white flex items-center gap-2">
                 <CalendarIcon size={15} className="text-[var(--w-red)]" />
                 {month}
                 <span className="text-xs font-mono font-normal text-[var(--w-text-muted)] ml-1">
@@ -141,15 +141,15 @@ export default function CalendarPage() {
                 return (
                   <div
                     key={race.id}
-                    className={`group rounded-2xl bg-white flex flex-col justify-between overflow-hidden border transition-all duration-200 shadow-sm hover:shadow-md ${
+                    className={`group rounded-2xl bg-[var(--w-surface)] flex flex-col justify-between overflow-hidden border transition-all duration-200 ${
                       isToday
-                        ? 'border-[var(--w-red)] ring-1 ring-[var(--w-red)]/30'
+                        ? 'border-[var(--w-red)] ring-1 ring-[var(--w-red)]/40'
                         : 'border-[var(--w-border)] hover:border-[var(--w-border-strong)]'
                     }`}
                   >
                     <Link href={`/races/${race.id}`} className="block">
                       <div className="relative">
-                        <div className="relative h-40 overflow-hidden bg-[#111216]">
+                        <div className="relative h-40 overflow-hidden bg-[#140507]">
                           {circuitImage ? (
                             /* eslint-disable-next-line @next/next/no-img-element */
                             <img
@@ -159,10 +159,10 @@ export default function CalendarPage() {
                               loading="lazy"
                             />
                           ) : (
-                            <div className="absolute inset-0 bg-[#1a1d26]" />
+                            <div className="absolute inset-0 bg-[#1c080b]" />
                           )}
 
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/25" />
 
                           <div
                             className={`absolute top-0 left-0 right-0 h-1 z-10 ${
@@ -182,7 +182,7 @@ export default function CalendarPage() {
                                 </span>
                               )}
                               {isCompleted && (
-                                <span className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-600/90 text-white text-[10px] font-bold font-mono">
+                                <span className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold font-mono">
                                   <CheckCircle2 size={10} /> FINAL
                                 </span>
                               )}
@@ -196,7 +196,7 @@ export default function CalendarPage() {
                           </div>
 
                           <div className="absolute bottom-0 left-0 right-0 px-5 pb-3.5 z-10">
-                            <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-white leading-none group-hover:text-red-300 transition-colors">
+                            <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-white leading-none group-hover:text-[#ff3b35] transition-colors">
                               {race.name}
                             </h3>
                             <p className="text-[11px] text-white/80 flex items-center gap-1.5 mt-1">
@@ -207,12 +207,12 @@ export default function CalendarPage() {
                         </div>
 
                         <div className="p-5 pt-4">
-                          <div className="bg-[var(--w-bg)] border border-[var(--w-border)] rounded-xl p-3 grid grid-cols-3 gap-2 text-xs font-mono">
+                          <div className="bg-[var(--w-raised)] border border-[var(--w-border)] rounded-xl p-3 grid grid-cols-3 gap-2 text-xs font-mono">
                             <div>
                               <div className="text-[10px] text-[var(--w-text-muted)] font-sans flex items-center gap-1">
                                 <CalendarIcon size={10} /> Date
                               </div>
-                              <div className="text-[var(--w-text)] font-semibold mt-0.5">
+                              <div className="text-white font-semibold mt-0.5">
                                 {formatShortDate(race.startTime)}
                               </div>
                             </div>
@@ -220,7 +220,7 @@ export default function CalendarPage() {
                               <div className="text-[10px] text-[var(--w-text-muted)] font-sans flex items-center gap-1">
                                 <Flag size={10} /> Laps
                               </div>
-                              <div className="text-[var(--w-text)] font-semibold mt-0.5">
+                              <div className="text-white font-semibold mt-0.5">
                                 {circuit ? `${circuit.laps}` : '—'}
                               </div>
                             </div>
@@ -228,7 +228,7 @@ export default function CalendarPage() {
                               <div className="text-[10px] text-[var(--w-text-muted)] font-sans flex items-center gap-1">
                                 <Clock size={10} /> Time
                               </div>
-                              <div className="text-[var(--w-text)] font-semibold mt-0.5">
+                              <div className="text-white font-semibold mt-0.5">
                                 {new Date(race.startTime).toLocaleTimeString('en-GB', {
                                   hour: '2-digit',
                                   minute: '2-digit',
@@ -238,27 +238,27 @@ export default function CalendarPage() {
                           </div>
 
                           {isCompleted && race.winner && (
-                            <div className="mt-3 flex items-center gap-3 p-3 bg-amber-50/70 rounded-xl border border-amber-200">
+                            <div className="mt-3 flex items-center gap-3 p-3 bg-amber-500/10 rounded-xl border border-amber-400/25">
                               {winnerDriver?.imageUrl && (
                                 /* eslint-disable-next-line @next/next/no-img-element */
                                 <img
                                   src={winnerDriver.imageUrl}
                                   alt={race.winner}
-                                  className="w-10 h-10 rounded-full object-cover object-top border border-amber-300 bg-white"
+                                  className="w-10 h-10 rounded-full object-cover object-top border border-amber-400/50 bg-[#0b0405]"
                                 />
                               )}
                               <div className="min-w-0 flex-1">
-                                <div className="text-[10px] font-mono font-bold uppercase text-amber-700 flex items-center gap-1">
+                                <div className="text-[10px] font-mono font-bold uppercase text-amber-300 flex items-center gap-1">
                                   <Trophy size={10} /> Winner
                                 </div>
-                                <div className="text-sm font-bold text-[var(--w-text)] truncate">{race.winner}</div>
+                                <div className="text-sm font-bold text-white truncate">{race.winner}</div>
                               </div>
                             </div>
                           )}
 
                           {isToday && (
-                            <div className="mt-3 p-2.5 bg-red-50 border border-red-200 rounded-lg text-center">
-                              <span className="text-xs font-mono font-bold text-[var(--w-red)]">
+                            <div className="mt-3 p-2.5 bg-[var(--w-red)]/15 border border-[var(--w-red)]/40 rounded-lg text-center">
+                              <span className="text-xs font-mono font-bold text-[#ff3b35]">
                                 LIGHTS OUT TODAY
                               </span>
                             </div>
@@ -267,10 +267,10 @@ export default function CalendarPage() {
                       </div>
                     </Link>
 
-                    <div className="px-5 py-3 bg-[var(--w-bg)]/60 border-t border-[var(--w-border)] flex items-center justify-between">
+                    <div className="px-5 py-3 bg-[#140507] border-t border-[var(--w-border)] flex items-center justify-between">
                       <Link
                         href={`/circuits/${race.circuitId}`}
-                        className="text-xs font-mono font-semibold text-[var(--w-text-secondary)] hover:text-[var(--w-red)] transition flex items-center gap-1"
+                        className="text-xs font-mono font-semibold text-[var(--w-text-secondary)] hover:text-white transition flex items-center gap-1"
                       >
                         Circuit profile
                         <ChevronRight size={13} className="text-[var(--w-red)]" />
@@ -283,14 +283,14 @@ export default function CalendarPage() {
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Add to Google Calendar"
-                            className="p-1.5 rounded-lg bg-white border border-[var(--w-border)] text-[var(--w-text-secondary)] hover:text-[var(--w-text)] hover:border-[var(--w-border-strong)] transition-all"
+                            className="p-1.5 rounded-lg bg-[var(--w-raised)] border border-[var(--w-border)] text-[var(--w-text-secondary)] hover:text-white hover:border-[var(--w-border-strong)] transition-all"
                           >
                             <CalendarPlus size={14} />
                           </a>
                           <button
                             title="Download ICS"
                             onClick={() => downloadICS(race)}
-                            className="p-1.5 rounded-lg bg-white border border-[var(--w-border)] text-[var(--w-text-secondary)] hover:text-[var(--w-text)] hover:border-[var(--w-border-strong)] transition-all"
+                            className="p-1.5 rounded-lg bg-[var(--w-raised)] border border-[var(--w-border)] text-[var(--w-text-secondary)] hover:text-white hover:border-[var(--w-border-strong)] transition-all"
                           >
                             <Download size={14} />
                           </button>

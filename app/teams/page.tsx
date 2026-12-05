@@ -12,7 +12,7 @@ export default function TeamsPage() {
   const standings = CONSTRUCTOR_STANDINGS_2026;
 
   return (
-    <div className="min-h-screen bg-[var(--w-bg)] text-[var(--w-text)] pb-20">
+    <div className="min-h-screen text-[var(--w-text)] pb-20">
       <PageHeader
         label="Constructors Championship"
         title="2026 Constructors"

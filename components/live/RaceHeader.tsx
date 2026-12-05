@@ -43,15 +43,15 @@ export function RaceHeader({
   const statusLabel = getRaceStatusLabel(raceStatus);
 
   return (
-    <div className="relative bg-[#101114] border-b border-[#24272D] overflow-hidden">
+    <div className="relative bg-[#130508] border-b border-[var(--w-border)] overflow-hidden">
       {/* Background Cinematic Atmosphere */}
       <div
-        className="absolute inset-0 opacity-15 pointer-events-none bg-cover bg-center"
+        className="absolute inset-0 opacity-20 pointer-events-none bg-cover bg-center"
         style={{
           backgroundImage: 'url("https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1600&q=80")',
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#101114] via-[#101114]/90 to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#1a0508] via-[#0e0405]/90 to-transparent pointer-events-none" />
 
       <div className="relative container mx-auto px-4 py-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
