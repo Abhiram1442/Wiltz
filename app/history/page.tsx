@@ -126,7 +126,7 @@ const F1_ERAS: Era[] = [
       'Smaller, lighter cars for improved racing',
       'New manufacturers: Ford (with Red Bull), Audi enter as constructors',
     ],
-    champions: ['Season in progress -- Andrea Kimi Antonelli leads the championship'],
+    champions: ['Andrea Kimi Antonelli (2026 World Champion)', 'Mercedes (2026 Constructors Champion)'],
   },
 ];
 
@@ -142,16 +142,16 @@ interface Champion {
 }
 
 const NOTABLE_CHAMPIONS: Champion[] = [
-  { id: 'juan-manuel-fangio', name: 'Juan Manuel Fangio', titles: 5, years: '1951-1957', nationality: 'Argentine', color: '#6692FF', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Fangio_1952.jpg/220px-Fangio_1952.jpg', teams: 'Alfa Romeo, Maserati, Mercedes, Ferrari' },
-  { id: 'michael-schumacher', name: 'Michael Schumacher', titles: 7, years: '1994-2004', nationality: 'German', color: '#E8002D', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Michael_Schumacher-I%27m_the_man_%28cropped%29.jpg/220px-Michael_Schumacher-I%27m_the_man_%28cropped%29.jpg', teams: 'Jordan, Benetton, Ferrari, Mercedes' },
-  { id: 'lewis-hamilton', name: 'Lewis Hamilton', titles: 7, years: '2008-2020', nationality: 'British', color: '#27F4D2', imageUrl: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/L/LEWHAM01_Lewis_Hamilton/lewham01.png', teams: 'McLaren, Mercedes, Ferrari' },
-  { id: 'max-verstappen', name: 'Max Verstappen', titles: 4, years: '2021-2024', nationality: 'Dutch', color: '#3671C6', imageUrl: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/M/MAXVER01_Max_Verstappen/maxver01.png', teams: 'Toro Rosso, Red Bull' },
-  { id: 'alain-prost', name: 'Alain Prost', titles: 4, years: '1985-1993', nationality: 'French', color: '#FF8000', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Alain_Prost_2009_China.jpg/220px-Alain_Prost_2009_China.jpg', teams: 'McLaren, Ferrari, Williams, Renault' },
-  { id: 'sebastian-vettel', name: 'Sebastian Vettel', titles: 4, years: '2010-2013', nationality: 'German', color: '#4D7FFF', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Sebastian_Vettel_2022.jpg/220px-Sebastian_Vettel_2022.jpg', teams: 'BMW Sauber, Toro Rosso, Red Bull, Ferrari, Aston Martin' },
-  { id: 'ayrton-senna', name: 'Ayrton Senna', titles: 3, years: '1988-1991', nationality: 'Brazilian', color: '#FFD700', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Ayrton_Senna_8_%28cropped%29.jpg/220px-Ayrton_Senna_8_%28cropped%29.jpg', teams: 'Toleman, Lotus, McLaren, Williams' },
-  { id: 'jackie-stewart', name: 'Jackie Stewart', titles: 3, years: '1969-1973', nationality: 'British', color: '#3B82F6', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Jackie_Stewart_2007.jpg/220px-Jackie_Stewart_2007.jpg', teams: 'BRM, Matra, Tyrrell' },
-  { id: 'niki-lauda', name: 'Niki Lauda', titles: 3, years: '1975-1984', nationality: 'Austrian', color: '#E10600', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Lauda_at_1982_Dutch_Grand_Prix_%28cropped%29.jpg/220px-Lauda_at_1982_Dutch_Grand_Prix_%28cropped%29.jpg', teams: 'March, BRM, Ferrari, Brabham, McLaren' },
-  { id: 'nelson-piquet', name: 'Nelson Piquet', titles: 3, years: '1981-1987', nationality: 'Brazilian', color: '#34D399', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Nelson_Piquet_Junior_2008.jpg/220px-Nelson_Piquet_Junior_2008.jpg', teams: 'Ensign, Brabham, Williams, Lotus, Benetton' },
+  { id: 'juan-manuel-fangio', name: 'Juan Manuel Fangio', titles: 5, years: '1951-1957', nationality: 'Argentine', color: '#6692FF', imageUrl: '/legends/juan-manuel-fangio.jpg', teams: 'Alfa Romeo, Maserati, Mercedes, Ferrari' },
+  { id: 'michael-schumacher', name: 'Michael Schumacher', titles: 7, years: '1994-2004', nationality: 'German', color: '#E8002D', imageUrl: '/legends/michael-schumacher.jpg', teams: 'Jordan, Benetton, Ferrari, Mercedes' },
+  { id: 'lewis-hamilton', name: 'Lewis Hamilton', titles: 7, years: '2008-2020', nationality: 'British', color: '#27F4D2', imageUrl: '/legends/lewis-hamilton.jpg', teams: 'McLaren, Mercedes, Ferrari' },
+  { id: 'max-verstappen', name: 'Max Verstappen', titles: 4, years: '2021-2024', nationality: 'Dutch', color: '#3671C6', imageUrl: '/legends/max-verstappen.jpg', teams: 'Toro Rosso, Red Bull' },
+  { id: 'alain-prost', name: 'Alain Prost', titles: 4, years: '1985-1993', nationality: 'French', color: '#FF8000', imageUrl: '/legends/alain-prost.jpg', teams: 'McLaren, Ferrari, Williams, Renault' },
+  { id: 'sebastian-vettel', name: 'Sebastian Vettel', titles: 4, years: '2010-2013', nationality: 'German', color: '#4D7FFF', imageUrl: '/legends/sebastian-vettel.jpg', teams: 'BMW Sauber, Toro Rosso, Red Bull, Ferrari, Aston Martin' },
+  { id: 'ayrton-senna', name: 'Ayrton Senna', titles: 3, years: '1988-1991', nationality: 'Brazilian', color: '#FFD700', imageUrl: '/legends/ayrton-senna.jpg', teams: 'Toleman, Lotus, McLaren, Williams' },
+  { id: 'jackie-stewart', name: 'Jackie Stewart', titles: 3, years: '1969-1973', nationality: 'British', color: '#3B82F6', imageUrl: '/legends/jackie-stewart.jpg', teams: 'BRM, Matra, Tyrrell' },
+  { id: 'niki-lauda', name: 'Niki Lauda', titles: 3, years: '1975-1984', nationality: 'Austrian', color: '#E10600', imageUrl: '/legends/niki-lauda.jpg', teams: 'March, BRM, Ferrari, Brabham, McLaren' },
+  { id: 'nelson-piquet', name: 'Nelson Piquet', titles: 3, years: '1981-1987', nationality: 'Brazilian', color: '#34D399', imageUrl: '/legends/nelson-piquet.jpg', teams: 'Ensign, Brabham, Williams, Lotus, Benetton' },
 ];
 
 interface RegulationMilestone {
@@ -285,7 +285,7 @@ export default function HistoryPage() {
               <div className="h-[3px] w-full" style={{ backgroundColor: champ.color }} />
               <div className="p-5 flex gap-4">
                 <div
-                  className="shrink-0 w-16 h-16 rounded-full overflow-hidden border-2 bg-[var(--w-raised)]"
+                  className="shrink-0 w-20 h-24 rounded-xl overflow-hidden border-2 bg-[var(--w-raised)] relative"
                   style={{ borderColor: `${champ.color}70` }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -293,7 +293,6 @@ export default function HistoryPage() {
                     src={champ.imageUrl}
                     alt={champ.name}
                     className="w-full h-full object-cover object-top"
-                    onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                   />
                 </div>
                 <div className="flex-1 min-w-0">

@@ -79,7 +79,7 @@ export const LEGENDS: LegendProfile[] = [
       details: 'Fangio never married but had a son, Oscar Espinosa, whom he acknowledged late in life. He maintained close ties with his hometown of Balcarce throughout his career and retirement.',
     },
 
-    imageUrl: 'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_600/fom-website/manual/Hall_of_Fame/Drivers2024/Fangio',
+    imageUrl: '/legends/juan-manuel-fangio.jpg',
   },
 
   // ── 2. Michael Schumacher ──────────────────────────────────
@@ -127,7 +127,7 @@ export const LEGENDS: LegendProfile[] = [
       details: 'Married to Corinna Betsch since 1995. Father of Gina-Maria and Mick Schumacher, with Mick racing in F1 for Haas in 2021-2022. His brother Ralf also raced in Formula One.',
     },
 
-    imageUrl: 'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_600/fom-website/manual/Hall_of_Fame/Drivers2024/Schumacher',
+    imageUrl: '/legends/michael-schumacher.jpg',
   },
 
   // ── 3. Lewis Hamilton ──────────────────────────────────────
@@ -175,7 +175,7 @@ export const LEGENDS: LegendProfile[] = [
       details: 'Son of Anthony Hamilton, who worked multiple jobs to fund his early karting career, and Carmen Larbalestier. Has a half-brother, Nicolas, who has cerebral palsy and has competed in the British Touring Car Championship. Knighted in the 2021 New Year Honours.',
     },
 
-    imageUrl: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/L/LEWHAM01_Lewis_Hamilton/lewham01.png',
+    imageUrl: '/legends/lewis-hamilton.jpg',
   },
 
   // ── 4. Max Verstappen ──────────────────────────────────────
@@ -222,7 +222,7 @@ export const LEGENDS: LegendProfile[] = [
       details: 'Son of former F1 driver Jos Verstappen and champion karter Sophie Kumpen. His aunt is married to former F1 driver Thierry Boutsen. Grew up in Belgium and holds both Dutch and Belgian nationality but races under the Dutch flag.',
     },
 
-    imageUrl: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/M/MAXVER01_Max_Verstappen/maxver01.png',
+    imageUrl: '/legends/max-verstappen.jpg',
   },
 
   // ── 5. Alain Prost ─────────────────────────────────────────
@@ -269,7 +269,7 @@ export const LEGENDS: LegendProfile[] = [
       details: 'Married to Anne-Marie, with sons Nicolas and Sacha. Nicolas briefly competed in single-seater racing. Prost holds a degree in electrical engineering and later owned the Prost Grand Prix team (1997-2001).',
     },
 
-    imageUrl: 'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_600/fom-website/manual/Hall_of_Fame/Drivers2024/Prost',
+    imageUrl: '/legends/alain-prost.jpg',
   },
 
   // ── 6. Sebastian Vettel ────────────────────────────────────
@@ -317,7 +317,7 @@ export const LEGENDS: LegendProfile[] = [
       details: 'Married to Hanna Prater, his childhood sweetheart. Father of three children. Known for his privacy and keeping his family life out of the public eye. Lives on a farm in Switzerland.',
     },
 
-    imageUrl: 'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_600/fom-website/manual/Hall_of_Fame/Drivers2024/Vettel',
+    imageUrl: '/legends/sebastian-vettel.jpg',
   },
 
   // ── 7. Ayrton Senna ───────────────────────────────────────
@@ -365,7 +365,7 @@ export const LEGENDS: LegendProfile[] = [
       details: 'Son of Milton da Silva and Neide Senna da Silva. Had two siblings, Viviane and Leonardo. His nephew Bruno Senna also raced in Formula One. The Instituto Ayrton Senna, founded in his memory, has provided education to over 30 million young Brazilians.',
     },
 
-    imageUrl: 'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_600/fom-website/manual/Hall_of_Fame/Drivers2024/Senna',
+    imageUrl: '/legends/ayrton-senna.jpg',
   },
 
   // ── 8. Jackie Stewart ──────────────────────────────────────
@@ -412,7 +412,7 @@ export const LEGENDS: LegendProfile[] = [
       details: 'Married to Lady Helen Stewart since 1962. Father of two sons, Paul and Mark, both of whom were involved in motorsport. Paul Stewart co-founded Stewart Grand Prix with his father. Helen was diagnosed with frontotemporal dementia, and Jackie has become an advocate for dementia research.',
     },
 
-    imageUrl: 'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_600/fom-website/manual/Hall_of_Fame/Drivers2024/Stewart',
+    imageUrl: '/legends/jackie-stewart.jpg',
   },
 
   // ── 9. Niki Lauda ──────────────────────────────────────────
@@ -460,7 +460,7 @@ export const LEGENDS: LegendProfile[] = [
       details: 'Married twice. His second wife, Birgit Wetzinger, donated a kidney to him in 2005. Father of five children: Lukas and Mathias from his first marriage, and Max, Mia, and a twin who did not survive, from his second. Mathias Lauda also raced professionally.',
     },
 
-    imageUrl: 'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_600/fom-website/manual/Hall_of_Fame/Drivers2024/Lauda',
+    imageUrl: '/legends/niki-lauda.jpg',
   },
 
   // ── 10. Nelson Piquet ──────────────────────────────────────
@@ -507,7 +507,7 @@ export const LEGENDS: LegendProfile[] = [
       details: 'Father of seven children including Nelson Piquet Jr., who raced in Formula One for Renault in 2008-2009, and Kelly Piquet, partner of Max Verstappen. Born Nelson Piquet Souto Maior, he adopted his mother\'s maiden name to conceal his racing from his politician father.',
     },
 
-    imageUrl: 'https://media.formula1.com/image/upload/f_auto,c_limit,q_auto,w_600/fom-website/manual/Hall_of_Fame/Drivers2024/Piquet',
+    imageUrl: '/legends/nelson-piquet.jpg',
   },
 ];
 

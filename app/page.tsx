@@ -134,10 +134,10 @@ export default function HomePage() {
                     Next Circuit
                   </div>
                   <div className="font-display text-xl sm:text-2xl font-bold uppercase text-white mt-0.5 truncate">
-                    {nextUpcoming?.country || 'Qatar'}
+                    {nextUpcoming?.country || 'UAE'}
                   </div>
                   <div className="text-xs font-mono text-[var(--w-text-secondary)]">
-                    RD {String(nextUpcoming?.round || 22).padStart(2, '0')}
+                    RD {String(nextUpcoming?.round || 23).padStart(2, '0')}
                   </div>
                 </div>
               </div>

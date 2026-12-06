@@ -1,9 +1,8 @@
 // ============================================================
 // WILTZ — Verified 2026 FIA Formula One World Championship Data
 // Source: Jolpica-F1 API (api.jolpi.ca/ergast)
-// Season: 2026 | Through Round 21 (Las Vegas GP, 2026-11-22)
-// Round 22 (Qatar GP) race day: 2026-11-29
-// Round 23 (Abu Dhabi GP) upcoming: 2026-12-06
+// Season: 2026 | Through Round 22 (Qatar GP, 2026-11-29)
+// Round 23 (Abu Dhabi GP) season finale: 2026-12-06
 // ============================================================
 
 import type {
@@ -138,11 +137,11 @@ export const TEAMS_2026: Record<string, Team> = {
   cadillac: {
     id: 'cadillac', name: 'Cadillac F1 Team', shortName: 'Cadillac',
     color: '#C4A747', textColor: '#000000',
-    drivers: ['PER'], nationality: 'American', base: 'USA',
+    drivers: ['PER', 'BOT'], nationality: 'American', base: 'USA',
     chassis: 'CAD01', powerUnit: 'Ferrari 066/12',
     carImageUrl: '/cars/cadillac.png',
     founded: 2024, firstEntry: 2026,
-    about: 'Cadillac F1 Team is the newest entry in Formula 1, backed by General Motors. The team was granted the 11th entry on the grid for 2026, making it the first new team since Haas in 2016. Using Ferrari power units initially, Cadillac plans to develop its own GM/Cadillac power unit for 2028. The team signed experienced driver Sergio Pérez to lead their debut season, bringing American automotive heritage back to the F1 grid.',
+    about: 'Cadillac F1 Team is the newest entry in Formula 1, backed by General Motors. The team was granted the 11th entry on the grid for 2026, making it the first new team since Haas in 2016. Using Ferrari power units initially, Cadillac plans to develop its own GM/Cadillac power unit for 2028. The team signed experienced race winners Sergio Pérez and Valtteri Bottas to lead their debut season, bringing American automotive heritage back to the F1 grid.',
   },
 };
 
@@ -281,6 +280,12 @@ export const DRIVERS_2026: Record<string, Driver> = {
     team: 'Cadillac', teamId: 'cadillac', nationality: 'Mexican', flagEmoji: '🇲🇽',
     dateOfBirth: '1990-01-26',
     imageUrl: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/S/SERPER01_Sergio_Perez/serper01.png',
+  },
+  BOT: {
+    id: 'BOT', name: 'Valtteri Bottas', abbreviation: 'BOT', number: 77,
+    team: 'Cadillac', teamId: 'cadillac', nationality: 'Finnish', flagEmoji: '🇫🇮',
+    dateOfBirth: '1989-08-28',
+    imageUrl: 'https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/V/VALBOT01_Valtteri_Bottas/valbot01.png',
   },
 };
 
@@ -459,28 +464,28 @@ export const CALENDAR_2026: Race[] = [
   { id: 'mex-2026', season: 2026, round: 19, name: 'Mexico City Grand Prix', shortName: 'Mexico GP', circuitId: 'rodriguez', country: 'Mexico', flagEmoji: '🇲🇽', startTime: '2026-11-01T20:00:00Z', status: 'COMPLETED', winner: 'Max Verstappen' },
   { id: 'bra-2026', season: 2026, round: 20, name: 'Brazilian Grand Prix', shortName: 'Brazil GP', circuitId: 'interlagos', country: 'Brazil', flagEmoji: '🇧🇷', startTime: '2026-11-08T17:00:00Z', status: 'COMPLETED', winner: 'Lando Norris' },
   { id: 'lvg-2026', season: 2026, round: 21, name: 'Las Vegas Grand Prix', shortName: 'Las Vegas GP', circuitId: 'vegas', country: 'USA', flagEmoji: '🇺🇸', startTime: '2026-11-22T04:00:00Z', status: 'COMPLETED', winner: 'Max Verstappen' },
-  { id: 'qat-2026', season: 2026, round: 22, name: 'Qatar Grand Prix', shortName: 'Qatar GP', circuitId: 'losail', country: 'Qatar', flagEmoji: '🇶🇦', startTime: '2026-11-29T16:00:00Z', status: 'UPCOMING' },
+  { id: 'qat-2026', season: 2026, round: 22, name: 'Qatar Grand Prix', shortName: 'Qatar GP', circuitId: 'losail', country: 'Qatar', flagEmoji: '🇶🇦', startTime: '2026-11-29T16:00:00Z', status: 'COMPLETED', winner: 'Andrea Kimi Antonelli' },
   { id: 'abu-2026', season: 2026, round: 23, name: 'Abu Dhabi Grand Prix', shortName: 'Abu Dhabi GP', circuitId: 'yas_marina', country: 'UAE', flagEmoji: '🇦🇪', startTime: '2026-12-06T13:00:00Z', status: 'UPCOMING' },
 ];
 
 // ------------------------------------------------------------------
-// 2026 DRIVER STANDINGS (through Round 21)
+// 2026 DRIVER STANDINGS (through Round 22 — Qatar GP)
 // ------------------------------------------------------------------
 export const DRIVER_STANDINGS_2026: DriverStanding[] = [
-  { position: 1, driverId: 'ANT', teamId: 'mercedes', points: 402, wins: 9, podiums: 17 },
-  { position: 2, driverId: 'VER', teamId: 'red_bull', points: 304, wins: 4, podiums: 14 },
-  { position: 3, driverId: 'HAM', teamId: 'ferrari', points: 267, wins: 1, podiums: 13 },
-  { position: 4, driverId: 'RUS', teamId: 'mercedes', points: 264, wins: 3, podiums: 11 },
-  { position: 5, driverId: 'NOR', teamId: 'mclaren', points: 264, wins: 3, podiums: 10 },
-  { position: 6, driverId: 'LEC', teamId: 'ferrari', points: 250, wins: 1, podiums: 12 },
-  { position: 7, driverId: 'PIA', teamId: 'mclaren', points: 167, wins: 0, podiums: 5 },
-  { position: 8, driverId: 'HAD', teamId: 'red_bull', points: 122, wins: 0, podiums: 2 },
-  { position: 9, driverId: 'LAW', teamId: 'rb', points: 89, wins: 0, podiums: 1 },
+  { position: 1, driverId: 'ANT', teamId: 'mercedes', points: 427, wins: 10, podiums: 17 },
+  { position: 2, driverId: 'VER', teamId: 'red_bull', points: 316, wins: 4, podiums: 13 },
+  { position: 3, driverId: 'RUS', teamId: 'mercedes', points: 282, wins: 3, podiums: 9 },
+  { position: 4, driverId: 'HAM', teamId: 'ferrari', points: 275, wins: 1, podiums: 7 },
+  { position: 5, driverId: 'NOR', teamId: 'mclaren', points: 274, wins: 3, podiums: 7 },
+  { position: 6, driverId: 'LEC', teamId: 'ferrari', points: 256, wins: 1, podiums: 6 },
+  { position: 7, driverId: 'PIA', teamId: 'mclaren', points: 182, wins: 0, podiums: 4 },
+  { position: 8, driverId: 'HAD', teamId: 'red_bull', points: 126, wins: 0, podiums: 3 },
+  { position: 9, driverId: 'LAW', teamId: 'red_bull', points: 91, wins: 0, podiums: 0 },
   { position: 10, driverId: 'GAS', teamId: 'alpine', points: 52, wins: 0, podiums: 0 },
   { position: 11, driverId: 'LIN', teamId: 'rb', points: 38, wins: 0, podiums: 0 },
   { position: 12, driverId: 'COL', teamId: 'alpine', points: 35, wins: 0, podiums: 0 },
   { position: 13, driverId: 'BEA', teamId: 'haas', points: 23, wins: 0, podiums: 0 },
-  { position: 14, driverId: 'BOR', teamId: 'audi', points: 14, wins: 0, podiums: 0 },
+  { position: 14, driverId: 'BOR', teamId: 'audi', points: 15, wins: 0, podiums: 0 },
   { position: 15, driverId: 'HUL', teamId: 'audi', points: 14, wins: 0, podiums: 0 },
   { position: 16, driverId: 'SAI', teamId: 'williams', points: 11, wins: 0, podiums: 0 },
   { position: 17, driverId: 'OCO', teamId: 'haas', points: 7, wins: 0, podiums: 0 },
@@ -488,21 +493,22 @@ export const DRIVER_STANDINGS_2026: DriverStanding[] = [
   { position: 19, driverId: 'ALB', teamId: 'williams', points: 5, wins: 0, podiums: 0 },
   { position: 20, driverId: 'TSU', teamId: 'rb', points: 1, wins: 0, podiums: 0 },
   { position: 21, driverId: 'STR', teamId: 'aston_martin', points: 0, wins: 0, podiums: 0 },
-  { position: 22, driverId: 'PER', teamId: 'cadillac', points: 0, wins: 0, podiums: 0 },
+  { position: 22, driverId: 'BOT', teamId: 'cadillac', points: 0, wins: 0, podiums: 0 },
+  { position: 23, driverId: 'PER', teamId: 'cadillac', points: 0, wins: 0, podiums: 0 },
 ];
 
 // ------------------------------------------------------------------
-// 2026 CONSTRUCTOR STANDINGS (through Round 21)
+// 2026 CONSTRUCTOR STANDINGS (through Round 22 — Qatar GP)
 // ------------------------------------------------------------------
 export const CONSTRUCTOR_STANDINGS_2026: ConstructorStanding[] = [
-  { position: 1, teamId: 'mercedes', points: 666, wins: 12, podiums: 28 },
-  { position: 2, teamId: 'ferrari', points: 517, wins: 2, podiums: 25 },
-  { position: 3, teamId: 'red_bull', points: 440, wins: 4, podiums: 16 },
-  { position: 4, teamId: 'mclaren', points: 431, wins: 3, podiums: 15 },
-  { position: 5, teamId: 'rb', points: 114, wins: 0, podiums: 1 },
+  { position: 1, teamId: 'mercedes', points: 709, wins: 13, podiums: 26 },
+  { position: 2, teamId: 'ferrari', points: 531, wins: 2, podiums: 13 },
+  { position: 3, teamId: 'red_bull', points: 456, wins: 4, podiums: 16 },
+  { position: 4, teamId: 'mclaren', points: 456, wins: 3, podiums: 11 },
+  { position: 5, teamId: 'rb', points: 116, wins: 0, podiums: 0 },
   { position: 6, teamId: 'alpine', points: 87, wins: 0, podiums: 0 },
   { position: 7, teamId: 'haas', points: 31, wins: 0, podiums: 0 },
-  { position: 8, teamId: 'audi', points: 28, wins: 0, podiums: 0 },
+  { position: 8, teamId: 'audi', points: 29, wins: 0, podiums: 0 },
   { position: 9, teamId: 'williams', points: 16, wins: 0, podiums: 0 },
   { position: 10, teamId: 'aston_martin', points: 7, wins: 0, podiums: 0 },
   { position: 11, teamId: 'cadillac', points: 0, wins: 0, podiums: 0 },
@@ -512,20 +518,21 @@ export const CONSTRUCTOR_STANDINGS_2026: ConstructorStanding[] = [
 // CAREER STATISTICS (verified records)
 // ------------------------------------------------------------------
 export const CAREER_STATS_2026: Record<string, DriverCareerStats> = {
-  ANT: { worldChampionships: 0, raceStarts: 22, wins: 9, podiums: 17, polePositions: 8, fastestLaps: 6, careerPoints: 402 },
-  VER: { worldChampionships: 4, raceStarts: 228, wins: 65, podiums: 123, polePositions: 44, fastestLaps: 35, careerPoints: 3290 },
-  HAM: { worldChampionships: 7, raceStarts: 372, wins: 106, podiums: 214, polePositions: 104, fastestLaps: 69, careerPoints: 5097 },
-  RUS: { worldChampionships: 0, raceStarts: 147, wins: 6, podiums: 25, polePositions: 6, fastestLaps: 10, careerPoints: 876 },
-  NOR: { worldChampionships: 1, raceStarts: 147, wins: 7, podiums: 34, polePositions: 12, fastestLaps: 14, careerPoints: 1176 },
-  LEC: { worldChampionships: 0, raceStarts: 166, wins: 8, podiums: 53, polePositions: 28, fastestLaps: 11, careerPoints: 1529 },
-  PIA: { worldChampionships: 0, raceStarts: 65, wins: 2, podiums: 14, polePositions: 2, fastestLaps: 4, careerPoints: 501 },
-  HAD: { worldChampionships: 0, raceStarts: 22, wins: 0, podiums: 2, polePositions: 0, fastestLaps: 1, careerPoints: 122 },
-  LAW: { worldChampionships: 0, raceStarts: 35, wins: 0, podiums: 1, polePositions: 0, fastestLaps: 1, careerPoints: 89 },
-  GAS: { worldChampionships: 0, raceStarts: 166, wins: 1, podiums: 5, polePositions: 1, fastestLaps: 3, careerPoints: 426 },
-  ALO: { worldChampionships: 2, raceStarts: 420, wins: 32, podiums: 106, polePositions: 22, fastestLaps: 26, careerPoints: 2336 },
-  SAI: { worldChampionships: 0, raceStarts: 225, wins: 4, podiums: 24, polePositions: 6, fastestLaps: 5, careerPoints: 1239 },
-  HUL: { worldChampionships: 0, raceStarts: 230, wins: 0, podiums: 0, polePositions: 1, fastestLaps: 3, careerPoints: 560 },
-  ALB: { worldChampionships: 0, raceStarts: 102, wins: 0, podiums: 2, polePositions: 0, fastestLaps: 1, careerPoints: 268 },
+  ANT: { worldChampionships: 1, raceStarts: 23, wins: 10, podiums: 17, polePositions: 8, fastestLaps: 6, careerPoints: 427 },
+  VER: { worldChampionships: 4, raceStarts: 229, wins: 65, podiums: 123, polePositions: 44, fastestLaps: 35, careerPoints: 3302 },
+  HAM: { worldChampionships: 7, raceStarts: 373, wins: 106, podiums: 214, polePositions: 104, fastestLaps: 69, careerPoints: 5105 },
+  RUS: { worldChampionships: 0, raceStarts: 148, wins: 6, podiums: 26, polePositions: 6, fastestLaps: 10, careerPoints: 894 },
+  NOR: { worldChampionships: 1, raceStarts: 148, wins: 7, podiums: 34, polePositions: 12, fastestLaps: 14, careerPoints: 1186 },
+  LEC: { worldChampionships: 0, raceStarts: 167, wins: 8, podiums: 53, polePositions: 28, fastestLaps: 11, careerPoints: 1535 },
+  PIA: { worldChampionships: 0, raceStarts: 66, wins: 2, podiums: 15, polePositions: 2, fastestLaps: 4, careerPoints: 516 },
+  HAD: { worldChampionships: 0, raceStarts: 23, wins: 0, podiums: 3, polePositions: 0, fastestLaps: 1, careerPoints: 126 },
+  LAW: { worldChampionships: 0, raceStarts: 36, wins: 0, podiums: 1, polePositions: 0, fastestLaps: 1, careerPoints: 91 },
+  GAS: { worldChampionships: 0, raceStarts: 167, wins: 1, podiums: 5, polePositions: 1, fastestLaps: 3, careerPoints: 426 },
+  ALO: { worldChampionships: 2, raceStarts: 421, wins: 32, podiums: 106, polePositions: 22, fastestLaps: 26, careerPoints: 2336 },
+  SAI: { worldChampionships: 0, raceStarts: 226, wins: 4, podiums: 24, polePositions: 6, fastestLaps: 5, careerPoints: 1239 },
+  HUL: { worldChampionships: 0, raceStarts: 231, wins: 0, podiums: 0, polePositions: 1, fastestLaps: 3, careerPoints: 560 },
+  ALB: { worldChampionships: 0, raceStarts: 103, wins: 0, podiums: 2, polePositions: 0, fastestLaps: 1, careerPoints: 268 },
+  BOT: { worldChampionships: 0, raceStarts: 268, wins: 10, podiums: 67, polePositions: 20, fastestLaps: 19, careerPoints: 1797 },
 };
 
 // ------------------------------------------------------------------
@@ -534,8 +541,8 @@ export const CAREER_STATS_2026: Record<string, DriverCareerStats> = {
 export const DATA_META = {
   season: 2026,
   source: 'Jolpica-F1 API (api.jolpi.ca/ergast)',
-  lastUpdated: '2026-11-29',
-  roundsCompleted: 21,
+  lastUpdated: '2026-12-06',
+  roundsCompleted: 22,
   totalRounds: 23,
-  note: 'Standings through Round 21 (Las Vegas GP). Qatar GP race day today.',
+  note: 'Standings through Round 22 (Qatar GP). Andrea Kimi Antonelli & Mercedes have clinched the 2026 titles ahead of the Abu Dhabi GP finale.',
 };

@@ -51,7 +51,7 @@ export default function RootLayout({
               <div className="md:col-span-4 pr-4">
                 <div className="flex items-center gap-3 mb-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/logo.png" alt="Wiltz" width={36} height={36} className="rounded-lg border border-[var(--w-border)] bg-[#18090c] p-0.5" />
+                  <img src="/logo.png" alt="Wiltz" width={40} height={40} className="w-10 h-10 object-contain rounded-lg border border-[var(--w-border-strong)] bg-[#140507] p-0.5" />
                   <div>
                     <span className="font-display text-2xl font-extrabold uppercase tracking-tight text-white block leading-none">
                       WILTZ

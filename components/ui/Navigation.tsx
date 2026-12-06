@@ -125,9 +125,9 @@ export function Navigation() {
               <img
                 src="/logo.png"
                 alt="WILTZ"
-                width={32}
-                height={32}
-                className="rounded-lg bg-[#1d070a] p-0.5 border border-[var(--w-border)]"
+                width={36}
+                height={36}
+                className="w-9 h-9 object-contain rounded-lg bg-[#140507] p-0.5 border border-[var(--w-border-strong)]"
               />
               <div className="flex items-baseline gap-2">
                 <span className="font-display text-2xl font-extrabold uppercase tracking-tight text-white leading-none">
