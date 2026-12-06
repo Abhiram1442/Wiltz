@@ -22,7 +22,7 @@ interface NavLink {
 }
 
 const NAV_LINKS: NavLink[] = [
-  { href: '/', label: 'Front Page', icon: BarChart3 },
+  { href: '/', label: 'Home', icon: BarChart3 },
   { href: '/live', label: 'Live', isLive: true, icon: Radio },
   { href: '/calendar', label: 'Calendar', icon: Calendar },
   { href: '/results', label: 'Results', icon: Flag },

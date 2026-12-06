@@ -140,6 +140,7 @@ export const TEAMS_2026: Record<string, Team> = {
     color: '#C4A747', textColor: '#000000',
     drivers: ['PER'], nationality: 'American', base: 'USA',
     chassis: 'CAD01', powerUnit: 'Ferrari 066/12',
+    carImageUrl: '/cars/cadillac.png',
     founded: 2024, firstEntry: 2026,
     about: 'Cadillac F1 Team is the newest entry in Formula 1, backed by General Motors. The team was granted the 11th entry on the grid for 2026, making it the first new team since Haas in 2016. Using Ferrari power units initially, Cadillac plans to develop its own GM/Cadillac power unit for 2028. The team signed experienced driver Sergio Pérez to lead their debut season, bringing American automotive heritage back to the F1 grid.',
   },
