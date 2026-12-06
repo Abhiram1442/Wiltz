@@ -43,11 +43,11 @@ export default function HomePage() {
   return (
     <div className="min-h-screen text-[var(--w-text)] pb-20">
       {/* Frame 1 Full-Bleed Motion Circuit Hero */}
-      <section className="relative min-h-[580px] sm:min-h-[640px] lg:min-h-[680px] border-b border-[var(--w-border)] flex flex-col justify-between overflow-hidden">
+      <section className="relative min-h-[520px] sm:min-h-[calc(100vh-60px)] max-h-[700px] border-b border-[var(--w-border)] flex flex-col justify-between overflow-hidden">
         <CircuitMotionHero />
 
         {/* Left Editorial Hero Copy */}
-        <div className="max-w-7xl w-full mx-auto px-4 md:px-8 pt-14 sm:pt-20 pb-8 relative z-10 flex-1 flex flex-col justify-center">
+        <div className="max-w-7xl w-full mx-auto px-4 md:px-8 pt-8 sm:pt-12 pb-4 relative z-10 flex-1 flex flex-col justify-center">
           <div className="max-w-xl">
             <div className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] font-semibold text-[#e13626] mb-4">
               {DATA_META.season} FIA World Championship
@@ -86,36 +86,36 @@ export default function HomePage() {
         </div>
 
         {/* Bottom Frosted Telemetry Stats Strip */}
-        <div className="max-w-7xl w-full mx-auto px-4 md:px-8 pb-6 relative z-10">
-          <div className="rounded-xl bg-[#0b0405]/82 backdrop-blur-xl border border-white/[0.08] px-5 sm:px-7 py-4 grid grid-cols-2 lg:grid-cols-12 items-center gap-4">
-            <div className="lg:col-span-3">
+        <div className="max-w-7xl w-full mx-auto px-4 md:px-8 pb-5 relative z-10">
+          <div className="rounded-xl bg-[#0b0405]/84 backdrop-blur-xl border border-white/[0.08] px-5 sm:px-7 py-3.5 grid grid-cols-2 md:grid-cols-12 items-center gap-4">
+            <div className="md:col-span-3">
               <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#7c747a] font-semibold">
                 The Season So Far
               </div>
-              <div className="text-sm sm:text-base font-semibold text-white mt-1 tabular-nums">
+              <div className="text-sm font-semibold text-white mt-0.5 tabular-nums">
                 {DATA_META.roundsCompleted} / {DATA_META.totalRounds} rounds complete
               </div>
             </div>
 
-            <div className="lg:col-span-4 lg:border-l lg:border-white/[0.08] lg:pl-6">
+            <div className="md:col-span-4 md:border-l md:border-white/[0.08] md:pl-5">
               <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#7c747a] font-semibold">
                 Latest Result / Round {latestCompleted?.round || DATA_META.roundsCompleted}
               </div>
-              <div className="text-sm sm:text-base font-semibold text-white mt-1 truncate">
+              <div className="text-sm font-semibold text-white mt-0.5 truncate">
                 {latestCompleted?.name || 'Qatar Grand Prix'}
               </div>
             </div>
 
-            <div className="lg:col-span-3 lg:border-l lg:border-white/[0.08] lg:pl-6">
+            <div className="md:col-span-3 md:border-l md:border-white/[0.08] md:pl-5">
               <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#7c747a] font-semibold">
                 Race Winner
               </div>
-              <div className="text-sm sm:text-base font-semibold text-white mt-1 truncate">
+              <div className="text-sm font-semibold text-white mt-0.5 truncate">
                 {latestCompleted?.winner || 'Andrea Kimi Antonelli'}
               </div>
             </div>
 
-            <div className="lg:col-span-2 flex lg:justify-end">
+            <div className="md:col-span-2 flex md:justify-end">
               <Link
                 href={latestCompleted ? `/races/${latestCompleted.id}` : '/results'}
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#c83a2d] hover:text-[#ff4b3e] transition-colors"
