@@ -132,35 +132,35 @@ export function CircuitMotionHero() {
     const drawFrame = () => {
       time += 0.016;
 
-      // Advance the car cleanly around the curved Night Circuit track (~3.6s per pass, accelerating through exit)
-      const instantSpeed = 0.0042 + lapProgress * 0.0046;
+      // Advance the car cleanly around the curved Night Circuit track (~3.8s per pass, accelerating through exit)
+      const instantSpeed = 0.0038 + lapProgress * 0.0044;
       lapProgress += instantSpeed;
-      if (lapProgress > 1.14) {
-        lapProgress = -0.05;
+      if (lapProgress > 1.12) {
+        lapProgress = 0.0;
       }
 
       const clampedT = Math.max(0, Math.min(1.08, lapProgress));
 
-      // Quadratic racing line matching Night Circuit bend in hero-track-empty.jpg:
-      // Enters from mid-left corner bend -> hugs the red/white apex kerb -> explodes past right foreground
-      const trackP0: [number, number] = [width * 0.28, height * 0.57];
-      const trackP1: [number, number] = [width * 0.58, height * 0.61];
-      const trackP2: [number, number] = [width * 1.12, height * 0.72];
+      // Quadratic racing line strictly in the stadium-floodlit track corridor:
+      // Enters cleanly out of back corner bend -> sweeps past apex -> accelerates out bottom-right
+      const trackP0: [number, number] = [width * 0.40, height * 0.54];
+      const trackP1: [number, number] = [width * 0.68, height * 0.61];
+      const trackP2: [number, number] = [width * 1.15, height * 0.73];
 
       const [carX, carY] = quadPoint(clampedT, trackP0, trackP1, trackP2);
       const [tanX, tanY] = quadTangent(Math.min(1, clampedT), trackP0, trackP1, trackP2);
 
-      // Perspective scale: small at far corner entry -> full foreground scale as car approaches right edge
-      const scale = 0.26 + Math.pow(Math.max(0, clampedT), 1.25) * 1.02;
+      // Perspective scale: clearly visible on entry -> full foreground scale as car approaches right edge
+      const scale = 0.42 + Math.pow(Math.max(0, clampedT), 1.15) * 0.84;
       const curveAngleDeg = Math.atan2(tanY, tanX) * (180 / Math.PI);
       // Natural cornering pitch & subtle high-speed road vibration
       const roadVibY = Math.sin(time * 28) * (0.6 * scale);
-      const bankDeg = curveAngleDeg * 0.55 - 1.2;
+      const bankDeg = curveAngleDeg * 0.5 - 1.0;
       const carOpacity =
-        lapProgress < 0.08
-          ? Math.max(0, (lapProgress + 0.05) / 0.13)
+        lapProgress < 0.1
+          ? Math.max(0, lapProgress / 0.1)
           : lapProgress > 0.96
-          ? Math.max(0, 1 - (lapProgress - 0.96) / 0.18)
+          ? Math.max(0, 1 - (lapProgress - 0.96) / 0.16)
           : 1;
 
       if (carRef.current) {
@@ -332,7 +332,7 @@ export function CircuitMotionHero() {
         <img
           src="/hero-car.png"
           alt=""
-          className="w-full h-auto brightness-95 contrast-110 drop-shadow-[0_14px_24px_rgba(0,0,0,0.95)]"
+          className="w-full h-auto brightness-115 contrast-105 drop-shadow-[0_10px_22px_rgba(0,0,0,0.95)]"
         />
       </div>
 
@@ -342,13 +342,13 @@ export function CircuitMotionHero() {
         className="absolute inset-0 w-full h-full pointer-events-none mix-blend-screen z-[3]"
       />
 
-      {/* Left crimson-black editorial scrim so headline remains crisp over distant left bend */}
+      {/* Left crimson-black editorial scrim so headline remains crisp without darkening the track corridor */}
       <div
         className="absolute inset-0 pointer-events-none z-[4]"
         style={{
           background: `
-            linear-gradient(90deg, #0b0405 0%, rgba(11,4,5,0.95) 26%, rgba(18,5,8,0.68) 44%, rgba(11,4,5,0.06) 68%, rgba(11,4,5,0.22) 100%),
-            linear-gradient(180deg, rgba(11,4,5,0.4) 0%, transparent 22%, transparent 74%, #0b0405 100%)
+            linear-gradient(90deg, #0b0405 0%, rgba(11,4,5,0.92) 25%, rgba(18,5,8,0.52) 40%, rgba(11,4,5,0.02) 56%, rgba(11,4,5,0.18) 100%),
+            linear-gradient(180deg, rgba(11,4,5,0.38) 0%, transparent 22%, transparent 74%, #0b0405 100%)
           `,
         }}
       />
