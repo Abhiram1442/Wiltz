@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   Radio, Menu, X, Trophy, Calendar, Users, Shield, Compass,
-  Newspaper, BarChart3, Flag, BookOpen, Search, ArrowRight,
+  Newspaper, BarChart3, Flag, BookOpen, Search, ArrowRight, ArrowUpRight,
 } from 'lucide-react';
 import {
   DRIVERS_2026,
@@ -170,36 +170,26 @@ export function Navigation() {
               })}
             </nav>
 
-            {/* Right Controls: Live Race Ticker Pill + Quick-Jump Search */}
-            <div className="flex items-center gap-2 shrink-0">
-              {nextRace && (
-                <Link
-                  href="/live"
-                  className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#2e070b] to-[#160507] text-white border border-[var(--w-border-strong)] hover:border-[var(--w-red)] transition-colors text-[11px] font-mono"
-                  title="Open Live Race Control"
-                >
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--w-red)] opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--w-red)]" />
-                  </span>
-                  <span className="font-semibold tracking-wide">
-                    RD {String(nextRace.round).padStart(2, '0')} &middot; {nextRace.country.toUpperCase()}
-                  </span>
-                </Link>
-              )}
-
+            {/* Right Controls: Quick-Jump Search + Race Control CTA */}
+            <div className="flex items-center gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#1c080b] hover:bg-[#2a0c11] border border-[var(--w-border)] text-xs text-[var(--w-text-secondary)] hover:text-white transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#1c080b] hover:bg-[#2a0c11] border border-[var(--w-border)] text-[var(--w-text-secondary)] hover:text-white transition-colors cursor-pointer"
                 aria-label="Quick search"
+                title="Jump to driver, team or circuit (Ctrl+K)"
               >
-                <Search size={14} />
-                <span className="hidden sm:inline text-[12px]">Jump to...</span>
-                <kbd className="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-[#0b0405] border border-[var(--w-border)] rounded text-[var(--w-text-muted)]">
-                  ⌘K
-                </kbd>
+                <Search size={15} />
               </button>
+
+              <Link
+                href="/live"
+                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#c8231c] hover:bg-[#e10600] text-white text-xs font-semibold tracking-wide transition-colors shadow-[0_6px_18px_-6px_rgba(225,6,0,0.65)]"
+                title={nextRace ? `Open Live Race Control — RD ${nextRace.round} ${nextRace.country}` : 'Open Live Race Control'}
+              >
+                <span>Race control</span>
+                <ArrowUpRight size={14} />
+              </Link>
 
               {/* Mobile toggle */}
               <button

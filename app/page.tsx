@@ -11,19 +11,19 @@ import {
   DATA_META,
 } from '@/lib/f1-2026-data';
 import { MOCK_NEWS_ARTICLES } from '@/lib/mock-news';
-import { VideoHero } from '@/components/hero/VideoHero';
+import { CircuitMotionHero } from '@/components/hero/CircuitMotionHero';
 import { CountdownTimer } from '@/components/layout/CountdownTimer';
 import { PointsBar } from '@/components/layout/PointsBar';
 import {
   Trophy,
   Calendar,
   ArrowRight,
+  ArrowUpRight,
   Clock,
   MapPin,
   Flag,
   ChevronRight,
   BookOpen,
-  Radio,
 } from 'lucide-react';
 
 export default function HomePage() {
@@ -35,7 +35,6 @@ export default function HomePage() {
   const top3Constructors = CONSTRUCTOR_STANDINGS_2026.slice(0, 3);
   const leaderMaxPoints = top3[0]?.points || 1;
   const leaderDriver = top3[0] ? DRIVERS_2026[top3[0].driverId] : null;
-  const leaderTeam = top3Constructors[0] ? TEAMS_2026[top3Constructors[0].teamId] : null;
 
   const featured = MOCK_NEWS_ARTICLES?.find((a) => a.featured) || MOCK_NEWS_ARTICLES?.[0];
   const secondaryArticles = MOCK_NEWS_ARTICLES.filter((a) => a.id !== featured?.id).slice(0, 3);
@@ -43,157 +42,87 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen text-[var(--w-text)] pb-20">
-      {/* Editorial Issue Strip */}
-      <div className="bg-[#180609]/90 border-b border-[var(--w-border)]">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[var(--w-text-secondary)]">
-          <div className="flex items-center gap-2.5">
-            <span className="font-bold text-[#ff3b35]">ISSUE NO. {DATA_META.roundsCompleted}</span>
-            <span className="text-[var(--w-border-strong)]">|</span>
-            <span>2026 FIA FORMULA ONE WORLD CHAMPIONSHIP</span>
-          </div>
-          <div>
-            {DATA_META.roundsCompleted} OF {DATA_META.totalRounds} ROUNDS COMPLETE &middot; UPDATED {DATA_META.lastUpdated}
+      {/* Frame 1 Full-Bleed Motion Circuit Hero */}
+      <section className="relative min-h-[580px] sm:min-h-[640px] lg:min-h-[680px] border-b border-[var(--w-border)] flex flex-col justify-between overflow-hidden">
+        <CircuitMotionHero />
+
+        {/* Left Editorial Hero Copy */}
+        <div className="max-w-7xl w-full mx-auto px-4 md:px-8 pt-14 sm:pt-20 pb-8 relative z-10 flex-1 flex flex-col justify-center">
+          <div className="max-w-xl">
+            <div className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] font-semibold text-[#e13626] mb-4">
+              {DATA_META.season} FIA World Championship
+            </div>
+
+            <h1 className="font-display text-6xl sm:text-7xl lg:text-[88px] font-extrabold uppercase tracking-tight text-[#e8e6e6] leading-[0.88]">
+              The New
+              <br />
+              Era Of F1.
+            </h1>
+
+            <p className="text-sm sm:text-base text-[#cbd2da] max-w-md leading-relaxed mt-5">
+              {DATA_META.roundsCompleted} of {DATA_META.totalRounds} races complete.
+              <br />
+              {leaderDriver?.name.split(' ').pop() || 'Antonelli'} leads the charge with {top3[0]?.points} points.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-6 mt-8">
+              <Link
+                href="/drivers"
+                className="inline-flex items-center gap-2 bg-[#f0442c] hover:bg-[#e10600] text-white px-6 py-3.5 rounded-lg text-xs font-semibold tracking-wide transition-colors shadow-[0_12px_28px_-6px_rgba(225,6,0,0.6)]"
+              >
+                <span>Explore the championship</span>
+                <ArrowUpRight size={14} />
+              </Link>
+
+              <Link
+                href="/standings"
+                className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#c83a2d] hover:text-[#ff4b3e] transition-colors"
+              >
+                <span>View standings</span>
+                <ArrowRight size={13} />
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Crimson-Black Cover Hero */}
-      <section className="relative border-b border-[var(--w-border)] overflow-hidden bg-gradient-to-br from-[#29060b]/90 via-[#110406]/80 to-[#090304]/95">
-        <div className="absolute -top-24 -left-24 w-[32rem] h-[32rem] rounded-full bg-[#e10600]/20 blur-[120px] pointer-events-none" />
-        <div className="absolute -bottom-28 right-1/4 w-[28rem] h-[28rem] rounded-full bg-[#9e0409]/20 blur-[120px] pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-16 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-            {/* Left Editorial Masthead Copy */}
-            <div className="lg:col-span-7 flex flex-col justify-between">
-              <div>
-                <div className="inline-flex items-center gap-2 mb-5 px-3 py-1 rounded-full bg-[#24090d]/90 border border-[var(--w-border-strong)]">
-                  <span className="w-2 h-2 rounded-full bg-[var(--w-red)]" />
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] font-semibold text-[var(--w-text-secondary)]">
-                    Championship Cover Story
-                  </span>
-                </div>
-
-                <h1 className="font-display text-5xl sm:text-7xl xl:text-[84px] font-extrabold uppercase tracking-tight text-white leading-[0.92]">
-                  The New <span className="text-[var(--w-red)]">Era</span>
-                  <br />
-                  Of Formula 1
-                </h1>
-
-                <p className="text-base sm:text-lg text-[var(--w-text-secondary)] max-w-xl leading-relaxed mt-5">
-                  Active aerodynamics, hybrid parity, and a generational title fight. {leaderDriver?.name || 'Antonelli'} commands the 2026 standings with {top3[0]?.points} points after {DATA_META.roundsCompleted} rounds.
-                </p>
-
-                <div className="flex flex-wrap items-center gap-3 mt-8">
-                  <Link
-                    href="/live"
-                    className="inline-flex items-center gap-2.5 bg-[var(--w-red)] text-white px-6 py-3.5 rounded-lg font-mono text-xs font-semibold uppercase tracking-wider transition-colors hover:bg-[var(--w-red-hover)] shadow-[0_8px_24px_-6px_rgba(225,6,0,0.55)]"
-                  >
-                    <Radio size={14} />
-                    Enter Race Control
-                  </Link>
-
-                  <Link
-                    href="/standings"
-                    className="inline-flex items-center gap-2 bg-[var(--w-surface)] text-white border border-[var(--w-border-strong)] px-6 py-3.5 rounded-lg font-mono text-xs font-semibold uppercase tracking-wider transition-colors hover:bg-[#2a0c11]"
-                  >
-                    Standings Table
-                    <ArrowRight size={14} />
-                  </Link>
-                </div>
+        {/* Bottom Frosted Telemetry Stats Strip */}
+        <div className="max-w-7xl w-full mx-auto px-4 md:px-8 pb-6 relative z-10">
+          <div className="rounded-xl bg-[#0b0405]/82 backdrop-blur-xl border border-white/[0.08] px-5 sm:px-7 py-4 grid grid-cols-2 lg:grid-cols-12 items-center gap-4">
+            <div className="lg:col-span-3">
+              <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#7c747a] font-semibold">
+                The Season So Far
               </div>
-
-              {/* Ruled Summary Strip */}
-              <div className="grid grid-cols-3 gap-4 pt-8 mt-10 border-t border-[var(--w-border)]">
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-[var(--w-text-muted)]">
-                    Drivers Leader
-                  </div>
-                  <div className="font-display text-xl sm:text-2xl font-bold uppercase text-white mt-0.5 truncate">
-                    {leaderDriver?.name.split(' ').pop() || 'Antonelli'}
-                  </div>
-                  <div className="text-xs font-mono text-[#ff3b35] font-semibold">
-                    {top3[0]?.points} PTS
-                  </div>
-                </div>
-
-                <div className="border-l border-[var(--w-border)] pl-4">
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-[var(--w-text-muted)]">
-                    Constructors
-                  </div>
-                  <div className="font-display text-xl sm:text-2xl font-bold uppercase text-white mt-0.5 truncate">
-                    {leaderTeam?.shortName || 'Mercedes'}
-                  </div>
-                  <div className="text-xs font-mono text-[var(--w-text-secondary)] font-semibold">
-                    {top3Constructors[0]?.points} PTS
-                  </div>
-                </div>
-
-                <div className="border-l border-[var(--w-border)] pl-4">
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-[var(--w-text-muted)]">
-                    Next Circuit
-                  </div>
-                  <div className="font-display text-xl sm:text-2xl font-bold uppercase text-white mt-0.5 truncate">
-                    {nextUpcoming?.country || 'UAE'}
-                  </div>
-                  <div className="text-xs font-mono text-[var(--w-text-secondary)]">
-                    RD {String(nextUpcoming?.round || 23).padStart(2, '0')}
-                  </div>
-                </div>
+              <div className="text-sm sm:text-base font-semibold text-white mt-1 tabular-nums">
+                {DATA_META.roundsCompleted} / {DATA_META.totalRounds} rounds complete
               </div>
             </div>
 
-            {/* Right Framed Broadcast Showcase + Latest Result */}
-            <div className="lg:col-span-5 flex flex-col gap-4">
-              <div className="relative flex-1 min-h-[320px] rounded-2xl overflow-hidden bg-[#0b0405] border border-[var(--w-border-strong)] shadow-[0_24px_60px_-20px_rgba(225,6,0,0.28)] flex flex-col justify-between p-6">
-                <VideoHero />
-
-                <div className="relative z-10 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-[10px] font-mono font-semibold text-white uppercase tracking-wider">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--w-red)]" />
-                    2026 Broadcast Feed
-                  </span>
-                  <Link
-                    href="/live"
-                    className="text-[11px] font-mono text-white/80 hover:text-white underline underline-offset-4"
-                  >
-                    Open Timing &rarr;
-                  </Link>
-                </div>
-
-                {latestCompleted && (
-                  <Link
-                    href={`/races/${latestCompleted.id}`}
-                    className="relative z-10 mt-auto block bg-[#120508]/85 backdrop-blur-xl p-4 sm:p-5 rounded-xl border border-[var(--w-border-strong)] hover:border-[var(--w-red)] transition-colors group"
-                  >
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-white/75">
-                        <Flag size={11} className="text-[var(--w-red)]" />
-                        Latest Result &middot; Round {latestCompleted.round}
-                      </span>
-                      <ChevronRight size={14} className="text-white/60 group-hover:translate-x-0.5 transition-transform" />
-                    </div>
-                    <div className="flex items-end justify-between gap-4">
-                      <div>
-                        <div className="text-xs text-white/75 mb-0.5">
-                          {latestCompleted.flagEmoji} {latestCompleted.country}
-                        </div>
-                        <div className="font-display text-2xl font-bold uppercase text-white tracking-tight">
-                          {latestCompleted.name}
-                        </div>
-                      </div>
-                      {latestCompleted.winner && (
-                        <div className="text-right shrink-0">
-                          <div className="text-[10px] font-mono uppercase text-amber-300 flex items-center justify-end gap-1">
-                            <Trophy size={11} /> Winner
-                          </div>
-                          <div className="text-sm font-semibold text-white">{latestCompleted.winner}</div>
-                        </div>
-                      )}
-                    </div>
-                  </Link>
-                )}
+            <div className="lg:col-span-4 lg:border-l lg:border-white/[0.08] lg:pl-6">
+              <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#7c747a] font-semibold">
+                Latest Result / Round {latestCompleted?.round || DATA_META.roundsCompleted}
               </div>
+              <div className="text-sm sm:text-base font-semibold text-white mt-1 truncate">
+                {latestCompleted?.name || 'Qatar Grand Prix'}
+              </div>
+            </div>
+
+            <div className="lg:col-span-3 lg:border-l lg:border-white/[0.08] lg:pl-6">
+              <div className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#7c747a] font-semibold">
+                Race Winner
+              </div>
+              <div className="text-sm sm:text-base font-semibold text-white mt-1 truncate">
+                {latestCompleted?.winner || 'Andrea Kimi Antonelli'}
+              </div>
+            </div>
+
+            <div className="lg:col-span-2 flex lg:justify-end">
+              <Link
+                href={latestCompleted ? `/races/${latestCompleted.id}` : '/results'}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#c83a2d] hover:text-[#ff4b3e] transition-colors"
+              >
+                <span>Race results</span>
+                <ArrowUpRight size={13} />
+              </Link>
             </div>
           </div>
         </div>
