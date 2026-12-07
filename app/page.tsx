@@ -62,7 +62,7 @@ export default function HomePage() {
             <p className="text-sm sm:text-base text-[#cbd2da] max-w-md leading-relaxed mt-5">
               {DATA_META.roundsCompleted} of {DATA_META.totalRounds} races complete.
               <br />
-              {leaderDriver?.name.split(' ').pop() || 'Antonelli'} leads the charge with {top3[0]?.points} points.
+              {leaderDriver?.name.split(' ').pop() || 'Antonelli'} wins the title with {top3[0]?.points} points.
             </p>
 
             <div className="flex flex-wrap items-center gap-6 mt-8">
